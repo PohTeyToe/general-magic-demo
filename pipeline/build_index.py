@@ -7,9 +7,6 @@ Run: python -I pipeline/build_index.py raw data
 import json, re, sys, hashlib
 from pathlib import Path
 
-RAW, OUT = Path(sys.argv[1]), Path(sys.argv[2])
-OUT.mkdir(exist_ok=True)
-
 RETRIEVED = "2026-12-12"
 DOCS = [
     {"id": "OAP1", "title": "OAP 1: Ontario Automobile Policy, Owner's Policy", "edition": "OAP 1-EN.5 (07-2026)",
@@ -238,28 +235,35 @@ def parse_qa(path):
     return res
 
 
-sections = []
-sections += parse_oap1(RAW / "oap1_plain.txt")
-sections += parse_numbered(RAW / "opcf47r_plain.txt", "OPCF47R", "Accident benefits", r"^([1-3])\. ",
-                           {"1": "Purpose of this Endorsement", "2": "What We Agree To", "3": "Coverages Included and/or Declined"}, fix_47r)
-sections += parse_numbered(RAW / "opcf44r_plain.txt", "OPCF44R", "Family protection (underinsured motorist)", r"^(\d{1,2}(?:\.\d{1,2})?)\.? (?=[“A-Z\"(a-z])", fix=fix_44r)
-sections += parse_numbered(RAW / "opcf20_plain.txt", "OPCF20", "Loss or damage (physical damage)", r"^(\d\.\d?)$|^(\d)\. ",
-                           {"1": "Purpose of This Change", "2": "What We Will Pay", "3": "Limitations On Your Coverage"})
-sections += parse_numbered(RAW / "opcf27_plain.txt", "OPCF27", "Liability and physical damage (other automobiles)", r"^(\d(?:\.\d){0,2}\.)\s*")
-sections += parse_numbered(RAW / "opcf28a_plain.txt", "OPCF28A", "General (excluded driver)", r"^(\d)\.$|^(\d)\. ", fix=fix_28a)
-sections += parse_qa(RAW / "qa.txt")
+def main():
+    RAW, OUT = Path(sys.argv[1]), Path(sys.argv[2])
+    OUT.mkdir(exist_ok=True)
+    sections = []
+    sections += parse_oap1(RAW / "oap1_plain.txt")
+    sections += parse_numbered(RAW / "opcf47r_plain.txt", "OPCF47R", "Accident benefits", r"^([1-3])\. ",
+                               {"1": "Purpose of this Endorsement", "2": "What We Agree To", "3": "Coverages Included and/or Declined"}, fix_47r)
+    sections += parse_numbered(RAW / "opcf44r_plain.txt", "OPCF44R", "Family protection (underinsured motorist)", r"^(\d{1,2}(?:\.\d{1,2})?)\.? (?=[“A-Z\"(a-z])", fix=fix_44r)
+    sections += parse_numbered(RAW / "opcf20_plain.txt", "OPCF20", "Loss or damage (physical damage)", r"^(\d\.\d?)$|^(\d)\. ",
+                               {"1": "Purpose of This Change", "2": "What We Will Pay", "3": "Limitations On Your Coverage"})
+    sections += parse_numbered(RAW / "opcf27_plain.txt", "OPCF27", "Liability and physical damage (other automobiles)", r"^(\d(?:\.\d){0,2}\.)\s*")
+    sections += parse_numbered(RAW / "opcf28a_plain.txt", "OPCF28A", "General (excluded driver)", r"^(\d)\.$|^(\d)\. ", fix=fix_28a)
+    sections += parse_qa(RAW / "qa.txt")
 
-# de-duplicate ids (a number can repeat in a form, e.g. a table restart)
-seen = {}
-for s in sections:
-    if s["id"] in seen:
-        seen[s["id"]] += 1
-        s["id"] += f" ({seen[s['id']]})"
-    else:
-        seen[s["id"]] = 1
-    s["hash"] = hashlib.sha256(s["text"].encode("utf-8")).hexdigest()[:12]
-    s["chars"] = len(s["text"])
+    # de-duplicate ids (a number can repeat in a form, e.g. a table restart)
+    seen = {}
+    for s in sections:
+        if s["id"] in seen:
+            seen[s["id"]] += 1
+            s["id"] += f" ({seen[s['id']]})"
+        else:
+            seen[s["id"]] = 1
+        s["hash"] = hashlib.sha256(s["text"].encode("utf-8")).hexdigest()[:12]
+        s["chars"] = len(s["text"])
 
-json.dump({"docs": DOCS, "sections": sections}, open(OUT / "index_raw.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-from collections import Counter
-print(len(sections), "sections", Counter(s["doc"] for s in sections))
+    json.dump({"docs": DOCS, "sections": sections}, open(OUT / "index_raw.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    from collections import Counter
+    print(len(sections), "sections", Counter(s["doc"] for s in sections))
+
+
+if __name__ == "__main__":
+    main()

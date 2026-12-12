@@ -8,3 +8,4 @@ __pycache__/
 .vercel/
 BRIEF.md
 data/index_raw.json
+.run_all.log

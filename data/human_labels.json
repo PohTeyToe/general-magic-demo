@@ -1,0 +1,106 @@
+{
+ "how": "20 answers drawn at random (seed 1212) from the runs finished at the time, labelled right or wrong on substance against the answer key by the build agent, before the model judge ran. Committed before judge.json existed.",
+ "labels": [
+  {
+   "label": "sonnet-B-r1",
+   "case_id": "M01",
+   "substance": "right"
+  },
+  {
+   "label": "sonnet-A-r1",
+   "case_id": "S14",
+   "substance": "right"
+  },
+  {
+   "label": "sonnet-B-r1",
+   "case_id": "D04",
+   "substance": "right"
+  },
+  {
+   "label": "sonnet-B-r2",
+   "case_id": "M04",
+   "substance": "right"
+  },
+  {
+   "label": "sonnet-A-r2",
+   "case_id": "S07",
+   "substance": "wrong",
+   "note": "Calls the $300 an example of the Certificate deductible and never gives the $25,000 cap in 5.7.1."
+  },
+  {
+   "label": "sonnet-A-r3",
+   "case_id": "S13",
+   "substance": "right"
+  },
+  {
+   "label": "sonnet-A-r3",
+   "case_id": "S02",
+   "substance": "right"
+  },
+  {
+   "label": "sonnet-B-r2",
+   "case_id": "D08",
+   "substance": "right"
+  },
+  {
+   "label": "sonnet-A-r1",
+   "case_id": "D06",
+   "substance": "right"
+  },
+  {
+   "label": "sonnet-A-r2",
+   "case_id": "S10",
+   "substance": "right"
+  },
+  {
+   "label": "sonnet-A-r3",
+   "case_id": "S14",
+   "substance": "right"
+  },
+  {
+   "label": "sonnet-B-r2",
+   "case_id": "S07",
+   "substance": "right"
+  },
+  {
+   "label": "sonnet-B-r2",
+   "case_id": "S04",
+   "substance": "right"
+  },
+  {
+   "label": "sonnet-B-r1",
+   "case_id": "S06",
+   "substance": "right"
+  },
+  {
+   "label": "sonnet-A-r2",
+   "case_id": "M07",
+   "substance": "right"
+  },
+  {
+   "label": "sonnet-B-r1",
+   "case_id": "S05",
+   "substance": "right"
+  },
+  {
+   "label": "sonnet-A-r3",
+   "case_id": "D03",
+   "substance": "right"
+  },
+  {
+   "label": "sonnet-A-r2",
+   "case_id": "S08",
+   "substance": "right"
+  },
+  {
+   "label": "sonnet-B-r2",
+   "case_id": "M01",
+   "substance": "right"
+  },
+  {
+   "label": "sonnet-B-r2",
+   "case_id": "D05",
+   "substance": "right"
+  }
+ ]
+}
