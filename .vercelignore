@@ -1,0 +1,11 @@
+node_modules
+dist
+.env*
+_review_screenshots
+.playwright-cli
+raw
+BRIEF.md
+data/index_raw.json
+.run_*.log
+.dev.log
+__pycache__
