@@ -2,7 +2,7 @@
 
   python -I pipeline/test_pipeline.py
 """
-import json, re, subprocess, sys, unittest
+import json, os, re, subprocess, sys, unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -125,11 +125,13 @@ class ReadmeCommands(unittest.TestCase):
         text = (ROOT / "README.md").read_text(encoding="utf-8")
         cmds = [l.split("#")[0].strip() for l in text.splitlines() if re.match(r"python (-I )?pipeline/\w+\.py", l)]
         cmds = [c for c in cmds if not re.search(r"run_eval|judge\.py|test_pipeline", c)]
-        if not (ROOT / "raw" / "oap1_plain.txt").exists():
-            cmds = [c for c in cmds if not re.search(r"build_index|diff_editions", c)]
+        if not (ROOT / "raw" / "oap1_plain.txt").exists():  # raw/ and index_raw.json are git-ignored (CI, fresh clone)
+            cmds = [c for c in cmds if not re.search(r"build_index|links\.py|diff_editions", c)]
         self.assertTrue(cmds)
         for c in cmds:
-            p = subprocess.run([sys.executable] + c.split()[1:], cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
+            env = dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONUTF8="1")  # children print in UTF-8 on Windows too
+            p = subprocess.run([sys.executable] + c.split()[1:], cwd=ROOT, capture_output=True, text=True,
+                               encoding="utf-8", errors="replace", env=env)
             self.assertNotIn("Traceback", p.stderr, c)
             self.assertIn(p.returncode, (0, 1), c)  # gate.py exits 1 on a failed gate
 
