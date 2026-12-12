@@ -138,12 +138,15 @@ def main():
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--siblings", action="store_true", help="the change made after runs 1 to 3")
     ap.add_argument("--tag", default="")
+    ap.add_argument("--added", action="store_true", help="questions added after the first runs; writes <label>.added.json")
     a = ap.parse_args()
     global SIBLINGS
     SIBLINGS = a.siblings
     cases = json.load(open(DATA / "cases.json", encoding="utf-8"))["cases"]
     if a.only:
         cases = [c for c in cases if c["id"] in a.only.split(",")]
+    # questions added after the first runs are only run with --added, into their own trace file
+    cases = [c for c in cases if bool(c.get("added")) == a.added]
     corpus = Corpus(DATA / "index.json")
     short = "opus" if "opus" in a.model else "sonnet"
     label = f"{short}-{a.design}{a.tag}-r{a.run}"
@@ -155,9 +158,9 @@ def main():
            "cli": subprocess.run(["claude", "--version"], capture_output=True, text=True).stdout.strip(),
            "cases_sha256": hashlib.sha256((DATA / "cases.json").read_bytes()).hexdigest(),
            "index_sha256": hashlib.sha256((DATA / "index.json").read_bytes()).hexdigest(),
-           "system_prompt": SYSTEM, "siblings": SIBLINGS, "cases": recs}
+           "system_prompt": SYSTEM, "siblings": SIBLINGS, "added": a.added, "cases": recs}
     (DATA / "traces").mkdir(exist_ok=True)
-    dst = DATA / "traces" / (label + (f"-partial" if a.only else "") + ".json")
+    dst = DATA / "traces" / (label + (".added" if a.added else "") + ("-partial" if a.only else "") + ".json")
     json.dump(out, open(dst, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     errs = [r["case_id"] for r in recs if r.get("error")]
     print(label, "done", len(recs), "cases; errors:", errs, "; cost $%.2f" % sum(r.get("cost_usd") or 0 for r in recs))

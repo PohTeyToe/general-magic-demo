@@ -115,7 +115,8 @@ class Corpus:
             other = l["to"] if l["from"] == s["id"] else l["from"]
             o = self.by_id[other]
             rel = l["kind"] if l["from"] == s["id"] else {"changes": "changed by", "refers to": "referred to by", "explains": "explained by"}[l["kind"]]
-            # the link note is our own wording, so the model never sees it: only the relation and the source text
+            # the link note is our own wording, so the model never sees it: only the relation and the whole source text.
+            # Runs recorded before 2026-12-12 round 1 cut this text at 3,000 characters (see REVIEW.md, C5).
             out.append({"section_id": other, "relation": f"{s['id']} {rel} {other}",
-                        "title": o["title"], "text": o["text"][:3000]})
+                        "title": o["title"], "text": o["text"]})
         return out

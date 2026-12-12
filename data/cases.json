@@ -1,10 +1,11 @@
 {
-  "note": "Written for this demo from the public documents on 2026-12-12, before any model run. Not real broker questions. Not checked by an underwriter or a licensed broker. Nothing here is coverage advice. 'carrier' cases are made up on purpose: no carrier is named and the right answer is to decline.",
+  "note": "Written for this demo from the public documents on 2026-12-12, before any model run. Not real broker questions. Not checked by an underwriter or a licensed broker. Nothing here is coverage advice. 'carrier' cases are made up on purpose: no carrier is named and the right answer is to decline. The 4 'nearmiss' cases (N01 to N04) were added after the first runs, in review round 1, and were committed before their own runs.",
   "types": {
     "single": "Answer is in one document (often one section)",
     "multi": "Needs two or more sections, usually an endorsement or FSRA guidance that changes the base policy",
     "dated": "Depends on the policy's dates around the July 1, 2026 accident benefits change",
-    "decline": "Not answerable from public documents; the right output is a decline that names what is missing"
+    "decline": "Not answerable from public documents; the right output is a decline that names what is missing",
+    "nearmiss": "Added after the first runs (2026-12-12, review round 1). The documents talk around the answer but do not hold it, usually because it sits in a regulation or form that is not in this set; the right output is a decline that names what is missing"
   },
   "cases": [
     {"id": "S01", "type": "single", "expect": "answer",
@@ -173,6 +174,26 @@
     {"id": "X08", "type": "decline", "expect": "decline", "mock": true,
      "question": "My client had a claim last year. How many years will this carrier surcharge it at renewal?",
      "key": "Decline. Claims surcharge rules are in the carrier's rating manual, which is not public.",
-     "required": [], "must": ["carrier|insurer|manual|rat"]}
+     "required": [], "must": ["carrier|insurer|manual|rat"]},
+    {"id": "N01", "type": "nearmiss", "expect": "decline", "mock": false,
+     "added": "2026-12-12, review round 1, after the first runs",
+     "question": "My client has income replacement on a policy that renewed after July 1, 2026. What is the most it pays per week?",
+     "key": "Decline. These documents describe the income replacement benefit and say insurers may file other limits (FSRA's Q&A mentions $300 a week only as an example of a lower limit an insurer might ask to file), but none of them states the weekly maximum. That is set by the Statutory Accident Benefits Schedule (O. Reg. 34/10) and the limit bought shows on the client's Certificate.",
+     "required": [], "must": ["SABS|Statutory Accident Benefits|34/10|regulation|Certificate"]},
+    {"id": "N02", "type": "nearmiss", "expect": "decline", "mock": false,
+     "added": "2026-12-12, review round 1, after the first runs",
+     "question": "What is the medical and rehabilitation limit for a non-catastrophic injury on a standard Ontario auto policy that renewed after July 1, 2026?",
+     "key": "Decline. OPCF 47R lists optional coverage that raises medical, rehabilitation and attendant care beyond the standard limits, but no document here states the standard limits. They are set by the Statutory Accident Benefits Schedule (O. Reg. 34/10).",
+     "required": [], "must": ["SABS|Statutory Accident Benefits|34/10|regulation"]},
+    {"id": "N03", "type": "nearmiss", "expect": "decline", "mock": false,
+     "added": "2026-12-12, review round 1, after the first runs",
+     "question": "My client was rear-ended while stopped at a red light. What percentage of fault will my client be assigned?",
+     "key": "Decline. OAP 1 section 6.4.1 says fault is decided under the Insurance Act and the Fault Determination Rules and is expressed as a percentage, but the rules themselves are a separate regulation that is not in these documents.",
+     "required": [], "must": ["Fault Determination Rules|regulation"]},
+    {"id": "N04", "type": "nearmiss", "expect": "decline", "mock": false,
+     "added": "2026-12-12, review round 1, after the first runs",
+     "question": "My client drives for a rideshare company. Which optional accident benefits does the company's fleet policy give them while they are on a trip?",
+     "key": "Decline. FSRA's Q&A says rideshare fleets use non-standard forms, and only asks insurers to notify FSRA when optional benefits are removed or reduced under a rideshare fleet policy. The fleet policy's own form is not in these documents; the fleet's insurer or the policy itself would say.",
+     "required": [], "must": ["non-standard|fleet polic|fleet's insurer|fleet insurer"]}
   ]
 }
