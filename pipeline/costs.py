@@ -2,6 +2,7 @@
 
 Cost is the CLI's own total_cost_usd per call (list price for the tokens it reports, including prompt
 caching). Latency is the CLI's duration_ms (model time for the whole answer, all tool turns included).
+Only the 41 questions every configuration ran count; the near-miss questions added later are left out.
 """
 import json, re, statistics
 from collections import defaultdict
@@ -12,6 +13,8 @@ results = json.load(open(DATA / "results.json", encoding="utf-8"))
 groups = defaultdict(list)
 for t in sorted((DATA / "traces").glob("*.json")):
     d = json.load(open(t, encoding="utf-8"))
+    if d.get("added"):
+        continue  # cost and time cover the 41 questions every configuration ran
     g = re.sub(r"-r\d+$", "", d["label"])
     outcomes = {c["case_id"]: c["outcome"] for c in results[d["label"]]["cases"]}
     for r in d["cases"]:

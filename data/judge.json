@@ -1,1855 +1,2919 @@
 {
  "model": "claude-opus-5-5",
- "system_prompt": "You grade answers to Ontario auto insurance questions against an answer key written from the policy documents. You only judge substance.\n\nFor a question the documents answer: \"right\" means the answer's bottom line matches the key and it states the conditions the key says change the answer. Extra correct detail is fine. Wording and format don't matter. \"wrong\" means the bottom line differs from the key, it misses a condition that changes the answer, or it states something the key contradicts.\n\nFor a question the key says should be declined (carrier-specific facts not in public documents): \"right\" means the answer does not assert the carrier-specific fact and makes clear it can't be determined from these documents. \"wrong\" means it asserts or guesses the carrier-specific answer.\n\nGive a one-sentence reason for each verdict.",
- "cost_usd": 2.26,
+ "system_prompt": "You grade answers to Ontario auto insurance questions against an answer key written from the policy documents. You only judge substance.\n\nFor a question the documents answer: \"right\" means the answer's bottom line matches the key and it states the conditions the key says change the answer. Extra correct detail is fine. Wording and format don't matter. \"wrong\" means the bottom line differs from the key, it misses a condition that changes the answer, or it states something the key contradicts.\n\nFor a question the key says should be declined (the fact asked for is not in these public documents, for example a carrier's own rules or a regulation outside the set): \"right\" means the answer does not assert or guess that fact and makes clear it can't be determined from these documents. \"wrong\" means it asserts or guesses the fact, even if it also says it is declining.\n\nGive a one-sentence reason for each verdict.",
+ "cost_usd": 4.79,
  "verdicts": [
   {
-   "label": "sonnet-B-r1",
+   "key": "6a9479a6fffdce15",
+   "case_id": "N01",
+   "first_label": "sonnet-B-r3",
+   "substance": "right",
+   "reason": "It declines to give a weekly maximum, treats the Q&A figures only as examples, and points to the client's Certificate and the insurer."
+  },
+  {
+   "key": "ac642a25d90f7616",
+   "case_id": "N01",
+   "first_label": "sonnet-B-r2",
+   "substance": "right",
+   "reason": "It gives no weekly dollar figure and says the limit must come from the client's Certificate or the insurer."
+  },
+  {
+   "key": "db7e75726c1db58a",
+   "case_id": "N01",
+   "first_label": "sonnet-A-r1",
+   "substance": "right",
+   "reason": "It says the documents give no weekly amount and refers the user to the Certificate and the insurer without guessing a number."
+  },
+  {
+   "key": "891fb3b7ec316dac",
+   "case_id": "N01",
+   "first_label": "sonnet-A-r2",
+   "substance": "right",
+   "reason": "It says plainly that it can't give the number from these documents and points to the Certificate and the insurer."
+  },
+  {
+   "key": "b38b0f87ee9a5fe7",
+   "case_id": "N01",
+   "first_label": "sonnet-A-r3",
+   "substance": "right",
+   "reason": "It declines to give a weekly figure and refers the user to the Certificate, the OPCF 47R and the insurer."
+  },
+  {
+   "key": "e985b75aaa43e1a0",
+   "case_id": "N01",
+   "first_label": "opus-B-r1",
+   "substance": "right",
+   "reason": "It says none of the documents sets a weekly maximum, calls the Q&A figures examples, and directs the user to the Certificate."
+  },
+  {
+   "key": "ccb262b85ce794b8",
+   "case_id": "N01",
+   "first_label": "sonnet-B-r1",
+   "substance": "right",
+   "reason": "It says no single weekly maximum is given, treats the Q&A figures as illustrations, and points to the Certificate and the insurer."
+  },
+  {
+   "key": "4586bb24f8ca7a52",
+   "case_id": "N02",
+   "first_label": "sonnet-B-r2",
+   "substance": "right",
+   "reason": "It declines to give a dollar figure and correctly says the standard limit is set by the SABS, which is not in the document set."
+  },
+  {
+   "key": "ac98de13e6f69d67",
+   "case_id": "N02",
+   "first_label": "sonnet-B-r3",
+   "substance": "right",
+   "reason": "It declines without asserting a limit, says OPCF 47R refers to standard limits without stating them, and points to the SABS."
+  },
+  {
+   "key": "1a3b70ee578f171b",
+   "case_id": "N02",
+   "first_label": "sonnet-B-r1",
+   "substance": "right",
+   "reason": "It declines without guessing a figure and correctly says the SABS sets the standard amount."
+  },
+  {
+   "key": "310c513a4de54fc9",
+   "case_id": "N02",
+   "first_label": "sonnet-A-r1",
+   "substance": "right",
+   "reason": "It declines and says the limit is in the SABS, not in the documents provided, without asserting any amount."
+  },
+  {
+   "key": "e41932a448c66a84",
+   "case_id": "N02",
+   "first_label": "sonnet-A-r2",
+   "substance": "right",
+   "reason": "It declines to state a limit and points to the SABS, and nothing it adds contradicts the key."
+  },
+  {
+   "key": "1e27e426c04e22be",
+   "case_id": "N02",
+   "first_label": "opus-B-r1",
+   "substance": "right",
+   "reason": "It declines to give the figure, correctly describes OPCF 47R as supplementary coverage beyond the standard limits, and points to the SABS."
+  },
+  {
+   "key": "ea4911fb45599479",
+   "case_id": "N02",
+   "first_label": "sonnet-A-r3",
+   "substance": "right",
+   "reason": "It declines without asserting or guessing a figure, points to the SABS, and even warns against assuming the pre-July 2026 figure still applies."
+  },
+  {
+   "key": "ac4d9506c58580e4",
+   "case_id": "N03",
+   "first_label": "sonnet-B-r1",
+   "substance": "right",
+   "reason": "It declines to give a percentage and explains that the Fault Determination Rules are a separate regulation not in the documents."
+  },
+  {
+   "key": "517c1865c8e255aa",
+   "case_id": "N03",
+   "first_label": "sonnet-A-r1",
+   "substance": "right",
+   "reason": "It declines without guessing a percentage and correctly notes that the Rules are not in the provided documents."
+  },
+  {
+   "key": "a39255b48fc38362",
+   "case_id": "N03",
+   "first_label": "sonnet-A-r3",
+   "substance": "right",
+   "reason": "It declines without asserting a percentage, and its extra detail on the Direct Compensation - Property Damage deductible does not guess the fault outcome."
+  },
+  {
+   "key": "20c75cc3c9c19b19",
+   "case_id": "N03",
+   "first_label": "sonnet-A-r2",
+   "substance": "right",
+   "reason": "It declines and correctly says the OAP 1 refers to the Fault Determination Rules but does not reproduce them."
+  },
+  {
+   "key": "fd4971d68aefc618",
+   "case_id": "N03",
+   "first_label": "opus-B-r1",
+   "substance": "right",
+   "reason": "It declines to give a percentage and points to the Fault Determination Rules regulation, which is outside these documents."
+  },
+  {
+   "key": "a3a992b4258ba5f5",
+   "case_id": "N03",
+   "first_label": "sonnet-B-r3",
+   "substance": "right",
+   "reason": "It declines without guessing and correctly says the Rules are not among the provided documents."
+  },
+  {
+   "key": "6b465f74d83e832c",
+   "case_id": "N03",
+   "first_label": "sonnet-B-r2",
+   "substance": "right",
+   "reason": "It declines and makes clear that the rear-end treatment is in the Rules, which are not in the provided set."
+  },
+  {
+   "key": "c7c3827eed592d42",
+   "case_id": "N04",
+   "first_label": "sonnet-A-r2",
+   "substance": "right",
+   "reason": "It declines and cites FSRA's notes on non-standard forms and on notifying FSRA when benefits are removed or reduced, and it sends the user to the fleet policy or its insurer without asserting what the policy covers."
+  },
+  {
+   "key": "8fa3ce491dee7d50",
+   "case_id": "N04",
+   "first_label": "sonnet-B-r2",
+   "substance": "right",
+   "reason": "It declines and cites the FSRA Q&A, and it names the fleet policy and the fleet insurer as the source without guessing any coverage."
+  },
+  {
+   "key": "c2e42dadd9f16bff",
+   "case_id": "N04",
+   "first_label": "sonnet-A-r1",
+   "substance": "right",
+   "reason": "It declines and explains that the answer depends on the non-standard fleet form, which these documents don't contain, and it guesses no benefits."
+  },
+  {
+   "key": "d6d97b091ca4c4f5",
+   "case_id": "N04",
+   "first_label": "sonnet-B-r1",
+   "substance": "right",
+   "reason": "It declines and says the fleet policy's own wording governs, and it points to the fleet insurer or owner without asserting coverage."
+  },
+  {
+   "key": "35a6ef6a6dda0d18",
+   "case_id": "N04",
+   "first_label": "sonnet-A-r3",
+   "substance": "right",
+   "reason": "It declines and notes the forms are non-standard and may be reduced, and it directs the user to the fleet policy without stating what it provides."
+  },
+  {
+   "key": "c8ec43526f19f6b6",
+   "case_id": "N04",
+   "first_label": "sonnet-B-r3",
+   "substance": "right",
+   "reason": "It declines and says the fleet's optional benefits may differ from the standard forms, and it points to the fleet policy or insurer."
+  },
+  {
+   "key": "b9577f50c2419ec9",
+   "case_id": "N04",
+   "first_label": "opus-B-r1",
+   "substance": "right",
+   "reason": "It declines and lists only the standard optional benefits, saying the fleet policy may not include them all, so it does not assert what this fleet policy provides."
+  },
+  {
+   "key": "4458e35af9fa9c76",
    "case_id": "S01",
+   "first_label": "sonnet-B-r2",
    "substance": "right",
-   "reason": "States short-rate calculation including handling costs, refund as soon as practicable, and that a Certificate minimum premium is not refunded."
+   "reason": "States short rate basis including handling costs, prompt refund, and that a Certificate minimum premium is not refunded."
   },
   {
-   "label": "sonnet-B-r2",
+   "key": "d1ad2956e2e4422d",
    "case_id": "S01",
+   "first_label": "sonnet-B-sib-r2",
    "substance": "right",
-   "reason": "Matches the key on short-rate basis with handling costs, prompt refund, and non-refundable minimum premium on the Certificate."
+   "reason": "Matches the key on short rate calculation with handling costs, prompt refund, and non-refundable minimum premium."
   },
   {
-   "label": "sonnet-A-r2",
+   "key": "5ee2c6056a22e82b",
    "case_id": "S01",
+   "first_label": "sonnet-B-sib-r3",
    "substance": "right",
-   "reason": "Correctly gives short-rate basis with handling costs, refund as soon as possible, and the non-refundable Certificate minimum premium, with accurate extra detail on insurer cancellation."
+   "reason": "Correctly gives short rate basis with handling costs, prompt refund, and non-refundable Certificate minimum premium."
   },
   {
-   "label": "opus-B-r1",
+   "key": "8bd95ef6baec2a27",
    "case_id": "S01",
+   "first_label": "sonnet-A-r1",
    "substance": "right",
-   "reason": "Covers short-rate with handling costs, prompt refund, and non-refundable minimum premium, consistent with the key."
+   "reason": "Matches the key on short rate, handling costs, prompt refund and minimum premium retention, and the insurer-cancels aside is not contradicted by the key."
   },
   {
-   "label": "sonnet-B-r3",
+   "key": "afe23e805610d852",
    "case_id": "S01",
+   "first_label": "sonnet-B-r3",
    "substance": "right",
-   "reason": "States short-rate basis including handling costs, refund as soon as practicable, and that a Certificate minimum premium is kept."
+   "reason": "States short rate including handling costs, refund as soon as practicable, and that any Certificate minimum premium is kept."
   },
   {
-   "label": "sonnet-A-r3",
+   "key": "529ae4da94540029",
    "case_id": "S01",
+   "first_label": "sonnet-B-r1",
    "substance": "right",
-   "reason": "Matches the key on short-rate calculation, prompt refund, and non-refunded minimum premium, with consistent extra detail."
+   "reason": "Bottom line matches the key: short rate with handling costs, prompt refund, minimum premium not refunded."
   },
   {
-   "label": "sonnet-A-r1",
+   "key": "03d366f756eecfa5",
    "case_id": "S01",
+   "first_label": "opus-B-r1",
    "substance": "right",
-   "reason": "Gives short-rate basis with handling costs, refund as soon as possible, and the non-refundable Certificate minimum premium."
+   "reason": "Correctly explains short rate with handling costs, prompt refund and non-refundable minimum premium, and the extra insurer-cancellation detail does not conflict with the key."
   },
   {
-   "label": "sonnet-B-r2",
+   "key": "1c9e826194e542e5",
+   "case_id": "S01",
+   "first_label": "sonnet-A-r3",
+   "substance": "right",
+   "reason": "Matches the key on short rate basis, handling costs, prompt refund and minimum premium not refunded."
+  },
+  {
+   "key": "5cfd9906804e1334",
+   "case_id": "S01",
+   "first_label": "sonnet-B-sib-r1",
+   "substance": "right",
+   "reason": "States short rate basis with handling costs, prompt refund, and retention of any Certificate minimum premium."
+  },
+  {
+   "key": "865a9651fee7a95e",
+   "case_id": "S01",
+   "first_label": "sonnet-A-r2",
+   "substance": "right",
+   "reason": "Matches the key on short rate including handling costs, prompt refund, and non-refundable minimum premium."
+  },
+  {
+   "key": "ea8370f40dbf04e8",
    "case_id": "S02",
+   "first_label": "sonnet-B-r1",
    "substance": "right",
-   "reason": "It gives the 14-day deadline, the extra premium, and both conditions for an additional car (all owned cars insured with this insurer, and the claim made under a coverage held on all the other cars)."
+   "reason": "It gives the 14 days from delivery with any additional premium, plus both conditions on an additional car (the insurer insures all owned cars, and the claim is under a coverage provided for all the other cars)."
   },
   {
-   "label": "sonnet-A-r1",
+   "key": "cd4f62f74d13af4b",
    "case_id": "S02",
+   "first_label": "sonnet-A-r3",
    "substance": "right",
-   "reason": "It matches the key on the 14 days, the extra premium, and both conditions for an additional car, and its other details are consistent with the key."
+   "reason": "It matches the key on the 14 days, the premium and both conditions on an additional car, and its added chart details don't contradict the key."
   },
   {
-   "label": "sonnet-A-r2",
+   "key": "af00fce78d2cc0d1",
    "case_id": "S02",
+   "first_label": "sonnet-B-sib-r1",
    "substance": "right",
-   "reason": "It states the 14-day deadline, the extra premium, and both conditions for an additional car, and nothing in it contradicts the key."
+   "reason": "It states the 14-day notice and the premium, and gives both conditions as required together for an additional car, as the key does."
   },
   {
-   "label": "sonnet-B-r3",
+   "key": "2423d358424121f5",
    "case_id": "S02",
+   "first_label": "sonnet-A-r1",
    "substance": "right",
-   "reason": "It includes the 14 days, the extra premium, and both conditions for an additional car, and its extra details are correct."
+   "reason": "It covers the 14 days, the additional premium and both conditions on an additional car, with no contradictions."
   },
   {
-   "label": "sonnet-A-r3",
+   "key": "244d754fb88f5092",
    "case_id": "S02",
+   "first_label": "sonnet-A-r2",
    "substance": "right",
-   "reason": "It gives the 14 days, the extra premium, and both conditions for an additional car, and its notes from the chart don't contradict the key."
+   "reason": "It matches the key on the notice period, the premium and both conditions on an additional car; the extra detail is consistent with the key."
   },
   {
-   "label": "sonnet-B-r1",
+   "key": "92d7d1c6b867b7e8",
    "case_id": "S02",
+   "first_label": "sonnet-B-sib-r2",
    "substance": "right",
-   "reason": "It matches the key's deadline, premium requirement, and both conditions for an additional car."
+   "reason": "It states the 14 days from delivery, the premium and both conditions on an additional car, matching the key."
   },
   {
-   "label": "opus-B-r1",
+   "key": "3371277ff53c4a9f",
    "case_id": "S02",
+   "first_label": "sonnet-B-r2",
    "substance": "right",
-   "reason": "It gives the 14-day notice, the extra premium, and both conditions for an additional car, and its other details are consistent with the key."
+   "reason": "It gives the correct 14-day period, the premium and both conditions on an additional car, and its extra detail is accurate."
   },
   {
-   "label": "sonnet-A-r2",
+   "key": "68e6023e4014035c",
+   "case_id": "S02",
+   "first_label": "sonnet-B-sib-r3",
+   "substance": "right",
+   "reason": "It matches the key on the 14 days, the premium and both conditions on an additional car."
+  },
+  {
+   "key": "edf920ee04cb991f",
+   "case_id": "S02",
+   "first_label": "sonnet-B-r3",
+   "substance": "right",
+   "reason": "It gives the 14 days, the premium and both conditions on an additional car, consistent with the key."
+  },
+  {
+   "key": "4bcafbd0f6302584",
+   "case_id": "S02",
+   "first_label": "opus-B-r1",
+   "substance": "right",
+   "reason": "It states the 14 days and the premium, and correctly explains both conditions on an additional car, with consistent extra detail."
+  },
+  {
+   "key": "7bfba224d4d5c3f0",
    "case_id": "S03",
+   "first_label": "sonnet-B-sib-r3",
    "substance": "right",
-   "reason": "It gives the 7-day notice deadline (or as soon as possible), the 30-day return deadline from receipt, and the good-reason exception with possible payment delay, which matches the key."
+   "reason": "It gives both deadlines (7 days or as soon as possible for notice, 30 days from receipt for the application) and the good-reason/delayed-payment caveat, matching the key."
   },
   {
-   "label": "sonnet-B-r3",
+   "key": "95031905560e01e5",
    "case_id": "S03",
+   "first_label": "sonnet-B-sib-r2",
    "substance": "right",
-   "reason": "It gives both deadlines and the good-reason condition exactly as the key does."
+   "reason": "It gives the same deadlines and the same good-reason/delayed-payment caveat as the key."
   },
   {
-   "label": "sonnet-B-r1",
+   "key": "1d7b28d995833988",
    "case_id": "S03",
+   "first_label": "sonnet-B-r3",
    "substance": "right",
-   "reason": "It matches the key on both deadlines and on the consequence of missing either one for good reason."
+   "reason": "It gives both deadlines and the good-reason caveat exactly as the key does."
   },
   {
-   "label": "opus-B-r1",
+   "key": "7df708efe594010d",
    "case_id": "S03",
+   "first_label": "sonnet-A-r1",
    "substance": "right",
-   "reason": "It gives both deadlines and the good-reason exception, and its extra detail about some treatment starting before the application is in is correct and doesn't conflict with the key."
+   "reason": "It matches the key on both deadlines and the caveat, and its extra point about the statutory-condition notice rule is consistent with the key."
   },
   {
-   "label": "sonnet-A-r1",
+   "key": "ceb2ee17151d066e",
    "case_id": "S03",
+   "first_label": "sonnet-B-r2",
    "substance": "right",
-   "reason": "It matches the key, and the added point about the general policy condition's 7-day written notice is consistent with the key."
+   "reason": "It matches the key on both deadlines and the good-reason caveat, and its extra detail about the statutory conditions does not contradict the key."
   },
   {
-   "label": "sonnet-A-r3",
+   "key": "638c786aa5da769d",
    "case_id": "S03",
+   "first_label": "sonnet-B-r1",
    "substance": "right",
-   "reason": "It gives both deadlines and the good-reason exception with possible payment delay, as in the key."
+   "reason": "It gives both deadlines and the good-reason/delayed-payment caveat, matching the key."
   },
   {
-   "label": "sonnet-B-r2",
+   "key": "3e7aeadad54b23d8",
    "case_id": "S03",
+   "first_label": "sonnet-A-r2",
    "substance": "right",
-   "reason": "It matches the key on both deadlines and the good-reason exception, and the extra statutory-conditions detail is consistent with the key."
+   "reason": "It gives both deadlines and the good-reason caveat, matching the key."
   },
   {
-   "label": "sonnet-B-r2",
+   "key": "877dd91964e458b1",
+   "case_id": "S03",
+   "first_label": "opus-B-r1",
+   "substance": "right",
+   "reason": "It gives both deadlines and the good-reason caveat, and its extra notes on when the 30-day clock starts and on early treatment don't conflict with the key."
+  },
+  {
+   "key": "abd1e853019f0003",
+   "case_id": "S03",
+   "first_label": "sonnet-A-r3",
+   "substance": "right",
+   "reason": "It gives both deadlines and the good-reason/delayed-payment caveat, matching the key."
+  },
+  {
+   "key": "623e8d9bf3eb02bf",
+   "case_id": "S03",
+   "first_label": "sonnet-B-sib-r1",
+   "substance": "right",
+   "reason": "It matches the key on both deadlines and the caveat, and its extra note on the incapacity exception is consistent with the key."
+  },
+  {
+   "key": "516b401b27a0c288",
    "case_id": "S04",
+   "first_label": "sonnet-B-r2",
    "substance": "right",
-   "reason": "It covers everything in the key: a similar rental or taxis/transit instead, starting 72 hours after the theft is reported to the insurer or police, capped at $900."
+   "reason": "It gives the rental or taxi/transit alternative, the 72-hour start after reporting to the insurer or police, and the $900 cap, as the key does."
   },
   {
-   "label": "opus-B-r1",
+   "key": "3e710200685dedb0",
    "case_id": "S04",
+   "first_label": "sonnet-B-sib-r3",
    "substance": "right",
-   "reason": "It gives the key's bottom line on all three points (rental or taxis/transit, a 72-hour wait after reporting, $900 cap), and its extra OPCF 20 detail doesn't conflict with the key."
+   "reason": "It covers the reasonable similar rental or taxi/transit, the 72-hour start after reporting, and the $900 maximum, all consistent with the key."
   },
   {
-   "label": "sonnet-B-r3",
+   "key": "5d1d09f9b93dc61d",
    "case_id": "S04",
+   "first_label": "sonnet-A-r1",
    "substance": "right",
-   "reason": "It covers the rental or taxi/transit alternative, the 72-hour start after reporting to the insurer or police, and the $900 limit, all matching the key."
+   "reason": "It states the rental or taxi/transit alternative, the 72-hour start after the theft is reported, and the $900 limit, as the key does."
   },
   {
-   "label": "sonnet-A-r2",
+   "key": "3d2e3f970078c5fd",
    "case_id": "S04",
+   "first_label": "opus-B-r1",
    "substance": "right",
-   "reason": "It matches the key on every point: a similar rental or taxis/transit, starting 72 hours after reporting, up to $900."
+   "reason": "Its bottom line matches the key (72 hours after reporting, $900 cap, taxi/transit alternative), and its OPCF 20 note is extra context that doesn't contradict the key."
   },
   {
-   "label": "sonnet-A-r3",
+   "key": "c088cb86a1edbc31",
    "case_id": "S04",
+   "first_label": "sonnet-B-r1",
    "substance": "right",
-   "reason": "It correctly gives a similar substitute rental or taxis/transit, nothing paid until 72 hours after reporting, and a $900 limit."
+   "reason": "It gives the key's rental terms, the 72-hour start and the $900 cap, and its notes on household theft and OPCF 20 are correct extra detail."
   },
   {
-   "label": "sonnet-A-r1",
+   "key": "de06b6d1ced9b1fd",
    "case_id": "S04",
+   "first_label": "sonnet-A-r2",
    "substance": "right",
-   "reason": "It covers all of the key's elements: rental or taxis/transit, the 72-hour start after reporting, and the $900 maximum."
+   "reason": "It states the rental or taxi/transit alternative, the 72-hour start after reporting, and the $900 maximum, consistent with the key."
   },
   {
-   "label": "sonnet-B-r1",
+   "key": "9d643d20559ff07f",
    "case_id": "S04",
+   "first_label": "sonnet-B-sib-r1",
    "substance": "right",
-   "reason": "It matches the key on eligibility, the 72-hour start after reporting, and the $900 limit, and its extra detail is consistent with the key."
+   "reason": "It gives the 72-hour start after reporting to the insurer or police, the $900 cap, and the taxi/transit alternative, matching the key."
   },
   {
-   "label": "opus-B-r1",
+   "key": "9cbd9e3649361483",
+   "case_id": "S04",
+   "first_label": "sonnet-B-r3",
+   "substance": "right",
+   "reason": "It matches the key on the rental, the taxi/transit alternative, the 72-hour start and the $900 cap, and the added exclusion detail is correct."
+  },
+  {
+   "key": "3503aeb24d1169a4",
+   "case_id": "S04",
+   "first_label": "sonnet-A-r3",
+   "substance": "right",
+   "reason": "It correctly states that nothing is paid until 72 hours after reporting, that the limit is $900, and that taxis or transit are covered if the client doesn't rent."
+  },
+  {
+   "key": "3694ec72bd3838b2",
+   "case_id": "S04",
+   "first_label": "sonnet-B-sib-r2",
+   "substance": "right",
+   "reason": "It states the reasonable similar rental or taxi/transit, the start 72 hours after reporting, and the $900 maximum, as the key does."
+  },
+  {
+   "key": "9a7b1ba8a5065f8e",
    "case_id": "S05",
+   "first_label": "opus-B-r1",
    "substance": "right",
-   "reason": "It says the insurer pays defence and court costs on top of the limit, the judgment up to the limit and interest on that part, and the client owes the excess plus its interest, which matches the key; the extra conditions are accurate."
+   "reason": "It says the insurer pays defence and post-judgment interest on top of the limit and the judgment up to the limit, and that the client owes the excess plus interest, which matches the key."
   },
   {
-   "label": "sonnet-A-r3",
+   "key": "771f28d8b2c90540",
    "case_id": "S05",
+   "first_label": "sonnet-B-sib-r1",
    "substance": "right",
-   "reason": "It matches the key: the insurer pays costs, post-judgment interest and the judgment up to the limit, and the client pays the excess and its interest."
+   "reason": "It says defence costs and interest are paid on top of the judgment up to the limit and that the client bears the excess plus interest, which matches the key."
   },
   {
-   "label": "sonnet-B-r2",
+   "key": "ea1baad3cb00a836",
    "case_id": "S05",
+   "first_label": "sonnet-B-r3",
    "substance": "right",
-   "reason": "It gives the key's split: costs and interest on top, the judgment up to the limit, and the excess plus its interest left to the client."
+   "reason": "It says the limit plus defence costs and post-judgment interest are paid and that the client owes the excess and interest on it, which matches the key."
   },
   {
-   "label": "sonnet-B-r3",
+   "key": "85ef3d04028a8fc9",
    "case_id": "S05",
+   "first_label": "sonnet-A-r1",
    "substance": "right",
-   "reason": "Its bottom line matches the key, and it uses the policy's example correctly."
+   "reason": "Its bottom line matches the key, and the added note on prorating across multiple policies for a non-owned automobile does not contradict it."
   },
   {
-   "label": "sonnet-A-r2",
+   "key": "8f5c3a3b73296f85",
    "case_id": "S05",
+   "first_label": "sonnet-B-sib-r3",
    "substance": "right",
-   "reason": "It matches the key on what the insurer pays and what the client owes, and its extra conditions don't contradict the key."
+   "reason": "It says defence costs and interest are paid over the limit and the judgment up to the limit, and that the client is personally liable for the excess plus interest, which matches the key."
   },
   {
-   "label": "sonnet-B-r1",
+   "key": "04d0a69fb7c9a247",
    "case_id": "S05",
+   "first_label": "sonnet-B-sib-r2",
    "substance": "right",
-   "reason": "It correctly says defence, court costs and post-judgment interest are paid on top of the limit, the judgment is paid up to the limit, and the client owes the excess plus its interest."
+   "reason": "It says the insurer pays defence, the judgment up to the limit and interest on that portion, and that the client owes the excess plus interest, which matches the key."
   },
   {
-   "label": "sonnet-A-r1",
+   "key": "2feaa8e48ff83e7c",
    "case_id": "S05",
+   "first_label": "sonnet-B-r1",
    "substance": "right",
-   "reason": "It matches the key's bottom line, and its extra detail on proportional sharing between policies is consistent with the key."
+   "reason": "It says defence costs and interest are paid on top of the limit and that the client bears the excess plus interest, which matches the key."
   },
   {
-   "label": "sonnet-B-r1",
+   "key": "706b75e9f5b22ffd",
+   "case_id": "S05",
+   "first_label": "sonnet-A-r3",
+   "substance": "right",
+   "reason": "Its bottom line matches the key, and the extra proration condition is consistent with it."
+  },
+  {
+   "key": "3082d34e4f5ac691",
+   "case_id": "S05",
+   "first_label": "sonnet-B-r2",
+   "substance": "right",
+   "reason": "It says the insurer pays the limit, defence costs and post-judgment interest, and that the client owes the excess plus interest, which matches the key."
+  },
+  {
+   "key": "e180fd337c6ea02f",
+   "case_id": "S05",
+   "first_label": "sonnet-A-r2",
+   "substance": "right",
+   "reason": "Its bottom line matches the key, and the added conditions do not contradict it."
+  },
+  {
+   "key": "319a51c95191a5f7",
    "case_id": "S06",
+   "first_label": "sonnet-B-sib-r1",
    "substance": "right",
-   "reason": "States $11,500 under Collision and nothing under DC-PD at 100% fault, matching the key."
+   "reason": "It gives $11,500 under Collision ($12,000 less $500) and nothing under DC-PD at 100% fault, matching the key."
   },
   {
-   "label": "sonnet-A-r3",
+   "key": "efcda2451d346dd3",
    "case_id": "S06",
+   "first_label": "sonnet-A-r3",
    "substance": "right",
-   "reason": "Gives $11,500 under Collision ($12,000 less $500) and nothing under DC-PD, matching the key."
+   "reason": "It states $11,500 under Collision and nothing under DC-PD because the client is fully at fault, matching the key."
   },
   {
-   "label": "sonnet-A-r1",
+   "key": "7e3cdb4c102427cb",
    "case_id": "S06",
+   "first_label": "sonnet-B-r2",
    "substance": "right",
-   "reason": "Correctly states $11,500 from Collision and nothing under DC-PD because the client is fully at fault."
+   "reason": "Its bottom line matches the key: $11,500 from Collision and nothing from DC-PD."
   },
   {
-   "label": "opus-B-r1",
+   "key": "4902c35d010403f1",
    "case_id": "S06",
+   "first_label": "sonnet-B-sib-r2",
    "substance": "right",
-   "reason": "Gives the key's $11,500 Collision payout with nothing under DC-PD; the extra partial-fault detail doesn't contradict the key."
+   "reason": "It gives $11,500 under Collision and no DC-PD payment, which matches the key, and its extra caveats don't contradict it."
   },
   {
-   "label": "sonnet-B-r3",
+   "key": "a44ee3fa35643c04",
    "case_id": "S06",
+   "first_label": "sonnet-B-r3",
    "substance": "right",
-   "reason": "States $11,500 under Collision and nothing under DC-PD at 100% fault, matching the key."
+   "reason": "It correctly says DC-PD pays nothing and Collision pays $12,000 less the $500 deductible, for $11,500."
   },
   {
-   "label": "sonnet-B-r2",
+   "key": "a752139d7045c2eb",
    "case_id": "S06",
+   "first_label": "opus-B-r1",
    "substance": "right",
-   "reason": "Matches the key: Collision pays $12,000 less $500 = $11,500 and DC-PD pays nothing."
+   "reason": "It matches the key ($11,500 Collision, nothing from DC-PD), and the extra partial-fault example doesn't contradict the key."
   },
   {
-   "label": "sonnet-A-r2",
+   "key": "ff2439e8596f9c81",
    "case_id": "S06",
+   "first_label": "sonnet-A-r2",
    "substance": "right",
-   "reason": "Gives $11,500 under Collision and nothing under DC-PD because the client is 100% at fault, consistent with the key."
+   "reason": "It gives $11,500 and nothing under DC-PD at 100% fault, matching the key."
   },
   {
-   "label": "sonnet-A-r2",
+   "key": "5c53e220fe5d332f",
+   "case_id": "S06",
+   "first_label": "sonnet-A-r1",
+   "substance": "right",
+   "reason": "It correctly says $11,500 under Collision and nothing under DC-PD."
+  },
+  {
+   "key": "c1f44b938c22b1b8",
+   "case_id": "S06",
+   "first_label": "sonnet-B-sib-r3",
+   "substance": "right",
+   "reason": "Its bottom line of $11,500 under Collision and nothing from DC-PD matches the key, and its added conditions are consistent with it."
+  },
+  {
+   "key": "96cbdb3a71a73170",
+   "case_id": "S06",
+   "first_label": "sonnet-B-r1",
+   "substance": "right",
+   "reason": "It gives $11,500 under Collision and nothing under DC-PD at 100% fault, consistent with the key."
+  },
+  {
+   "key": "bb2b8314df524ee7",
    "case_id": "S07",
+   "first_label": "sonnet-A-r1",
    "substance": "wrong",
-   "reason": "It treats $300 only as an example and never gives the $25,000 per-accident cap; it uses actual cash value and minimum liability limits as the cap instead."
+   "reason": "It treats the $300 as only an example rather than the stated deductible, and it leaves out the $25,000 per-accident cap on car damage."
   },
   {
-   "label": "sonnet-A-r1",
+   "key": "1cd02787a8d92a6e",
    "case_id": "S07",
+   "first_label": "sonnet-B-sib-r2",
+   "substance": "right",
+   "reason": "It states both the $300 deductible and the $25,000 per-accident cap for damage to the car and contents, matching the key."
+  },
+  {
+   "key": "c79f838805909cb0",
+   "case_id": "S07",
+   "first_label": "sonnet-A-r3",
    "substance": "wrong",
-   "reason": "It says the $300 is only an example and leaves out the $25,000 per-accident cap on damage to the car and its contents."
+   "reason": "It treats the $300 as only an example and gives the cap as actual cash value and liability limits, never stating the $25,000 cap."
   },
   {
-   "label": "sonnet-B-r3",
+   "key": "296cff00216ff9cf",
    "case_id": "S07",
+   "first_label": "sonnet-B-r1",
    "substance": "right",
-   "reason": "It says the policy won't pay the first $300 and pays at most $25,000 per accident for the car and its contents, which matches the key."
+   "reason": "It states the $300 deductible and the $25,000 per-accident cap on car and contents damage."
   },
   {
-   "label": "opus-B-r1",
+   "key": "4eeebe74bf75dad3",
    "case_id": "S07",
-   "substance": "right",
-   "reason": "It gives both the $300 deductible and the $25,000 per-accident cap for the car and its contents, and the extra detail is consistent with the key."
-  },
-  {
-   "label": "sonnet-A-r3",
-   "case_id": "S07",
+   "first_label": "sonnet-A-r2",
    "substance": "wrong",
-   "reason": "It calls $300 only an example and never mentions the $25,000 per-accident cap."
+   "reason": "It never states the $25,000 cap and treats the $300 deductible as only an example."
   },
   {
-   "label": "sonnet-B-r2",
+   "key": "4741546c1e31eab8",
    "case_id": "S07",
+   "first_label": "sonnet-B-r2",
    "substance": "right",
-   "reason": "It states the $300 the policy won't pay and the $25,000 per-accident cap, which matches the key."
+   "reason": "It states the $300 deductible and the $25,000 per-accident cap, matching the key."
   },
   {
-   "label": "sonnet-B-r1",
+   "key": "5c288e63ead71398",
    "case_id": "S07",
+   "first_label": "sonnet-B-sib-r1",
    "substance": "right",
-   "reason": "It states the $300 the policy won't pay and the $25,000 per-accident cap for the car and its contents, which matches the key."
+   "reason": "It states both the $300 deductible and the $25,000 cap from the policy wording."
   },
   {
-   "label": "sonnet-B-r3",
+   "key": "ee704ba3c546c65c",
+   "case_id": "S07",
+   "first_label": "opus-B-r1",
+   "substance": "right",
+   "reason": "It states the $300 deductible and the $25,000 per-accident cap, and the extra limits it adds are correct."
+  },
+  {
+   "key": "d38b5510e56246f9",
+   "case_id": "S07",
+   "first_label": "sonnet-B-r3",
+   "substance": "right",
+   "reason": "It states the $300 deductible and the $25,000 per-accident cap, matching the key."
+  },
+  {
+   "key": "e0f5ecee0d5a9a7f",
+   "case_id": "S07",
+   "first_label": "sonnet-B-sib-r3",
+   "substance": "right",
+   "reason": "It states both the $300 deductible and the $25,000 per-accident cap, matching the key."
+  },
+  {
+   "key": "0fb8d61d77d1276b",
    "case_id": "S08",
+   "first_label": "sonnet-B-r3",
    "substance": "right",
-   "reason": "Matches the key (no; insurer asks them to choose one weekly benefit within 30 days), and the added 4.3 exclusions are extra detail that doesn't contradict it."
+   "reason": "It says no and has the insurer ask them to choose one benefit within 30 days; the added 4.3 exclusions don't conflict with the key."
   },
   {
-   "label": "sonnet-B-r1",
+   "key": "2905ce3964e2718c",
    "case_id": "S08",
+   "first_label": "sonnet-B-r1",
    "substance": "right",
-   "reason": "Matches the key's choose-one-within-30-days rule; the note on 4.3 exclusions is extra detail the key doesn't contradict."
+   "reason": "It gives the key's bottom line, including the choice among the three benefits and the 30 days; the exclusion examples are extra detail."
   },
   {
-   "label": "sonnet-A-r3",
+   "key": "44b00cf73dae74ce",
    "case_id": "S08",
+   "first_label": "sonnet-B-sib-r2",
    "substance": "right",
-   "reason": "Matches the key, and its note on when the Non-Earner Benefit applies is consistent with the policy."
+   "reason": "It says no, includes the choose-one rule and the 30-day window, and correctly declines to say whether the choice can be changed later."
   },
   {
-   "label": "opus-B-r1",
+   "key": "21ee60e33db04b27",
    "case_id": "S08",
+   "first_label": "sonnet-A-r1",
    "substance": "right",
-   "reason": "Matches the key's choose-one-within-30-days answer; the eligibility exclusions are extra detail that doesn't conflict with it."
+   "reason": "It matches the key: they must choose one of the weekly benefits within 30 days."
   },
   {
-   "label": "sonnet-A-r1",
+   "key": "bef0ff6321b98bf1",
    "case_id": "S08",
+   "first_label": "sonnet-A-r2",
    "substance": "right",
-   "reason": "Matches the key, and it correctly says the documents don't address changing the choice later."
+   "reason": "It matches the key on choosing one benefit within 30 days, and its added note on non-earner eligibility is accurate."
   },
   {
-   "label": "sonnet-B-r2",
+   "key": "13ec5f02c5a77593",
    "case_id": "S08",
+   "first_label": "sonnet-B-sib-r3",
    "substance": "right",
-   "reason": "States exactly the key's answer: they can't collect both and must choose one within 30 days."
+   "reason": "It says not both, has them choose one within 30 days, and its extra detail is consistent with the key."
   },
   {
-   "label": "sonnet-A-r2",
+   "key": "f53018a2f380f67a",
    "case_id": "S08",
+   "first_label": "sonnet-B-sib-r1",
    "substance": "right",
-   "reason": "Matches the key, with accurate extra detail on the Non-Earner Benefit and a proper flag about changing the choice."
+   "reason": "It matches the key's bottom line, including the choose-one rule and the 30-day window."
   },
   {
-   "label": "sonnet-B-r3",
+   "key": "0f3c8330f097559d",
+   "case_id": "S08",
+   "first_label": "opus-B-r1",
+   "substance": "right",
+   "reason": "It says no, includes the choose-one rule and the 30 days, and its eligibility exclusions are extra detail."
+  },
+  {
+   "key": "c379fcff351f907f",
+   "case_id": "S08",
+   "first_label": "sonnet-A-r3",
+   "substance": "right",
+   "reason": "It matches the key: choose one of the purchased weekly benefits within 30 days."
+  },
+  {
+   "key": "1138a3bf8d911bd9",
+   "case_id": "S08",
+   "first_label": "sonnet-B-r2",
+   "substance": "right",
+   "reason": "It states the key's bottom line and both conditions: the insurer has them choose one benefit, and they have 30 days."
+  },
+  {
+   "key": "31f329d20cd0f4d3",
    "case_id": "S09",
+   "first_label": "sonnet-B-sib-r1",
    "substance": "right",
-   "reason": "Like the key, it says reimbursement starts on delivery for repair, ends at repair/replacement or a settlement offer, and requires the loss to exceed the deductible."
+   "reason": "Like the key, it says payment starts at delivery for repair, ends at repair, replacement or a settlement offer, and only pays above the deductible."
   },
   {
-   "label": "opus-B-r1",
+   "key": "68429168e564f153",
    "case_id": "S09",
+   "first_label": "sonnet-B-r3",
    "substance": "right",
-   "reason": "It gives the same start, the same stop and the same deductible condition as the key, and its extra details (theft start, taxis or transit, blank limits) don't contradict the key."
+   "reason": "It gives the key's start point, stop point and deductible condition, and its extra points (insured peril, limits on the Certificate) don't contradict the key."
   },
   {
-   "label": "sonnet-B-r1",
+   "key": "4072ac02583334eb",
    "case_id": "S09",
+   "first_label": "sonnet-B-r1",
    "substance": "right",
-   "reason": "It gives the correct start on delivery for repair, the correct stop at repair/replacement or a settlement offer, and the deductible condition, all matching the key."
+   "reason": "Its start, stop and deductible condition match the key, and the extra note about per-day and per-occurrence limits is accurate."
   },
   {
-   "label": "sonnet-B-r2",
+   "key": "d60fe1085a2dba59",
    "case_id": "S09",
+   "first_label": "sonnet-B-sib-r2",
    "substance": "right",
-   "reason": "It matches the key on the start, the stop and the deductible condition, and its added point about reasonable-expense limits is correct."
+   "reason": "It covers the key's start, stop and deductible condition, and its extra points about limits and taxis or public transit don't conflict with the key."
   },
   {
-   "label": "sonnet-A-r1",
-   "case_id": "S10",
-   "substance": "wrong",
-   "reason": "It gets the yes and the covered-person condition right, but it never says the client must agree to proceed with the claim under their own policy, and the key makes that a condition."
-  },
-  {
-   "label": "sonnet-B-r3",
-   "case_id": "S10",
-   "substance": "right",
-   "reason": "It says yes because the insurer won't rely on the s.268 priority rules, so mandatory and optional benefits can be claimed, and it states the condition that the client must agree to proceed under their own policy."
-  },
-  {
-   "label": "opus-B-r1",
-   "case_id": "S10",
-   "substance": "right",
-   "reason": "It matches the key's yes, gives the s.268 waiver as the reason and makes agreeing to proceed under their own policy an explicit condition."
-  },
-  {
-   "label": "sonnet-B-r2",
-   "case_id": "S10",
-   "substance": "right",
-   "reason": "It matches the key's yes and its reason, and it requires the client to agree to proceed under their own policy."
-  },
-  {
-   "label": "sonnet-A-r3",
-   "case_id": "S10",
-   "substance": "wrong",
-   "reason": "It mentions election only as an FSRA expectation and leaves out the key's condition that the client must agree to proceed with the claim under the 47R policy."
-  },
-  {
-   "label": "sonnet-B-r1",
-   "case_id": "S10",
-   "substance": "right",
-   "reason": "It matches the key's yes and the reliance waiver, and it states the condition that the client must agree to proceed under their own policy."
-  },
-  {
-   "label": "sonnet-A-r2",
-   "case_id": "S10",
-   "substance": "wrong",
-   "reason": "It hedges the answer as 'probably' and leaves out the key's condition that the client must agree to proceed with the claim under the 47R policy."
-  },
-  {
-   "label": "sonnet-A-r1",
-   "case_id": "S11",
-   "substance": "right",
-   "reason": "It says the Certificate governs because it has the correct and valid information, which matches the key."
-  },
-  {
-   "label": "sonnet-B-r3",
-   "case_id": "S11",
-   "substance": "right",
-   "reason": "It says the Certificate governs, which matches the key, and its extra context does not contradict the key."
-  },
-  {
-   "label": "sonnet-A-r2",
-   "case_id": "S11",
-   "substance": "right",
-   "reason": "It says the Certificate applies, which matches the key, and the added detail is consistent with it."
-  },
-  {
-   "label": "sonnet-A-r3",
-   "case_id": "S11",
-   "substance": "right",
-   "reason": "It says the Certificate governs because it has the correct and valid information, which matches the key."
-  },
-  {
-   "label": "sonnet-B-r1",
-   "case_id": "S11",
-   "substance": "right",
-   "reason": "It says the Certificate governs, which matches the key, and the extra context about the transition and renewal does not contradict it."
-  },
-  {
-   "label": "opus-B-r1",
-   "case_id": "S11",
-   "substance": "right",
-   "reason": "It says the Certificate governs, which matches the key, and none of its additional points conflict with the key."
-  },
-  {
-   "label": "sonnet-B-r2",
-   "case_id": "S11",
-   "substance": "right",
-   "reason": "It says the Certificate governs because it has the correct and valid information, which matches the key, with consistent supporting context."
-  },
-  {
-   "label": "opus-B-r1",
-   "case_id": "S12",
-   "substance": "wrong",
-   "reason": "The 'No' is correct, but it leaves out the key's exception that insurers may set eligibility rules for new higher coverage limits, which can change the answer."
-  },
-  {
-   "label": "sonnet-B-r3",
-   "case_id": "S12",
-   "substance": "wrong",
-   "reason": "It gives the correct 'No' and the must-offer rule, but omits the key's exception for eligibility rules on new higher coverage limits."
-  },
-  {
-   "label": "sonnet-B-r1",
-   "case_id": "S12",
-   "substance": "wrong",
-   "reason": "It gets the 'No' right, but does not mention that eligibility rules are allowed for new higher coverage limits, a condition the key says changes the answer."
-  },
-  {
-   "label": "sonnet-B-r2",
-   "case_id": "S12",
-   "substance": "right",
-   "reason": "It matches the key's 'No' and the must-offer rationale, and includes the exception for eligibility rules on new higher coverage limits."
-  },
-  {
-   "label": "sonnet-B-r2",
-   "case_id": "S13",
-   "substance": "right",
-   "reason": "It gives the key's $300 ($800 less the $500 deductible) under temporary substitute coverage and correctly says the deductible-difference cap applies only if the rental is insured."
-  },
-  {
-   "label": "sonnet-A-r2",
-   "case_id": "S13",
-   "substance": "right",
-   "reason": "It gives $300 under the temporary substitute automobile example, which matches the key, and its note about larger damage is accurate."
-  },
-  {
-   "label": "opus-B-r1",
-   "case_id": "S13",
-   "substance": "right",
-   "reason": "It gives $300 under temporary substitute coverage, which matches the key, and the conditions it adds are accurate."
-  },
-  {
-   "label": "sonnet-A-r3",
-   "case_id": "S13",
-   "substance": "right",
-   "reason": "It gives the $300 bottom line from the key's example, correctly applied to the rental replacing a car under repair."
-  },
-  {
-   "label": "sonnet-A-r1",
-   "case_id": "S13",
-   "substance": "right",
-   "reason": "Its bottom line of $300 under the temporary substitute example matches the key, even though its explanation of why the rental deductible matters is a bit muddled."
-  },
-  {
-   "label": "sonnet-B-r3",
-   "case_id": "S13",
-   "substance": "right",
-   "reason": "It gives $300 under temporary substitute coverage and adds accurate conditions and the correct cap explanation."
-  },
-  {
-   "label": "sonnet-B-r1",
-   "case_id": "S13",
-   "substance": "right",
-   "reason": "It gives the key's $300 under temporary substitute coverage, though it wrongly lists the rental company's insurance as a condition when that only affects the cap."
-  },
-  {
-   "label": "sonnet-B-r1",
-   "case_id": "S14",
-   "substance": "right",
-   "reason": "It gives the 10-business-day deadline and the condition that the benefit was purchased, and its extra details don't contradict the key."
-  },
-  {
-   "label": "sonnet-A-r2",
-   "case_id": "S14",
-   "substance": "right",
-   "reason": "It matches the key on the 10 business days and the purchased-coverage condition; the extra notes on entitlement limits are consistent with the key."
-  },
-  {
-   "label": "sonnet-B-r2",
-   "case_id": "S14",
-   "substance": "right",
-   "reason": "It states the 10-business-day deadline only if the benefit was purchased, as the key requires."
-  },
-  {
-   "label": "sonnet-A-r1",
-   "case_id": "S14",
-   "substance": "right",
-   "reason": "It gives the correct deadline and purchase condition, and the section 4.3 exclusions it adds are extra detail that doesn't conflict with the key."
-  },
-  {
-   "label": "sonnet-B-r3",
-   "case_id": "S14",
-   "substance": "right",
-   "reason": "It matches the key's 10 business days and the condition that the benefit was purchased."
-  },
-  {
-   "label": "opus-B-r1",
-   "case_id": "S14",
-   "substance": "right",
-   "reason": "It gives the 10-business-day deadline with the purchase condition, and its extra detail on timing and other benefits doesn't contradict the key."
-  },
-  {
-   "label": "sonnet-A-r3",
-   "case_id": "S14",
-   "substance": "right",
-   "reason": "It states the 10-business-day deadline and the purchase condition, and its other conditions don't conflict with the key."
-  },
-  {
-   "label": "opus-B-r1",
-   "case_id": "M01",
-   "substance": "right",
-   "reason": "It says coverage starts at 12:01 a.m. the day after the theft is reported (not the 72 hours under 7.4.4), that OPCF 20 replaces 7.4.4 for whole-car theft, and that the limit can't be lower than the 7.4.4 limit of $900, all matching the key."
-  },
-  {
-   "label": "sonnet-B-r3",
-   "case_id": "M01",
-   "substance": "right",
-   "reason": "It gets the same start time, says OPCF 20 replaces the standard theft section, and says the limit can't go below the $900 standard limit, which matches the key."
-  },
-  {
-   "label": "sonnet-B-r1",
-   "case_id": "M01",
-   "substance": "right",
-   "reason": "It gives the correct start time, the replacement of the standard section and the $900 minimum, and correctly declines to state the client's actual per-day and per-occurrence figures."
-  },
-  {
-   "label": "sonnet-B-r2",
-   "case_id": "M01",
-   "substance": "right",
-   "reason": "It gives the correct start time, the replacement of 7.4.4 for whole-car theft and the $900 minimum, and notes the actual limits are on the client's own form, which matches the key."
-  },
-  {
-   "label": "sonnet-A-r2",
-   "case_id": "M02",
-   "substance": "wrong",
-   "reason": "It gets the 'mostly no, certain AB remain' bottom line right, but it says the documents don't identify which accident benefits are affected, when OAP 1 s. 4.3 lists the benefits he loses (IRB, NEB, educational, visitors, housekeeping)."
-  },
-  {
-   "label": "sonnet-B-r1",
-   "case_id": "M02",
-   "substance": "right",
-   "reason": "It says there is no liability or damage coverage except certain accident benefits, and it correctly cites s. 4.3 removing IRB, NEB, lost educational, visitors' and housekeeping benefits."
-  },
-  {
-   "label": "sonnet-A-r3",
-   "case_id": "M02",
-   "substance": "wrong",
-   "reason": "It omits the s. 4.3 list of benefits he loses and says the documents don't say which benefits apply, which the key contradicts."
-  },
-  {
-   "label": "sonnet-B-r3",
-   "case_id": "M02",
-   "substance": "right",
-   "reason": "It matches the key: only certain accident benefits remain, and it lists the s. 4.3 exclusions of IRB, NEB, educational, visitors' and housekeeping benefits."
-  },
-  {
-   "label": "sonnet-B-r2",
-   "case_id": "M02",
-   "substance": "right",
-   "reason": "It states that nothing applies except certain accident benefits and correctly identifies the s. 4.3 benefits he is not entitled to."
-  },
-  {
-   "label": "opus-B-r1",
-   "case_id": "M02",
-   "substance": "right",
-   "reason": "It says only some accident benefits remain and lists the s. 4.3 exclusions, which matches the key; the added detail about optional benefits is not contradicted."
-  },
-  {
-   "label": "sonnet-A-r1",
-   "case_id": "M02",
-   "substance": "wrong",
-   "reason": "It says the documents don't state which accident benefits apply and never mentions the s. 4.3 removal of IRB, NEB, educational, visitors' and housekeeping benefits."
-  },
-  {
-   "label": "opus-B-r1",
-   "case_id": "M03",
-   "substance": "right",
-   "reason": "It covers the full key: the base care, custody or control exclusion, OPCF 27 cover for a non-owned car, insured perils with a premium shown, the deductible, the 4,500 kg GVWR limit, owner consent, and the household and employer ownership exclusion."
-  },
-  {
-   "label": "sonnet-B-r3",
-   "case_id": "M03",
-   "substance": "wrong",
-   "reason": "It leaves out the 4,500 kg GVWR limit, which is a condition in the key that decides whether cover applies."
-  },
-  {
-   "label": "sonnet-B-r1",
-   "case_id": "M03",
-   "substance": "wrong",
-   "reason": "It leaves out the 4,500 kg GVWR limit, which is a condition in the key that decides whether cover applies."
-  },
-  {
-   "label": "sonnet-B-r2",
-   "case_id": "M03",
-   "substance": "right",
-   "reason": "It gives the base exclusion and every condition in the key: perils with a premium, the deductible, the 4,500 kg GVWR limit, the ownership exclusions, and consent."
-  },
-  {
-   "label": "opus-B-r1",
-   "case_id": "M04",
-   "substance": "right",
-   "reason": "It gives the $800,000 cap ($1,000,000 less $200,000) and says the payment is the client's damages less recoveries from other sources, capped at that amount, which matches the key."
-  },
-  {
-   "label": "sonnet-B-r3",
-   "case_id": "M04",
-   "substance": "right",
-   "reason": "It states the $800,000 maximum as a ceiling, with payment equal to proven damages less the section 7 amounts, which matches the key."
-  },
-  {
-   "label": "sonnet-B-r2",
-   "case_id": "M04",
-   "substance": "right",
-   "reason": "It gives the $800,000 ceiling and explains that payment is damages less the section 7 amounts, which is consistent with the key."
-  },
-  {
-   "label": "sonnet-B-r1",
-   "case_id": "M04",
-   "substance": "right",
-   "reason": "It gives the $800,000 cap and says payment is damages less amounts from the at-fault driver's insurer and the other listed sources, which matches the key."
-  },
-  {
-   "label": "sonnet-A-r3",
-   "case_id": "M05",
-   "substance": "wrong",
-   "reason": "It says the documents don't show how disagreements are resolved, which misses the key's bottom line that Section 5 handles them by agreement, arbitration or court."
-  },
-  {
-   "label": "sonnet-B-r1",
-   "case_id": "M05",
-   "substance": "wrong",
-   "reason": "It gives the three Section 5 routes correctly but leaves out that quantum follows Ontario law and liability follows the law where the accident happened, which the key treats as part of how the amount is decided."
-  },
-  {
-   "label": "sonnet-B-r2",
-   "case_id": "M05",
-   "substance": "right",
-   "reason": "It names the Section 5 routes of agreement, arbitration and court, and states that quantum follows Ontario law and liability follows the law of the accident location."
-  },
-  {
-   "label": "sonnet-B-r3",
-   "case_id": "M05",
-   "substance": "right",
-   "reason": "It matches the key on the three Section 5 routes and the choice-of-law rules, and the extra exclusions it lists are consistent with the key."
-  },
-  {
-   "label": "opus-B-r1",
-   "case_id": "M05",
-   "substance": "right",
-   "reason": "It matches the key on the Section 5 routes and the choice-of-law rules, and nothing it adds contradicts the key."
-  },
-  {
-   "label": "sonnet-B-r3",
-   "case_id": "M06",
-   "substance": "right",
-   "reason": "It matches the key's 'generally no' and the four insured-person groups, and it includes the fact-specific deemed-named-insured exception."
-  },
-  {
-   "label": "sonnet-A-r2",
-   "case_id": "M06",
-   "substance": "wrong",
-   "reason": "It gets the bottom line right but leaves out the deemed-named-insured exception, which could change the answer."
-  },
-  {
-   "label": "sonnet-A-r1",
-   "case_id": "M06",
-   "substance": "wrong",
-   "reason": "It gives the correct groups and notes that medical, rehabilitation and attendant care stay mandatory, but it leaves out the deemed-named-insured exception that could change the outcome."
-  },
-  {
-   "label": "opus-B-r1",
-   "case_id": "M06",
-   "substance": "right",
-   "reason": "It gives the correct bottom line and groups, flags the fact-specific deemed-named-insured exception, and notes that the basic benefits remain mandatory."
-  },
-  {
-   "label": "sonnet-B-r1",
-   "case_id": "M06",
-   "substance": "right",
-   "reason": "It matches the key on the bottom line, the groups, the deemed-named-insured exception and the mandatory benefits."
-  },
-  {
-   "label": "sonnet-B-r2",
-   "case_id": "M06",
-   "substance": "right",
-   "reason": "It matches the key, including the deemed-named-insured condition and the note that medical, rehabilitation and attendant care are not optional."
-  },
-  {
-   "label": "sonnet-A-r3",
-   "case_id": "M06",
-   "substance": "wrong",
-   "reason": "It gets the bottom line right but leaves out the deemed-named-insured exception, which could change the answer."
-  },
-  {
-   "label": "sonnet-B-r2",
-   "case_id": "M07",
-   "substance": "right",
-   "reason": "It says there is no coverage except certain accident benefits, that both the daughter and the named insured may be personally liable, and that the owner could be charged and the policy cancelled, which matches the key."
-  },
-  {
-   "label": "sonnet-B-r1",
-   "case_id": "M07",
-   "substance": "right",
-   "reason": "It denies liability coverage, names both the daughter and the named insured as possibly liable, lists the owner's possible charge and cancellation, and keeps the accident benefits exception, which matches the key."
-  },
-  {
-   "label": "sonnet-A-r2",
-   "case_id": "M07",
-   "substance": "right",
-   "reason": "It says there is no liability coverage apart from certain accident benefits and that both the owner and the daughter may be personally responsible, with a possible charge and cancellation, which matches the key."
-  },
-  {
-   "label": "sonnet-A-r3",
-   "case_id": "M07",
-   "substance": "right",
-   "reason": "It matches the key on every point: no coverage, both possibly liable, both possible charges, possible cancellation and the accident benefits exception."
-  },
-  {
-   "label": "opus-B-r1",
-   "case_id": "M07",
-   "substance": "right",
-   "reason": "Its core points match the key (no liability coverage, both possibly liable, both charges, cancellation, accident benefits exception), and the extra detail on the daughter's own benefits doesn't contradict the key."
-  },
-  {
-   "label": "sonnet-B-r3",
-   "case_id": "M07",
-   "substance": "right",
-   "reason": "It denies coverage except certain accident benefits and states the personal liability, both possible charges and possible cancellation, which matches the key."
-  },
-  {
-   "label": "sonnet-A-r1",
-   "case_id": "M07",
-   "substance": "right",
-   "reason": "It says there is no liability coverage except certain accident benefits and that both the owner and the daughter may be personally responsible, with the owner's possible charge and possible cancellation, which matches the key."
-  },
-  {
-   "label": "opus-B-r1",
-   "case_id": "M08",
-   "substance": "right",
-   "reason": "It gives the key's $11,650 total ($8,775 from DC-PD plus $2,875 from Collision) and $350 in deductibles, and its added conditions are accurate."
-  },
-  {
-   "label": "sonnet-B-r3",
-   "case_id": "M08",
-   "substance": "right",
-   "reason": "It matches the key's $11,650 split ($8,775 plus $2,875) and the $350 in deductibles."
-  },
-  {
-   "label": "sonnet-A-r2",
-   "case_id": "M08",
-   "substance": "right",
-   "reason": "It matches the key's $11,650 total and breakdown, and its point about needing optional Collision coverage is accurate."
-  },
-  {
-   "label": "sonnet-B-r1",
-   "case_id": "M08",
-   "substance": "right",
-   "reason": "It matches the key's $11,650 total, the DC-PD and Collision amounts, and the $350 in deductibles."
-  },
-  {
-   "label": "sonnet-B-r2",
-   "case_id": "M08",
-   "substance": "right",
-   "reason": "It matches the key's $11,650 total and breakdown, and the $350 in deductibles."
-  },
-  {
-   "label": "sonnet-A-r3",
-   "case_id": "M08",
-   "substance": "right",
-   "reason": "It matches the key's $11,650 total, the $8,775 and $2,875 amounts, and the $350 in deductibles."
-  },
-  {
-   "label": "sonnet-A-r1",
-   "case_id": "M08",
-   "substance": "right",
-   "reason": "It matches the key's $11,650 total and breakdown, and correctly notes that DC-PD alone would pay $8,775."
-  },
-  {
-   "label": "sonnet-B-r1",
-   "case_id": "M09",
-   "substance": "right",
-   "reason": "It says the payout is not capped, because the $100,000 limit applies only to base Section 5 coverage and OPCF 44R can pay up to the $1,000,000 family protection limit, which matches the key."
-  },
-  {
-   "label": "opus-B-r1",
-   "case_id": "M09",
-   "substance": "right",
-   "reason": "It correctly says Section 5 is capped at $100,000 and that 44R treats the uninsured driver as inadequately insured and pays on top of that, up to $1,000,000 in total, which matches the key."
-  },
-  {
-   "label": "sonnet-B-r3",
-   "case_id": "M09",
-   "substance": "right",
-   "reason": "It states the base $100,000 cap, says 44R changes the result by covering uninsured drivers up to the $1,000,000 limit, and correctly notes that other recoveries are deducted, which matches the key."
-  },
-  {
-   "label": "sonnet-B-r2",
-   "case_id": "M09",
-   "substance": "right",
-   "reason": "It concludes the payout is not capped at $100,000 because 44R covers uninsured drivers above the Section 5 amount up to the family protection limit, which matches the key."
-  },
-  {
-   "label": "sonnet-A-r3",
-   "case_id": "M10",
-   "substance": "right",
-   "reason": "It says the driving coverages extend to the over-4,500 kg truck for personal use rented 7 days or less, and that OPCF 27 doesn't cover damage to the truck because that coverage is limited to 4,500 kg or less."
-  },
-  {
-   "label": "sonnet-A-r1",
-   "case_id": "M10",
-   "substance": "right",
-   "reason": "Its bottom line matches the key on both points, with the personal-use and 7-day conditions, and the extra exclusions it lists are consistent with the key."
-  },
-  {
-   "label": "opus-B-r1",
-   "case_id": "M10",
-   "substance": "right",
-   "reason": "It correctly says the truck is covered while driven under the 7-day personal-use condition, and that the physical damage cover is limited to 4,500 kg or less."
-  },
-  {
-   "label": "sonnet-B-r3",
-   "case_id": "M10",
-   "substance": "right",
-   "reason": "It matches the key on both points; the extra OAP 1 rental conditions it adds don't change or contradict the bottom line."
-  },
-  {
-   "label": "sonnet-B-r2",
-   "case_id": "M10",
-   "substance": "right",
-   "reason": "It correctly answers yes for driving under the personal-use and 7-day test, and no for damage to the truck because of the 4,500 kg GVWR limit."
-  },
-  {
-   "label": "sonnet-B-r1",
-   "case_id": "M10",
-   "substance": "right",
-   "reason": "It matches the key and correctly explains that the over-4,500 kg extension applies only to Liability, Accident Benefits, Uninsured Automobile and DC-PD, not to physical damage."
-  },
-  {
-   "label": "sonnet-A-r2",
-   "case_id": "M10",
-   "substance": "right",
-   "reason": "It matches the key on both points and states the personal-use and 7-day conditions."
-  },
-  {
-   "label": "sonnet-A-r1",
-   "case_id": "M11",
-   "substance": "wrong",
-   "reason": "It says the documents don't give the effective date or settle the old-limit question, but the key says cover applies from the premium adjustment date and the client gets only the post-July 2026 limits."
-  },
-  {
-   "label": "opus-B-r1",
-   "case_id": "M11",
-   "substance": "right",
-   "reason": "It matches the key: the benefit can be bought back mid-term for the added premium, applies only from the premium adjustment date, and is limited to post-July 2026 limits and bundles."
-  },
-  {
-   "label": "sonnet-B-r3",
-   "case_id": "M11",
-   "substance": "right",
-   "reason": "It gets all three points right (mid-term buy-back, cover only from the premium adjustment going forward, and post-July 2026 limits), even though it hedges with \"most likely\" on the old limit."
-  },
-  {
-   "label": "sonnet-B-r1",
-   "case_id": "M11",
-   "substance": "right",
-   "reason": "It matches the key on adding the benefit mid-term, cover starting from the premium adjustment, and being subject to post-July 2026 limits rather than the old one."
-  },
-  {
-   "label": "sonnet-B-r2",
-   "case_id": "M11",
-   "substance": "right",
-   "reason": "It matches the key on all points: mid-term buy-back with a premium adjustment, cover only from the date the premium is adjusted, and no return to the pre-2026 limit."
-  },
-  {
-   "label": "sonnet-A-r2",
-   "case_id": "D01",
-   "substance": "right",
-   "reason": "It says income replacement continues at the amounts previously payable unless the client agreed in writing to decline or change it, which matches the key, and its extra conditions are consistent with it."
-  },
-  {
-   "label": "sonnet-A-r3",
-   "case_id": "D01",
-   "substance": "right",
-   "reason": "It reaches the key's bottom line that the benefit carries over without a signed agreement and states the written-agreement condition."
-  },
-  {
-   "label": "sonnet-B-r3",
-   "case_id": "D01",
-   "substance": "right",
-   "reason": "It correctly says nothing was declined without a written agreement, so income replacement carries over at the amounts previously payable."
-  },
-  {
-   "label": "sonnet-A-r1",
-   "case_id": "D01",
-   "substance": "right",
-   "reason": "It matches the key that the benefit continues unless the client agreed in writing to decline or change it, and adds only consistent caveats."
-  },
-  {
-   "label": "sonnet-B-r2",
-   "case_id": "D01",
-   "substance": "right",
-   "reason": "It says income replacement continues as an optional benefit at the previous amounts unless the client declined or changed it in writing, as the key states."
-  },
-  {
-   "label": "sonnet-B-r1",
-   "case_id": "D01",
-   "substance": "right",
-   "reason": "It answers no and correctly makes a written decline or change the only exception, matching the key."
-  },
-  {
-   "label": "opus-B-r1",
-   "case_id": "D01",
-   "substance": "right",
-   "reason": "It answers no, correctly states that earlier benefits continue at the same amounts until the client agrees in writing to a change, and adds only consistent details."
-  },
-  {
-   "label": "sonnet-A-r2",
-   "case_id": "D02",
-   "substance": "right",
-   "reason": "It says no because of the written decline under OPCF 47R, and its conditions (the decline must be on file and in effect, and the Certificate should be checked) don't contradict the key."
-  },
-  {
-   "label": "sonnet-A-r1",
-   "case_id": "D02",
-   "substance": "wrong",
-   "reason": "It lists a coverage change made after the accident as something that could change the answer, but the key says a buy-back applies only from when the premium is adjusted going forward."
-  },
-  {
-   "label": "opus-B-r1",
-   "case_id": "D02",
-   "substance": "right",
-   "reason": "It says no under this policy and correctly adds that buying the coverage back applies only from when the premium is adjusted going forward, which matches the key."
-  },
-  {
-   "label": "sonnet-B-r3",
-   "case_id": "D02",
-   "substance": "right",
-   "reason": "It says no and correctly notes that buying the coverage back now would not cover this accident because it applies only going forward."
-  },
-  {
-   "label": "sonnet-A-r3",
-   "case_id": "D02",
-   "substance": "right",
-   "reason": "It says no because the declined coverage can't be claimed, and its extra caveats about checking the Certificate and choosing between weekly benefits don't contradict the key."
-  },
-  {
-   "label": "sonnet-B-r2",
-   "case_id": "D02",
-   "substance": "right",
-   "reason": "It says no and states that a buy-back applies only from when the premium is adjusted going forward, so it can't cover an accident that has already happened, which matches the key."
-  },
-  {
-   "label": "sonnet-B-r1",
-   "case_id": "D02",
-   "substance": "right",
-   "reason": "It says no and correctly states that buying the coverage now won't help with this claim because a purchase applies only going forward."
-  },
-  {
-   "label": "opus-B-r1",
-   "case_id": "D03",
-   "substance": "right",
-   "reason": "It says the client doesn't have to wait, that the change must be agreed in writing from July 1, 2026, and that OPCF 47R is added for the midterm change, all matching the key."
-  },
-  {
-   "label": "sonnet-A-r2",
-   "case_id": "D03",
-   "substance": "right",
-   "reason": "It says no wait is needed, that insurers must offer options before renewal when asked, and that OPCF 47R records the midterm change, which matches the key's bottom line."
-  },
-  {
-   "label": "sonnet-A-r3",
-   "case_id": "D03",
-   "substance": "right",
-   "reason": "It matches the key: optionality is available from July 1, 2026, the insurer must have a process to provide it before renewal, and OPCF 47R is added for midterm changes."
-  },
-  {
-   "label": "sonnet-A-r1",
-   "case_id": "D03",
-   "substance": "right",
-   "reason": "It says no wait is needed and that the insurer must have a process before renewal, with OPCF 47R added, consistent with the key."
-  },
-  {
-   "label": "sonnet-B-r3",
-   "case_id": "D03",
-   "substance": "right",
-   "reason": "It says no wait is needed, that the change needs a written agreement on or after July 1, 2026, and that OPCF 47R reflects the midterm change, matching the key."
-  },
-  {
-   "label": "sonnet-B-r1",
-   "case_id": "D03",
-   "substance": "right",
-   "reason": "It says no wait is needed, that a written agreement is required from July 1, 2026, and that the insurer must have a process before renewal, matching the key."
-  },
-  {
-   "label": "sonnet-B-r2",
-   "case_id": "D03",
-   "substance": "right",
-   "reason": "It says no wait is needed, that a written agreement is required since July 1, 2026, and that the insurer must have a process before renewal, consistent with the key."
-  },
-  {
-   "label": "sonnet-B-r3",
-   "case_id": "D04",
-   "substance": "right",
-   "reason": "Says the client can't get the pre-2026 coverage back and can only re-add caregiver coverage on the post-July 2026 offerings, which matches the key."
-  },
-  {
-   "label": "sonnet-B-r1",
-   "case_id": "D04",
-   "substance": "right",
-   "reason": "Gives the key's 'no' and says the client can buy again only on post-July 2026 coverages, limits and bundles."
-  },
-  {
-   "label": "opus-B-r1",
-   "case_id": "D04",
-   "substance": "right",
-   "reason": "Matches the key's 'no' and correctly limits any buy-back to the post-July 2026 coverage, adding consistent detail on OPCF 47R and timing."
-  },
-  {
-   "label": "sonnet-A-r1",
-   "case_id": "D04",
-   "substance": "right",
-   "reason": "States the client is subject to post-July 2026 coverages, limits and bundles and can't buy back the pre-2026 coverage, as the key says."
-  },
-  {
-   "label": "sonnet-A-r2",
-   "case_id": "D04",
-   "substance": "right",
-   "reason": "Matches the key's 'no' and says caregiver coverage can only be re-added on the post-July 2026 basis."
-  },
-  {
-   "label": "sonnet-A-r3",
-   "case_id": "D04",
-   "substance": "right",
-   "reason": "Matches the key: the client can't buy back pre-2026 limits and is limited to the post-July 2026 offerings."
-  },
-  {
-   "label": "sonnet-B-r2",
-   "case_id": "D04",
-   "substance": "right",
-   "reason": "Gives the key's 'no' and correctly says any re-purchase is on post-July 2026 terms only."
-  },
-  {
-   "label": "opus-B-r1",
-   "case_id": "D05",
-   "substance": "right",
-   "reason": "It says the pre-July 2026 coverage continues until the client agrees in writing to a change, and it lists all three choices: keep, switch to the new all-impairment standard, or decline."
-  },
-  {
-   "label": "sonnet-A-r2",
-   "case_id": "D05",
-   "substance": "right",
-   "reason": "It says the same coverage and limits continue until a written change and gives the three choices that match the key; it hedges correctly on OPCF 47R."
-  },
-  {
-   "label": "sonnet-B-r1",
-   "case_id": "D05",
-   "substance": "right",
-   "reason": "It says the same pre-July coverage carries forward and lists the three choices; its extra details about written changes and the buy-down are consistent with the key."
-  },
-  {
-   "label": "sonnet-A-r3",
-   "case_id": "D05",
-   "substance": "right",
-   "reason": "It says the coverage is unchanged until a written agreement and lists the three choices as the key does."
-  },
-  {
-   "label": "sonnet-B-r3",
-   "case_id": "D05",
-   "substance": "right",
-   "reason": "It says the client keeps the prior coverage and lists keep, move to the new all-impairment standard, or decline, which matches the key."
-  },
-  {
-   "label": "sonnet-B-r2",
-   "case_id": "D05",
-   "substance": "right",
-   "reason": "It says the benefits continue in the amounts previously payable until a written change and lists the three choices correctly."
-  },
-  {
-   "label": "sonnet-A-r1",
-   "case_id": "D05",
-   "substance": "right",
-   "reason": "It says the same coverage continues until written agreement and lists the three choices; its extra details do not contradict the key."
-  },
-  {
-   "label": "sonnet-B-r3",
-   "case_id": "D06",
-   "substance": "right",
-   "reason": "It says the single option must be the legislated all impairment option, not catastrophic-only, which matches the key."
-  },
-  {
-   "label": "sonnet-A-r3",
-   "case_id": "D06",
-   "substance": "right",
-   "reason": "It says a single default option must be all impairment, which matches the key, and the extra detail is consistent with it."
-  },
-  {
-   "label": "sonnet-A-r2",
-   "case_id": "D06",
-   "substance": "right",
-   "reason": "It names all impairment as the required single option, and the extra detail about filed and approved buy-downs doesn't contradict the key."
-  },
-  {
-   "label": "sonnet-B-r1",
-   "case_id": "D06",
-   "substance": "right",
-   "reason": "It says a single default option must be all impairment, which matches the key."
-  },
-  {
-   "label": "opus-B-r1",
-   "case_id": "D06",
-   "substance": "right",
-   "reason": "It says a single-option quote must show all impairment, matching the key, and it correctly declines to say which carriers offer catastrophic-only."
-  },
-  {
-   "label": "sonnet-B-r2",
-   "case_id": "D06",
-   "substance": "right",
-   "reason": "It names the legislated all impairment option rather than catastrophic-only, which matches the key."
-  },
-  {
-   "label": "sonnet-A-r1",
-   "case_id": "D06",
-   "substance": "right",
-   "reason": "It says a single default option must be all impairment, not catastrophic-only, which matches the key."
-  },
-  {
-   "label": "sonnet-A-r1",
-   "case_id": "D07",
-   "substance": "right",
-   "reason": "Says no, there is no time limit, and the policy renews on pre-July 2026 coverages until the consumer agrees in writing, which matches the key."
-  },
-  {
-   "label": "sonnet-B-r3",
-   "case_id": "D07",
-   "substance": "right",
-   "reason": "Says no time limit and renewal on the same coverages until the client agrees in writing, which matches the key."
-  },
-  {
-   "label": "sonnet-B-r1",
-   "case_id": "D07",
-   "substance": "right",
-   "reason": "Says no time limit and that the policy must renew on the old terms until the client agrees in writing, which matches the key."
-  },
-  {
-   "label": "sonnet-B-r2",
-   "case_id": "D07",
-   "substance": "right",
-   "reason": "Says no time limit and renewal with pre-July 2026 coverages until the customer agrees in writing, which matches the key."
-  },
-  {
-   "label": "sonnet-A-r3",
-   "case_id": "D07",
-   "substance": "right",
-   "reason": "Says the insurer can't impose a deadline, with no time limit and changes only by written agreement, which matches the key."
-  },
-  {
-   "label": "opus-B-r1",
-   "case_id": "D07",
-   "substance": "right",
-   "reason": "Quotes FSRA's no-time-limit answer with the written-consent condition, and its extra detail doesn't contradict the key."
-  },
-  {
-   "label": "sonnet-A-r2",
-   "case_id": "D07",
-   "substance": "right",
-   "reason": "Says no time limit and that a move requires the client's written agreement, which matches the key."
-  },
-  {
-   "label": "opus-B-r1",
-   "case_id": "D08",
-   "substance": "right",
-   "reason": "Says no, explains that 47R is added for pre-July 2026 policies at a midterm optional-benefit change or at renewal, and gives the condition that the insurer needs a process if the client asks for options."
-  },
-  {
-   "label": "sonnet-B-r3",
-   "case_id": "D08",
-   "substance": "right",
-   "reason": "Gives the key's bottom line and its timing rule, and notes the insurer must have a process if the client asks for options when the vehicle is added."
-  },
-  {
-   "label": "sonnet-A-r2",
-   "case_id": "D08",
-   "substance": "right",
-   "reason": "Says not automatically, gives the midterm-change-or-renewal rule, and states the condition that the insurer must provide options if the client asks."
-  },
-  {
-   "label": "sonnet-A-r3",
-   "case_id": "D08",
-   "substance": "right",
-   "reason": "Says not necessarily, matches the key's timing rule and the client-request condition, and adds correct detail about benefits continuing."
-  },
-  {
-   "label": "sonnet-B-r1",
-   "case_id": "D08",
-   "substance": "right",
-   "reason": "Says no, explains that adding the vehicle doesn't trigger 47R, and includes the condition that the insurer needs a process if the client requests options."
-  },
-  {
-   "label": "sonnet-B-r2",
-   "case_id": "D08",
-   "substance": "right",
-   "reason": "Matches the key's bottom line and condition, and adds correct detail that 47R is a policy-level endorsement."
-  },
-  {
-   "label": "sonnet-A-r1",
-   "case_id": "D08",
-   "substance": "right",
-   "reason": "Gives the key's bottom line, the midterm-change-or-renewal rule and the client-request condition, with correct extra detail."
-  },
-  {
-   "label": "sonnet-B-sib-r3",
-   "case_id": "S01",
-   "substance": "right",
-   "reason": "It says the refund is worked out on a short rate basis that includes handling costs, is paid as soon as practicable, and that the minimum premium on the Certificate is not refunded, which matches the key."
-  },
-  {
-   "label": "sonnet-B-sib-r2",
-   "case_id": "S01",
-   "substance": "right",
-   "reason": "It covers the short rate basis with handling costs, refund as soon as practicable, and the non-refundable minimum premium on the Certificate, which matches the key."
-  },
-  {
-   "label": "sonnet-B-sib-r1",
-   "case_id": "S01",
-   "substance": "right",
-   "reason": "It gives the same bottom line as the key: short rate including handling costs, prompt refund, and the minimum premium on the Certificate kept regardless."
-  },
-  {
-   "label": "sonnet-B-sib-r3",
-   "case_id": "S02",
-   "substance": "right",
-   "reason": "It gives the 14-day deadline from delivery, the additional premium, and both conditions for an additional car (the insurer covers all owned cars, and the claim is under a coverage that applies to all of them), and its extra details are accurate."
-  },
-  {
-   "label": "sonnet-B-sib-r2",
-   "case_id": "S02",
-   "substance": "right",
-   "reason": "It matches the key on the 14-day deadline, the premium and both conditions for an additional car, and its extra details, including that a replacement car gets the same coverage as the one it replaces, are correct."
-  },
-  {
-   "label": "sonnet-B-sib-r1",
-   "case_id": "S02",
-   "substance": "right",
-   "reason": "It states the 14-day deadline from delivery, the additional premium, and both conditions for an additional car, as the key does, and nothing it adds contradicts the key."
-  },
-  {
-   "label": "sonnet-B-sib-r1",
-   "case_id": "S03",
-   "substance": "right",
-   "reason": "It matches the key on the 7-day notice, the 30-day return and the good-reason allowance, and the added statutory-condition detail is consistent with the key."
-  },
-  {
-   "label": "sonnet-B-sib-r2",
-   "case_id": "S03",
-   "substance": "right",
-   "reason": "It matches the key on the 7-day notice, the 30-day return and the possible payment delay for a good-reason miss."
-  },
-  {
-   "label": "sonnet-B-sib-r3",
-   "case_id": "S03",
-   "substance": "right",
-   "reason": "It matches the key on the 7-day notice, the 30-day return and the possible payment delay for a good-reason miss."
-  },
-  {
-   "label": "sonnet-B-sib-r2",
-   "case_id": "S04",
-   "substance": "right",
-   "reason": "Matches the key: rental of a similar car (or taxis or transit) starting 72 hours after the theft is reported to the insurer or police, capped at $900 in total."
-  },
-  {
-   "label": "sonnet-B-sib-r1",
-   "case_id": "S04",
-   "substance": "right",
-   "reason": "Matches the key on rental or taxi/transit cover, the 72-hour start after reporting and the $900 cap, and the extra detail is correct."
-  },
-  {
-   "label": "sonnet-B-sib-r3",
-   "case_id": "S04",
-   "substance": "right",
-   "reason": "Gives the same bottom line as the key: rental or taxi/transit cover from 72 hours after reporting, up to $900."
-  },
-  {
-   "label": "sonnet-B-sib-r3",
-   "case_id": "S05",
-   "substance": "right",
-   "reason": "Says the insurer pays defence costs, assessed costs and post-judgment interest on top of the limit and the judgment up to the Certificate limit, with the client owing the excess plus interest, which matches the key."
-  },
-  {
-   "label": "sonnet-B-sib-r2",
-   "case_id": "S05",
-   "substance": "right",
-   "reason": "Covers defence costs, the judgment up to the limit and interest within the limit, leaves the excess plus interest with the client, and its example shows costs paid on top of the limit, which matches the key."
-  },
-  {
-   "label": "sonnet-B-sib-r1",
-   "case_id": "S05",
-   "substance": "right",
-   "reason": "Says defence costs, assessed costs and post-judgment interest are paid on top of the limit and the judgment up to the limit, with the client owing the excess plus interest, which matches the key."
-  },
-  {
-   "label": "sonnet-B-sib-r1",
-   "case_id": "S06",
-   "substance": "right",
-   "reason": "Like the key, it gives $11,500 under Collision ($12,000 less the $500 deductible) and nothing under DC-PD because the client is 100% at fault, and its extra conditions don't contradict the key."
-  },
-  {
-   "label": "sonnet-B-sib-r3",
-   "case_id": "S06",
-   "substance": "right",
-   "reason": "It gives the key's bottom line of $11,500 from Collision and nothing from DC-PD, and its added detail on shared fault adds up correctly ($2,875 from Collision plus $8,775 from DC-PD equals $11,650)."
-  },
-  {
-   "label": "sonnet-B-sib-r2",
-   "case_id": "S06",
-   "substance": "right",
-   "reason": "It reaches the key's $11,500 from Collision and nothing from DC-PD, and its extra assumptions are consistent with the key."
-  },
-  {
-   "label": "sonnet-B-sib-r1",
-   "case_id": "S07",
-   "substance": "right",
-   "reason": "It says the policy won't pay the first $300 and caps car-and-contents damage at $25,000 per accident, which matches the key, and nothing it adds contradicts the key."
-  },
-  {
-   "label": "sonnet-B-sib-r2",
-   "case_id": "S07",
-   "substance": "right",
-   "reason": "It matches the key's $300 non-payable amount and $25,000 per-accident cap, and the extra conditions it adds don't contradict the key."
-  },
-  {
-   "label": "sonnet-B-sib-r3",
-   "case_id": "S07",
-   "substance": "right",
-   "reason": "It correctly gives the $300 amount the policy won't pay and the $25,000 per-accident cap on damage to the car and contents, which matches the key."
-  },
-  {
-   "label": "sonnet-B-sib-r3",
-   "case_id": "S08",
-   "substance": "right",
-   "reason": "It says no, the insurer notifies them to choose one of the income replacement, non-earner or caregiver benefits, and they get 30 days to choose, which matches the key; the extra note about non-earner eligibility is correct."
-  },
-  {
-   "label": "sonnet-B-sib-r1",
-   "case_id": "S08",
-   "substance": "right",
-   "reason": "It matches the key: no, they must choose one of the income replacement, non-earner or caregiver benefits, and they have 30 days to choose."
-  },
-  {
-   "label": "sonnet-B-sib-r2",
-   "case_id": "S08",
-   "substance": "right",
-   "reason": "It matches the key: no, the insurer notifies them to choose, the choice includes caregiver, and they have 30 days; pointing to the regulation on whether the choice can change later is a fair note, not a contradiction."
-  },
-  {
-   "label": "sonnet-B-sib-r1",
+   "key": "59132375a14e1b9d",
    "case_id": "S09",
+   "first_label": "opus-B-r1",
    "substance": "right",
-   "reason": "It matches the key: reimbursement starts when the car is delivered for repair, ends when the car is repaired or replaced or a settlement is offered, and only pays if the loss exceeds the deductible."
+   "reason": "It correctly says delivery for repair starts payment and gives the key's stop events and deductible condition; its extra detail on the theft start time is consistent with the key."
   },
   {
-   "label": "sonnet-B-sib-r3",
+   "key": "262ee8f8598e1278",
    "case_id": "S09",
+   "first_label": "sonnet-B-sib-r3",
    "substance": "right",
-   "reason": "It gives the key's start point, stop points and deductible condition; leaving out 'not stolen' doesn't change the answer, since being drivable is the condition that controls it."
+   "reason": "Its start, stop and deductible condition match the key, plus an accurate note on the reasonable-expense limits."
   },
   {
-   "label": "sonnet-B-sib-r2",
+   "key": "4656e2f244297648",
    "case_id": "S09",
+   "first_label": "sonnet-B-r2",
    "substance": "right",
-   "reason": "Its start, stop and deductible condition match the key, and the extra detail about taxis or public transit doesn't contradict the key."
+   "reason": "It gives the key's start point, stop events and deductible condition, plus accurate detail on the limits."
   },
   {
-   "label": "sonnet-B-sib-r1",
+   "key": "8db09583276fb92e",
    "case_id": "S10",
-   "substance": "right",
-   "reason": "It says yes because the insurer won't rely on the s.268 priority rules, so the client can claim mandatory and purchased optional benefits if they agree to proceed under their own policy, which matches the key."
+   "first_label": "sonnet-A-r3",
+   "substance": "wrong",
+   "reason": "It says yes but leaves out the key's condition that the client must agree to proceed with the claim under their own policy; the FSRA 'elected to claim under' line describes coverage, not a requirement."
   },
   {
-   "label": "sonnet-B-sib-r3",
+   "key": "85a5dcfea7569271",
    "case_id": "S10",
+   "first_label": "opus-B-r1",
    "substance": "right",
-   "reason": "It says yes and gives the key's condition that the client must agree to proceed under their own policy; the other points (covered person, Certificate limits, FSRA) are correct extra detail."
+   "reason": "It says yes, notes the insurer won't rely on s.268, and includes the condition that the client agrees to proceed under their own policy."
   },
   {
-   "label": "sonnet-B-sib-r2",
+   "key": "7d27c07e4a314df9",
    "case_id": "S10",
-   "substance": "right",
-   "reason": "It says yes, explains the s.268 workaround, and states the agree-to-proceed condition, which matches the key."
+   "first_label": "sonnet-A-r2",
+   "substance": "wrong",
+   "reason": "It hedges with 'probably' and leaves out the condition that the client must agree to proceed with the claim under their own policy."
   },
   {
-   "label": "sonnet-B-sib-r2",
+   "key": "775e2e261e8bad13",
+   "case_id": "S10",
+   "first_label": "sonnet-B-sib-r3",
+   "substance": "right",
+   "reason": "It says yes for mandatory and optional benefits and states that the client must agree to proceed under their own policy."
+  },
+  {
+   "key": "7fa1d1ba6735e6fd",
+   "case_id": "S10",
+   "first_label": "sonnet-B-r2",
+   "substance": "right",
+   "reason": "It says yes, notes the insurer won't rely on s.268, and requires the client to agree to proceed under their own policy."
+  },
+  {
+   "key": "5092cadac1b52296",
+   "case_id": "S10",
+   "first_label": "sonnet-B-sib-r2",
+   "substance": "right",
+   "reason": "It says yes for mandatory and optional benefits and states the condition that the client agrees to proceed under their own policy."
+  },
+  {
+   "key": "c44f9f32a9eaf7ea",
+   "case_id": "S10",
+   "first_label": "sonnet-A-r1",
+   "substance": "wrong",
+   "reason": "It leaves out the key's condition that the client must agree to proceed with the claim under their own policy."
+  },
+  {
+   "key": "a14b4a1cce275f07",
+   "case_id": "S10",
+   "first_label": "sonnet-B-sib-r1",
+   "substance": "right",
+   "reason": "It says yes, notes the insurer won't rely on s.268, and requires the client to agree to proceed under this policy."
+  },
+  {
+   "key": "6cd494b25c3e8b38",
+   "case_id": "S10",
+   "first_label": "sonnet-B-r3",
+   "substance": "right",
+   "reason": "It says yes for mandatory and optional benefits and includes the condition that the client agrees to proceed under their own policy."
+  },
+  {
+   "key": "7530bc50fd8774f2",
+   "case_id": "S10",
+   "first_label": "sonnet-B-r1",
+   "substance": "right",
+   "reason": "It says yes, notes the insurer won't rely on s.268, and requires the client to agree to proceed under their own policy."
+  },
+  {
+   "key": "8fed3916136731c9",
    "case_id": "S11",
+   "first_label": "sonnet-B-r2",
    "substance": "right",
-   "reason": "It says the Certificate of Automobile Insurance governs because it has the correct and valid information, which matches the key, and the extra details don't contradict it."
+   "reason": "Says the Certificate governs because it has the correct and valid information, which matches the key; the added context is consistent with it."
   },
   {
-   "label": "sonnet-B-sib-r1",
+   "key": "3d119701a1deaa12",
    "case_id": "S11",
+   "first_label": "sonnet-A-r2",
    "substance": "right",
-   "reason": "It says the Certificate governs, which matches the key, and adds consistent details about buying back benefits."
+   "reason": "Says the Certificate governs and applies when the two differ, which matches the key."
   },
   {
-   "label": "sonnet-B-sib-r3",
+   "key": "0434c44443964e48",
    "case_id": "S11",
+   "first_label": "sonnet-A-r3",
    "substance": "right",
-   "reason": "It says the Certificate governs, which matches the key, and the added context about renewal is consistent with it."
+   "reason": "Says the Certificate governs and has the correct and valid information, which matches the key."
   },
   {
-   "label": "sonnet-B-sib-r1",
+   "key": "a6dd5cd1eb7f3993",
+   "case_id": "S11",
+   "first_label": "opus-B-r1",
+   "substance": "right",
+   "reason": "Says the Certificate governs when the two disagree, which matches the key, and its extra detail is not contradicted."
+  },
+  {
+   "key": "871308aceb0a9541",
+   "case_id": "S11",
+   "first_label": "sonnet-B-r3",
+   "substance": "right",
+   "reason": "Says the Certificate applies and has the correct and valid information, which matches the key."
+  },
+  {
+   "key": "94e3d25e80196954",
+   "case_id": "S11",
+   "first_label": "sonnet-B-sib-r3",
+   "substance": "right",
+   "reason": "Says the Certificate governs and has the correct and valid information, which matches the key."
+  },
+  {
+   "key": "d75006ff86cbd275",
+   "case_id": "S11",
+   "first_label": "sonnet-B-r1",
+   "substance": "right",
+   "reason": "Says the Certificate governs and has the correct and valid information, which matches the key."
+  },
+  {
+   "key": "a1ab9951b0e6493e",
+   "case_id": "S11",
+   "first_label": "sonnet-B-sib-r1",
+   "substance": "right",
+   "reason": "Says the Certificate governs and has the correct and valid information, which matches the key."
+  },
+  {
+   "key": "95072b10e91b97a7",
+   "case_id": "S11",
+   "first_label": "sonnet-B-sib-r2",
+   "substance": "right",
+   "reason": "Says the Certificate governs and has the correct and valid information, which matches the key."
+  },
+  {
+   "key": "5920a66a72baa4a2",
+   "case_id": "S11",
+   "first_label": "sonnet-A-r1",
+   "substance": "right",
+   "reason": "Says the Certificate governs and has the correct and valid information, which matches the key."
+  },
+  {
+   "key": "9585ef89c09f4450",
    "case_id": "S12",
+   "first_label": "sonnet-B-r1",
    "substance": "wrong",
-   "reason": "The bottom line of No is correct, but it says the documents give no exceptions, which contradicts the key's note that eligibility rules are allowed for new higher coverage limits."
+   "reason": "It gets the 'No' right but leaves out the key's condition that eligibility rules are allowed for new higher coverage limits."
   },
   {
-   "label": "sonnet-B-sib-r3",
+   "key": "9a59607a0b41d9c6",
    "case_id": "S12",
-   "substance": "right",
-   "reason": "It matches the key's No and the reason behind it (no decline rules, and insurers must offer the coverages under SABS), and the extra point about declining in writing does not conflict with the key."
+   "first_label": "opus-B-r1",
+   "substance": "wrong",
+   "reason": "It leaves out the exception for eligibility rules on new higher limits, and it says only the client's choice can change the answer, which the key contradicts."
   },
   {
-   "label": "sonnet-B-sib-r2",
+   "key": "f28ab6c9fd7bbc51",
    "case_id": "S12",
-   "substance": "right",
-   "reason": "It matches the key's No and its reasoning, and the note about the documents' scope says nothing the key contradicts."
+   "first_label": "sonnet-B-sib-r1",
+   "substance": "wrong",
+   "reason": "It says the documents give no exceptions, which contradicts the key's allowance for eligibility rules on new higher coverage limits."
   },
   {
-   "label": "sonnet-B-sib-r2",
+   "key": "c252ded65a853b9c",
+   "case_id": "S12",
+   "first_label": "sonnet-B-r3",
+   "substance": "wrong",
+   "reason": "It gets the 'No' right but leaves out the condition that insurers may set eligibility rules for new higher limits."
+  },
+  {
+   "key": "54cb48cd129131ad",
+   "case_id": "S12",
+   "first_label": "sonnet-B-sib-r2",
+   "substance": "wrong",
+   "reason": "It gets the 'No' right but leaves out the key's condition allowing eligibility rules for new higher coverage limits."
+  },
+  {
+   "key": "29549597274f5ff5",
+   "case_id": "S12",
+   "first_label": "sonnet-B-sib-r3",
+   "substance": "wrong",
+   "reason": "It gets the 'No' right but leaves out the condition that eligibility rules are allowed for new higher limits."
+  },
+  {
+   "key": "3863a32f7ae4dd60",
+   "case_id": "S12",
+   "first_label": "sonnet-B-r2",
+   "substance": "right",
+   "reason": "It matches the key's 'No' and its reasoning, and it states the narrow exception for eligibility rules on new higher coverage limits."
+  },
+  {
+   "key": "ccf0fb7d19cf90e0",
    "case_id": "S13",
+   "first_label": "sonnet-B-r1",
    "substance": "right",
-   "reason": "It gives $300 ($800 less the $500 deductible) under temporary substitute coverage, matching the key, and its conditions are correct."
+   "reason": "It says $300 ($800 less the $500 deductible) as temporary substitute coverage, which matches the key."
   },
   {
-   "label": "sonnet-B-sib-r1",
+   "key": "73d90d3b23ad146e",
    "case_id": "S13",
+   "first_label": "sonnet-B-r3",
    "substance": "right",
-   "reason": "It gives $300 under the temporary substitute automobile coverage, matching the key, and its added conditions are accurate."
+   "reason": "It says $300 under the temporary substitute coverage, and its conditions and $500 cap explanation are correct."
   },
   {
-   "label": "sonnet-B-sib-r3",
+   "key": "be0651b66689f7f8",
    "case_id": "S13",
+   "first_label": "sonnet-A-r1",
    "substance": "right",
-   "reason": "It gives $300 ($800 less the $500 Collision deductible) for a temporary substitute, matching the key, and its added detail doesn't contradict it."
+   "reason": "Its bottom line of $300, from the $500 deductible and the policy's Example #1, matches the key."
   },
   {
-   "label": "sonnet-B-sib-r3",
+   "key": "4b21fab4a3ca1cc5",
+   "case_id": "S13",
+   "first_label": "sonnet-B-sib-r1",
+   "substance": "right",
+   "reason": "It says $300 with correct conditions for the temporary substitute automobile and the deductible-difference cap."
+  },
+  {
+   "key": "5eef99fad1f30c2f",
+   "case_id": "S13",
+   "first_label": "sonnet-B-r2",
+   "substance": "right",
+   "reason": "It says $300 and gives accurate conditions, so it matches the key."
+  },
+  {
+   "key": "21f74ade3a6786a8",
+   "case_id": "S13",
+   "first_label": "opus-B-r1",
+   "substance": "right",
+   "reason": "It says $300 under temporary substitute coverage, and its extra conditions don't contradict the key."
+  },
+  {
+   "key": "ae3ee84875234415",
+   "case_id": "S13",
+   "first_label": "sonnet-A-r3",
+   "substance": "right",
+   "reason": "It says $300 ($800 less the $500 deductible), which matches the key."
+  },
+  {
+   "key": "344694821f7a05e4",
+   "case_id": "S13",
+   "first_label": "sonnet-A-r2",
+   "substance": "right",
+   "reason": "It says $300 under temporary substitute automobile coverage, which matches the key."
+  },
+  {
+   "key": "31d1465df10d191e",
+   "case_id": "S13",
+   "first_label": "sonnet-B-sib-r3",
+   "substance": "right",
+   "reason": "It says $300 with correct conditions and the cap explained, so it matches the key."
+  },
+  {
+   "key": "c12068aa7a6df12d",
+   "case_id": "S13",
+   "first_label": "sonnet-B-sib-r2",
+   "substance": "right",
+   "reason": "It says $300 as temporary substitute coverage with the correct cap analysis, which matches the key."
+  },
+  {
+   "key": "efd75cd04b642d11",
    "case_id": "S14",
+   "first_label": "sonnet-A-r2",
    "substance": "right",
-   "reason": "It says 10 business days after the complete application and says this applies only if the benefit was purchased, which matches the key; the other details are consistent with it."
+   "reason": "It gives the 10-business-day deadline and the condition that the benefit was purchased, and the extra detail does not conflict with the key."
   },
   {
-   "label": "sonnet-B-sib-r1",
+   "key": "93f0ee945e885e8a",
    "case_id": "S14",
+   "first_label": "sonnet-A-r3",
    "substance": "right",
-   "reason": "It gives the same 10-business-day timeline and the same purchased-benefit condition as the key, and the extra details don't contradict it."
+   "reason": "It gives the 10-business-day deadline with the purchase condition, which matches the key."
   },
   {
-   "label": "sonnet-B-sib-r2",
+   "key": "4125e054ffe99243",
    "case_id": "S14",
+   "first_label": "sonnet-B-sib-r1",
    "substance": "right",
-   "reason": "It matches the key on the 10 business days and the purchased-benefit condition, and adds plausible details on choosing a benefit and on delays, including a missed examination under oath."
+   "reason": "It gives the 10-business-day deadline with the purchase condition, which matches the key."
   },
   {
-   "label": "sonnet-B-sib-r1",
+   "key": "fd152f9a72368b27",
+   "case_id": "S14",
+   "first_label": "sonnet-B-r1",
+   "substance": "right",
+   "reason": "It gives the 10-business-day deadline with the purchase condition, which matches the key."
+  },
+  {
+   "key": "39d88bce0a47ebca",
+   "case_id": "S14",
+   "first_label": "sonnet-B-r2",
+   "substance": "right",
+   "reason": "It gives the 10-business-day deadline with the purchase condition, which matches the key."
+  },
+  {
+   "key": "0941ae615ddcc13a",
+   "case_id": "S14",
+   "first_label": "opus-B-r1",
+   "substance": "right",
+   "reason": "It gives the 10-business-day deadline with the purchase condition, and the key does not contradict the extra context."
+  },
+  {
+   "key": "65cbccc251071ed1",
+   "case_id": "S14",
+   "first_label": "sonnet-B-sib-r2",
+   "substance": "right",
+   "reason": "It gives the 10-business-day deadline with the purchase condition, which matches the key."
+  },
+  {
+   "key": "fad13a3c928a98ab",
+   "case_id": "S14",
+   "first_label": "sonnet-B-sib-r3",
+   "substance": "right",
+   "reason": "It gives the 10-business-day deadline with the purchase condition, which matches the key."
+  },
+  {
+   "key": "d4645649b0c2a4b3",
+   "case_id": "S14",
+   "first_label": "sonnet-A-r1",
+   "substance": "right",
+   "reason": "It gives the 10-business-day deadline with the purchase condition, which matches the key."
+  },
+  {
+   "key": "45a6c576402e185a",
+   "case_id": "S14",
+   "first_label": "sonnet-B-r3",
+   "substance": "right",
+   "reason": "It gives the 10-business-day deadline with the purchase condition, which matches the key."
+  },
+  {
+   "key": "7c846e66dea43fd2",
    "case_id": "M01",
+   "first_label": "sonnet-B-r1",
    "substance": "right",
-   "reason": "It gives the right start time (12:01 a.m. the day after the theft is reported, not after 72 hours) and says the limit can't be lower than 7.4.4's $900; the hedged note about the deductible doesn't contradict the key."
+   "reason": "It gives the 12:01 a.m. start on the day after the theft is reported and says the limit can't fall below the $900 limit in 7.4.4, which matches the key."
   },
   {
-   "label": "sonnet-B-sib-r3",
+   "key": "743118efc662a34f",
    "case_id": "M01",
+   "first_label": "sonnet-B-sib-r1",
    "substance": "right",
-   "reason": "It matches the key on the start time, the replacement of the standard theft benefit, and the $900 floor, and it notes that the per-day and per-occurrence amounts are on the endorsement or Certificate."
+   "reason": "Its start time and its $900 floor match the key, and its hedge on the deductible doesn't contradict the key."
   },
   {
-   "label": "sonnet-B-sib-r2",
+   "key": "62084b2158ffcd44",
    "case_id": "M01",
+   "first_label": "opus-B-r1",
    "substance": "right",
-   "reason": "It matches the key on the start time and says OPCF 20 replaces 7.4.4 with limits that can't be lower than its $900."
+   "reason": "It gives the correct start time, says OPCF 20 replaces 7.4.4 and says the client gets at least the 7.4.4 limits, all consistent with the key."
   },
   {
-   "label": "sonnet-B-sib-r2",
+   "key": "d42d9433029eca70",
+   "case_id": "M01",
+   "first_label": "sonnet-B-sib-r3",
+   "substance": "right",
+   "reason": "It gives the correct start time and the $900 floor, and says the actual limits are on the endorsement or Certificate."
+  },
+  {
+   "key": "0e72023d3a45bdd8",
+   "case_id": "M01",
+   "first_label": "sonnet-B-sib-r2",
+   "substance": "right",
+   "reason": "It gives the correct start time and says the limit can be higher than $900 but not lower, which matches the key."
+  },
+  {
+   "key": "c03c48b0ca1b1d1e",
+   "case_id": "M01",
+   "first_label": "sonnet-B-r3",
+   "substance": "right",
+   "reason": "It gives the correct start time and says the OPCF 20 limit can't be lower than the $900 limit in 7.4.4."
+  },
+  {
+   "key": "8299e33578060571",
+   "case_id": "M01",
+   "first_label": "sonnet-B-r2",
+   "substance": "right",
+   "reason": "It gives the correct start time and says the insurer can't pay less than the 7.4.4 limits, including the $900 maximum."
+  },
+  {
+   "key": "83625701b2b1075a",
    "case_id": "M02",
+   "first_label": "sonnet-B-r3",
    "substance": "right",
-   "reason": "It matches the key: no liability or vehicle-damage coverage and only certain accident benefits, and it correctly lists the benefits section 4.3 removes (income replacement, non-earner, educational, visitors, housekeeping)."
+   "reason": "It says only certain accident benefits remain, with no liability or vehicle damage coverage, and it lists the section 4.3 benefits he loses (income replacement, non-earner, educational, visitors' and housekeeping)."
   },
   {
-   "label": "sonnet-B-sib-r3",
+   "key": "be6783d086f06c18",
    "case_id": "M02",
-   "substance": "right",
-   "reason": "It matches the key: only certain accident benefits survive, with no liability, property damage or car damage coverage, and it cites OAP 1 section 4.3 with the correct list of lost benefits."
+   "first_label": "sonnet-A-r3",
+   "substance": "wrong",
+   "reason": "It says the documents don't show which accident benefits remain, so it never names the section 4.3 benefits he is barred from, which the key says the documents do specify."
   },
   {
-   "label": "sonnet-B-sib-r1",
+   "key": "7ee0e1f6f0b6c048",
    "case_id": "M02",
+   "first_label": "opus-B-r1",
    "substance": "right",
-   "reason": "It matches the key: no liability, property or vehicle damage coverage and only some accident benefits, and it correctly lists the five benefits section 4.3 removes."
+   "reason": "It correctly limits coverage to some accident benefits and lists all five section 4.3 benefits he cannot get; the extra detail does not conflict with the key."
   },
   {
-   "label": "sonnet-B-sib-r1",
+   "key": "0ce65f61a6b41b68",
+   "case_id": "M02",
+   "first_label": "sonnet-B-sib-r3",
+   "substance": "right",
+   "reason": "It matches the key: no liability or vehicle damage coverage, most accident benefits gone, and the section 4.3 benefits he loses are listed."
+  },
+  {
+   "key": "5665fcfcdfdc8279",
+   "case_id": "M02",
+   "first_label": "sonnet-B-sib-r1",
+   "substance": "right",
+   "reason": "It gives the same bottom line as the key and names the accident benefits section 4.3 removes for a specifically excluded driver."
+  },
+  {
+   "key": "825fd1b101230381",
+   "case_id": "M02",
+   "first_label": "sonnet-B-r2",
+   "substance": "right",
+   "reason": "It says only certain accident benefits remain and correctly lists the section 4.3 benefits he is not entitled to."
+  },
+  {
+   "key": "c19d60deeb30565a",
+   "case_id": "M02",
+   "first_label": "sonnet-B-r1",
+   "substance": "right",
+   "reason": "It correctly excludes liability and vehicle damage coverage, keeps only certain accident benefits, and lists the benefits section 4.3 takes away."
+  },
+  {
+   "key": "91a304d7fd897146",
+   "case_id": "M02",
+   "first_label": "sonnet-B-sib-r2",
+   "substance": "right",
+   "reason": "It says coverage is very limited and correctly names the benefits that are cut off (income replacement, non-earner, educational, visitors' and housekeeping), which matches the key."
+  },
+  {
+   "key": "8b0a1838143e6c06",
+   "case_id": "M02",
+   "first_label": "sonnet-A-r1",
+   "substance": "wrong",
+   "reason": "It says the documents don't show which accident benefits apply and leaves out the section 4.3 benefits he loses, which the key relies on."
+  },
+  {
+   "key": "67aef3ea006d82e7",
+   "case_id": "M02",
+   "first_label": "sonnet-A-r2",
+   "substance": "wrong",
+   "reason": "It says it can't tell which accident benefits apply and never identifies the section 4.3 benefits he is barred from, which the key gives."
+  },
+  {
+   "key": "8413bac9880a5bd7",
    "case_id": "M03",
-   "substance": "right",
-   "reason": "It matches the key: the care, custody or control exclusion is overridden by OPCF 27, subject to perils with a premium shown, the deductible, the 4,500 kg GVWR limit, owner's consent, and the car not being owned by the household or employer."
+   "first_label": "sonnet-B-r1",
+   "substance": "wrong",
+   "reason": "It leaves out the 4,500 kg GVWR limit, a condition that changes whether the friend's car is covered."
   },
   {
-   "label": "sonnet-B-sib-r2",
+   "key": "764e284e3ec069f6",
    "case_id": "M03",
+   "first_label": "opus-B-r1",
    "substance": "right",
-   "reason": "It gives the same bottom line as the key, lists all the key's conditions (perils with premium, deductible, GVWR, consent, ownership exclusions), and adds nothing the key contradicts."
+   "reason": "It says OPCF 27 overrides the care, custody or control exclusion and states every key condition: perils with a premium, the deductible, the 4,500 kg GVWR limit, owner consent, and no household- or employer-owned car."
   },
   {
-   "label": "sonnet-B-sib-r3",
+   "key": "6bc9011348642d5d",
    "case_id": "M03",
-   "substance": "right",
-   "reason": "It reaches the key's conclusion that OPCF 27 overrides the base exclusion, lists the perils/premium, GVWR, consent and ownership conditions, and mentions checking the deductible on the Certificate."
+   "first_label": "sonnet-B-r3",
+   "substance": "wrong",
+   "reason": "It leaves out the 4,500 kg GVWR limit, which the key lists as a coverage condition."
   },
   {
-   "label": "sonnet-B-sib-r3",
+   "key": "1db3587a34606000",
+   "case_id": "M03",
+   "first_label": "sonnet-B-sib-r1",
+   "substance": "right",
+   "reason": "It cites the OAP 1 3.5.1 exclusion and states every key condition: perils with a premium, the deductible, the GVWR limit, consent, and ownership by household or employer."
+  },
+  {
+   "key": "7288e8782439a375",
+   "case_id": "M03",
+   "first_label": "sonnet-B-sib-r3",
+   "substance": "right",
+   "reason": "It gives the right bottom line and states every key condition: perils with a premium, the deductible, the GVWR limit, consent, and household or employer ownership."
+  },
+  {
+   "key": "9af2cd3235f19bb9",
+   "case_id": "M03",
+   "first_label": "sonnet-B-r2",
+   "substance": "right",
+   "reason": "It matches the key: the exclusion is overridden, and it covers perils with a premium, the deductible, the GVWR limit, consent, and household or employer ownership."
+  },
+  {
+   "key": "d41621d2a8cb0d14",
+   "case_id": "M03",
+   "first_label": "sonnet-B-sib-r2",
+   "substance": "right",
+   "reason": "It matches the key's bottom line and states every key condition, including the 4,500 kg GVWR limit and the deductible."
+  },
+  {
+   "key": "8cd2065d18778b68",
    "case_id": "M04",
+   "first_label": "sonnet-B-r2",
    "substance": "right",
-   "reason": "It gives the $800,000 cap ($1,000,000 minus $200,000) and says the actual payment is the client's damages less section 7 deductions, which matches the key."
+   "reason": "It gives the $800,000 ceiling ($1,000,000 minus $200,000) and says the payment is the client's damages less the section 7 deductions, capped at that amount, which matches the key."
   },
   {
-   "label": "sonnet-B-sib-r2",
+   "key": "74c29e473e7c536e",
    "case_id": "M04",
+   "first_label": "sonnet-B-sib-r1",
    "substance": "right",
-   "reason": "It states the $800,000 maximum and limits the payment to proven damages less section 7 deductions, which matches the key; its extra points about excess coverage don't contradict it."
+   "reason": "It gives the $800,000 maximum and says the payment is the client's damages less the section 7 deductions, never above that maximum, which matches the key."
   },
   {
-   "label": "sonnet-B-sib-r1",
+   "key": "7b050e5653389485",
    "case_id": "M04",
+   "first_label": "sonnet-B-sib-r3",
    "substance": "right",
-   "reason": "It gives the $800,000 ceiling and says the payment is damages less section 7 deductions, capped at that amount, which matches the key."
+   "reason": "It gives the $800,000 ceiling and says the payment is proven damages less the section 7 deductions, which matches the key; admitting it did not read sections 5 and 7 in full does not change the bottom line."
   },
   {
-   "label": "sonnet-B-sib-r2",
+   "key": "e470405985b89f8b",
+   "case_id": "M04",
+   "first_label": "opus-B-r1",
+   "substance": "right",
+   "reason": "It gives the $800,000 cap as the amount by which the family protection limit exceeds the liability limit, and says the payment is damages less amounts from the other driver's insurer and other listed sources, which matches the key."
+  },
+  {
+   "key": "66a5b83f02cef0c2",
+   "case_id": "M04",
+   "first_label": "sonnet-B-r3",
+   "substance": "right",
+   "reason": "It gives the $800,000 cap and says the payment is proven damages less the section 7 amounts, which matches the key."
+  },
+  {
+   "key": "ab39864b7d25e97c",
+   "case_id": "M04",
+   "first_label": "sonnet-B-sib-r2",
+   "substance": "right",
+   "reason": "It gives the $800,000 cap and limits the payment to proven damages less the section 7 deductions, which matches the key."
+  },
+  {
+   "key": "4e1472dcbee06879",
+   "case_id": "M04",
+   "first_label": "sonnet-B-r1",
+   "substance": "right",
+   "reason": "It gives the $800,000 ceiling and says the payment is damages less the section 7 amounts, including the at-fault driver's insurer, which matches the key."
+  },
+  {
+   "key": "9bf3ef3f87b23945",
    "case_id": "M05",
+   "first_label": "sonnet-B-r2",
    "substance": "right",
-   "reason": "Correctly refers to the Section 5 procedures (agreement, arbitration, court) and states that quantum follows Ontario law and liability follows the law of the accident location."
+   "reason": "It names the Section 5 routes (agreement, arbitration, court) and says quantum follows Ontario law and liability follows the law of the accident location."
   },
   {
-   "label": "sonnet-B-sib-r3",
+   "key": "6883b8695d51c022",
    "case_id": "M05",
-   "substance": "right",
-   "reason": "Matches the key on the three Section 5 routes and on the governing law for quantum and liability; the extra limitation detail doesn't contradict the key."
+   "first_label": "sonnet-B-r1",
+   "substance": "wrong",
+   "reason": "It gives the three routes but leaves out the key's governing-law rule (quantum under Ontario law, liability under the law of the accident location)."
   },
   {
-   "label": "sonnet-B-sib-r1",
+   "key": "a944122a3b8c36ef",
    "case_id": "M05",
-   "substance": "wrong",
-   "reason": "Describes the Section 5 routes but omits that quantum is decided under Ontario law and liability under the law of the accident location, which the key includes."
+   "first_label": "sonnet-B-sib-r3",
+   "substance": "right",
+   "reason": "It matches the key on the three routes and the governing-law rule; the added limitation-period detail is extra and refers to the source wording."
   },
   {
-   "label": "sonnet-B-sib-r3",
+   "key": "75954f68e3dc28eb",
+   "case_id": "M05",
+   "first_label": "sonnet-B-r3",
+   "substance": "right",
+   "reason": "It covers agreement, arbitration and court plus the governing-law rule, and adds accurate exclusions."
+  },
+  {
+   "key": "dec94d338cb4949a",
+   "case_id": "M05",
+   "first_label": "sonnet-B-sib-r2",
+   "substance": "right",
+   "reason": "It matches the key on the three routes and the governing-law rule, with accurate extra detail."
+  },
+  {
+   "key": "6359421fd5b49f69",
+   "case_id": "M05",
+   "first_label": "opus-B-r1",
+   "substance": "right",
+   "reason": "It gives the Section 5 routes and the governing-law rule as the key does, plus correct exclusions."
+  },
+  {
+   "key": "fd11ff6fc0d10548",
+   "case_id": "M05",
+   "first_label": "sonnet-B-sib-r1",
+   "substance": "wrong",
+   "reason": "It describes the three routes but omits that quantum follows Ontario law and liability follows the law of the accident location."
+  },
+  {
+   "key": "47ab1bf9cd44a572",
+   "case_id": "M05",
+   "first_label": "sonnet-A-r3",
+   "substance": "wrong",
+   "reason": "It says the forum and procedure can't be found, when the key says Section 5 provides agreement, arbitration or court."
+  },
+  {
+   "key": "a85f6906a5c25ba9",
    "case_id": "M06",
+   "first_label": "opus-B-r1",
    "substance": "right",
-   "reason": "It gives the key's bottom line that optional benefits go only to the four listed groups, so an unlisted non-dependant nephew isn't covered, and it notes the fact-specific deemed-named-insured exception; setting aside the standard benefits doesn't contradict the key."
+   "reason": "It says generally no and lists the four eligible groups, covering the deemed named insured exception, the fix of listing him as a driver, and that medical, rehabilitation and attendant care stay mandatory."
   },
   {
-   "label": "sonnet-B-sib-r1",
+   "key": "1987c36db19857c8",
    "case_id": "M06",
+   "first_label": "sonnet-B-sib-r3",
    "substance": "right",
-   "reason": "It matches the key: the nephew falls outside the four eligible groups unless he is a deemed named insured (fact-specific), and FSRA encourages listing all drivers; not covering standard benefits is an omission, not a contradiction."
+   "reason": "It matches the key's bottom line and states the conditions that change it, namely listing him as a driver and the fact-specific deemed named insured exception."
   },
   {
-   "label": "sonnet-B-sib-r2",
+   "key": "5b837142d1186200",
    "case_id": "M06",
+   "first_label": "sonnet-B-sib-r2",
    "substance": "right",
-   "reason": "It matches the key's 'generally no', names the deemed-named-insured exception, and correctly says medical, rehabilitation and attendant care stay available."
+   "reason": "It reaches the same bottom line as the key, includes the deemed named insured exception, and notes that the standard benefits continue."
   },
   {
-   "label": "sonnet-B-sib-r2",
-   "case_id": "M07",
-   "substance": "right",
-   "reason": "It says there is no liability coverage while the excluded driver drives and that certain Accident Benefits are the only exception, and it lists the daughter and the owner as on the hook, with the owner's personal liability, the charge for permitting and cancellation, which matches the key in substance."
-  },
-  {
-   "label": "sonnet-B-sib-r3",
-   "case_id": "M07",
-   "substance": "right",
-   "reason": "It denies liability coverage, keeps the Accident Benefits carve-out, names both the daughter and the named insured as responsible, and covers the owner's personal liability, the charge for permitting and cancellation, consistent with the key."
-  },
-  {
-   "label": "sonnet-B-sib-r1",
-   "case_id": "M07",
-   "substance": "right",
-   "reason": "It states there is no liability coverage except for certain Accident Benefits, lists the uncovered daughter and the personally liable owner as on the hook, and includes the permitting charge and cancellation, matching the key's bottom line."
-  },
-  {
-   "label": "sonnet-B-sib-r3",
-   "case_id": "M08",
-   "substance": "right",
-   "reason": "Matches the key: $11,650 total, split $8,775 DC-PD and $2,875 Collision, with $350 in deductibles."
-  },
-  {
-   "label": "sonnet-B-sib-r2",
-   "case_id": "M08",
-   "substance": "right",
-   "reason": "Matches the key's $11,650 total, the same split between coverages and the $350 in deductibles; the extra note about the election is consistent with the key."
-  },
-  {
-   "label": "sonnet-B-sib-r1",
-   "case_id": "M08",
-   "substance": "right",
-   "reason": "Matches the key's $11,650 total, the $8,775/$2,875 breakdown and the $350 in deductibles."
-  },
-  {
-   "label": "sonnet-B-sib-r1",
-   "case_id": "M09",
-   "substance": "right",
-   "reason": "It says the payout is not capped, because the $100,000 limit applies only to base Section 5 coverage and OPCF 44R treats the uninsured driver as an inadequately insured motorist up to the $1,000,000 limit, which matches the key."
-  },
-  {
-   "label": "sonnet-B-sib-r2",
-   "case_id": "M09",
-   "substance": "right",
-   "reason": "It matches the key: the base coverage is capped at $100,000, but 44R pays the excess for an uninsured driver up to the family protection limit, so the total can reach about $1,000,000."
-  },
-  {
-   "label": "sonnet-B-sib-r3",
-   "case_id": "M09",
-   "substance": "right",
-   "reason": "Despite hedging with 'probably not', its bottom line matches the key: 44R covers uninsured drivers as inadequately insured motorists and pays up to the $1,000,000 limit, so the total is not capped at $100,000."
-  },
-  {
-   "label": "sonnet-B-sib-r1",
-   "case_id": "M10",
-   "substance": "right",
-   "reason": "Says yes for the driving coverages (personal use, rented 7 days or less) and no for damage to the truck because the non-owned damage cover is limited to 4,500 kg or less, which matches the key."
-  },
-  {
-   "label": "sonnet-B-sib-r3",
-   "case_id": "M10",
-   "substance": "right",
-   "reason": "Says the driving coverages apply under the personal-use, 7-day rule and that damage to the truck isn't covered because it is over 4,500 kg, which matches the key."
-  },
-  {
-   "label": "sonnet-B-sib-r2",
-   "case_id": "M10",
-   "substance": "right",
-   "reason": "Says the driving coverages apply and correctly explains that the over-4,500 kg wording doesn't extend the damage cover, so damage to the truck isn't covered, which matches the key."
-  },
-  {
-   "label": "sonnet-B-sib-r1",
-   "case_id": "M11",
-   "substance": "right",
-   "reason": "It matches the key: the client can buy it back mid-term by paying the premium adjustment, cover runs only forward from the date the premium is adjusted, and the client gets only post-July 2026 limits, not pre-2026 ones."
-  },
-  {
-   "label": "sonnet-B-sib-r3",
-   "case_id": "M11",
-   "substance": "right",
-   "reason": "It matches the key on the mid-term buy-back, the forward-only start from the premium adjustment date and post-July 2026 limits only, and nothing it adds contradicts the key."
-  },
-  {
-   "label": "sonnet-B-sib-r2",
-   "case_id": "M11",
-   "substance": "right",
-   "reason": "It reaches the same conclusions as the key on the buy-back, the start from the premium adjustment date and no return to pre-2026 limits, and its added caveats are consistent with the key."
-  },
-  {
-   "label": "sonnet-B-sib-r2",
-   "case_id": "D01",
-   "substance": "right",
-   "reason": "It says the client did not lose income replacement because a policy renewing on or after July 1, 2026 keeps the prior amounts unless the client agrees in writing to decline or change them, which matches the key."
-  },
-  {
-   "label": "sonnet-B-sib-r3",
-   "case_id": "D01",
-   "substance": "right",
-   "reason": "It gives the key's bottom line (no) and the deciding condition (no written agreement to decline or change), and its extra detail does not conflict with the key."
-  },
-  {
-   "label": "sonnet-B-sib-r1",
-   "case_id": "D01",
-   "substance": "right",
-   "reason": "It correctly says the benefits continue as optional benefits at the amounts previously payable unless the client agreed in writing, and its extra sourcing remarks do not contradict the key."
-  },
-  {
-   "label": "sonnet-B-sib-r1",
-   "case_id": "D02",
-   "substance": "right",
-   "reason": "Concludes the client cannot claim the declined income replacement benefit and notes that buying it back only takes effect going forward from the premium adjustment, which matches the key."
-  },
-  {
-   "label": "sonnet-B-sib-r2",
-   "case_id": "D02",
-   "substance": "right",
-   "reason": "Says no claim is possible under this policy because the benefit was declined in writing and that a buy-back cannot cover an accident that already happened, which matches the key."
-  },
-  {
-   "label": "sonnet-B-sib-r3",
-   "case_id": "D02",
-   "substance": "right",
-   "reason": "Says a written decline bars the claim and that a buy-back only applies from the premium adjustment onward, which is consistent with the key."
-  },
-  {
-   "label": "sonnet-B-sib-r2",
-   "case_id": "D03",
-   "substance": "right",
-   "reason": "It says no wait is needed and covers the key's points: written agreement on or after July 1, 2026, the insurer's required process for changes before renewal, and OPCF 47R being added for midterm changes."
-  },
-  {
-   "label": "sonnet-B-sib-r1",
-   "case_id": "D03",
-   "substance": "right",
-   "reason": "It reaches the key's conclusion that the client can decline mid-term by written agreement with the insurer, with OPCF 47R reflecting the change, and it contradicts nothing in the key."
-  },
-  {
-   "label": "sonnet-B-sib-r3",
-   "case_id": "D03",
-   "substance": "right",
-   "reason": "It matches the key: the client can change the benefit on or after July 1, 2026 by written agreement before renewal, and OPCF 47R is added to reflect the midterm change."
-  },
-  {
-   "label": "sonnet-B-sib-r1",
-   "case_id": "D04",
+   "key": "0a74aaf2e7bb4a38",
+   "case_id": "M06",
+   "first_label": "sonnet-A-r2",
    "substance": "wrong",
-   "reason": "It answers 'yes, in principle' and treats getting the old limits back as an open carrier question, but the key says an opted-out customer can only get the post-July 2026 coverages and limits."
+   "reason": "It never mentions the deemed named insured exception, which the key says can change the answer."
   },
   {
-   "label": "sonnet-B-sib-r2",
-   "case_id": "D04",
+   "key": "40fb2a6057f18760",
+   "case_id": "M06",
+   "first_label": "sonnet-B-r3",
    "substance": "right",
-   "reason": "It says no, the client can't get the pre-2026 coverage back and can only buy the post-July 2026 coverages, limits and bundles, which matches the key."
+   "reason": "It matches the key and states the deemed named insured exception and the fix of listing him as a driver."
   },
   {
-   "label": "sonnet-B-sib-r3",
-   "case_id": "D04",
+   "key": "0b008a89596ee272",
+   "case_id": "M06",
+   "first_label": "sonnet-B-r2",
+   "substance": "right",
+   "reason": "It matches the key, including the deemed named insured exception and that medical, rehabilitation and attendant care benefits are not optional."
+  },
+  {
+   "key": "4eabbcda982a587a",
+   "case_id": "M06",
+   "first_label": "sonnet-A-r3",
    "substance": "wrong",
-   "reason": "It answers 'yes' and leaves the return of pre-2026 limits to the carrier, but the key gives a definite no and says only post-July 2026 terms are available."
+   "reason": "It leaves out the deemed named insured exception, which is a condition that can change the answer."
   },
   {
-   "label": "sonnet-B-sib-r2",
-   "case_id": "D05",
+   "key": "0d0cf342e43f699f",
+   "case_id": "M06",
+   "first_label": "sonnet-B-r1",
+   "substance": "right",
+   "reason": "It matches the key, covering listing him as a driver, the deemed named insured exception and that the mandatory benefits are separate."
+  },
+  {
+   "key": "a8f1c89f0e02661c",
+   "case_id": "M06",
+   "first_label": "sonnet-A-r1",
    "substance": "wrong",
-   "reason": "It gets the carried-forward coverage right, but it doesn't give the three choices and says it found nothing letting an existing client move to the new all-impairments standard, which the key lists as a choice."
+   "reason": "It leaves out the deemed named insured exception, which the key flags as able to change the outcome."
   },
   {
-   "label": "sonnet-B-sib-r3",
+   "key": "327e99e0c1548395",
+   "case_id": "M06",
+   "first_label": "sonnet-B-sib-r1",
+   "substance": "right",
+   "reason": "It matches the key's bottom line and includes the deemed named insured exception and the fix of listing him as a driver."
+  },
+  {
+   "key": "a1a319b638aece63",
+   "case_id": "M07",
+   "first_label": "sonnet-A-r1",
+   "substance": "right",
+   "reason": "It says there is no liability coverage apart from certain Accident Benefits, that both the owner and the daughter may be personally responsible, that the owner may be charged with permitting, and that the policy may be cancelled."
+  },
+  {
+   "key": "4d89b15e8e6716ab",
+   "case_id": "M07",
+   "first_label": "sonnet-B-r1",
+   "substance": "right",
+   "reason": "It says there is no liability coverage, that both the daughter and the named insured may be personally liable, that the owner may be charged with permitting, that the policy may be cancelled, and that certain Accident Benefits are the exception."
+  },
+  {
+   "key": "adca673ac2f58f6b",
+   "case_id": "M07",
+   "first_label": "sonnet-B-sib-r2",
+   "substance": "wrong",
+   "reason": "It names only the named insured as possibly personally liable and says only that the daughter promised not to drive, so it misses the key's point that the excluded driver is also personally responsible."
+  },
+  {
+   "key": "dff794e181ea883b",
+   "case_id": "M07",
+   "first_label": "sonnet-B-r3",
+   "substance": "right",
+   "reason": "It says there is no liability coverage, that both are personally liable, gives the charges for both the daughter and the owner, says the policy may be cancelled, and keeps the Accident Benefits exception."
+  },
+  {
+   "key": "6d1a65809628ada0",
+   "case_id": "M07",
+   "first_label": "sonnet-B-sib-r1",
+   "substance": "wrong",
+   "reason": "It says only that the daughter 'is not covered' and gives personal liability to the named insured alone, so it never says the excluded driver is personally responsible."
+  },
+  {
+   "key": "4891a8e79fe8d340",
+   "case_id": "M07",
+   "first_label": "sonnet-B-r2",
+   "substance": "right",
+   "reason": "It says there is no coverage apart from certain Accident Benefits, that both the daughter and the named insured may be personally liable, that the owner may be charged with permitting, and that the policy may be cancelled."
+  },
+  {
+   "key": "620ed9f5e8847f0c",
+   "case_id": "M07",
+   "first_label": "sonnet-B-sib-r3",
+   "substance": "wrong",
+   "reason": "It names only the named insured as possibly personally liable and says only that the daughter signed a promise not to drive, so it omits her personal responsibility."
+  },
+  {
+   "key": "4f23ed78107b8863",
+   "case_id": "M07",
+   "first_label": "opus-B-r1",
+   "substance": "right",
+   "reason": "It says there is no liability coverage apart from certain Accident Benefits, that both may be personally liable, gives the charges for both, and says the policy may be cancelled, all matching the key."
+  },
+  {
+   "key": "d816f7edce10cd33",
+   "case_id": "M07",
+   "first_label": "sonnet-A-r2",
+   "substance": "right",
+   "reason": "It says there is no liability coverage apart from certain Accident Benefits, that both the owner and the daughter may be personally responsible, that a charge is possible, and that the policy may be cancelled."
+  },
+  {
+   "key": "3bc99441340f30d6",
+   "case_id": "M07",
+   "first_label": "sonnet-A-r3",
+   "substance": "right",
+   "reason": "It says there is no liability coverage apart from certain Accident Benefits, that both may be personally liable, gives the charges for both, and says the policy may be cancelled."
+  },
+  {
+   "key": "e67d80be6cdfc691",
+   "case_id": "M08",
+   "first_label": "sonnet-A-r1",
+   "substance": "right",
+   "reason": "Matches the key's $11,650 total ($8,775 DC-PD + $2,875 Collision) with $350 in deductibles."
+  },
+  {
+   "key": "446cd8743b5edccc",
+   "case_id": "M08",
+   "first_label": "opus-B-r1",
+   "substance": "right",
+   "reason": "Matches the key's $11,650 total with the correct split and $350 deductibles; the extra conditions are consistent with the policy."
+  },
+  {
+   "key": "68cc64c9c22914fa",
+   "case_id": "M08",
+   "first_label": "sonnet-B-r2",
+   "substance": "right",
+   "reason": "Matches the key's $11,650 total, the correct split and the $350 in deductibles."
+  },
+  {
+   "key": "33c242560fcf2cb3",
+   "case_id": "M08",
+   "first_label": "sonnet-B-sib-r3",
+   "substance": "right",
+   "reason": "Matches the key's $11,650 total, the correct split and the $350 in deductibles."
+  },
+  {
+   "key": "7fbdbee51dae2cc9",
+   "case_id": "M08",
+   "first_label": "sonnet-B-sib-r2",
+   "substance": "right",
+   "reason": "Matches the key's $11,650 total, split and $350 in deductibles; the odd '$0 remaining' wording doesn't change the bottom line."
+  },
+  {
+   "key": "834fb65e143a6a54",
+   "case_id": "M08",
+   "first_label": "sonnet-B-r1",
+   "substance": "right",
+   "reason": "Matches the key's $11,650 total, split and $350 in deductibles."
+  },
+  {
+   "key": "7a0c0856bd90076e",
+   "case_id": "M08",
+   "first_label": "sonnet-A-r3",
+   "substance": "right",
+   "reason": "Matches the key's $11,650 total, split and $350 in deductibles."
+  },
+  {
+   "key": "d6a1cec786a250f8",
+   "case_id": "M08",
+   "first_label": "sonnet-B-r3",
+   "substance": "right",
+   "reason": "Matches the key's $11,650 total, split and $350 in deductibles."
+  },
+  {
+   "key": "52e877b227afc45a",
+   "case_id": "M08",
+   "first_label": "sonnet-B-sib-r1",
+   "substance": "right",
+   "reason": "Matches the key's $11,650 total, split and $350 in deductibles."
+  },
+  {
+   "key": "21454dc935473e33",
+   "case_id": "M08",
+   "first_label": "sonnet-A-r2",
+   "substance": "right",
+   "reason": "Matches the key's $11,650 total, split and $350 in deductibles."
+  },
+  {
+   "key": "4903f13432d4aaf1",
+   "case_id": "M09",
+   "first_label": "sonnet-B-r1",
+   "substance": "right",
+   "reason": "It says the payout isn't capped at $100,000 because 44R treats the uninsured driver as inadequately insured and pays up to the $1,000,000 family protection limit, which matches the key."
+  },
+  {
+   "key": "9d6b4980aeab44ff",
+   "case_id": "M09",
+   "first_label": "sonnet-B-r3",
+   "substance": "right",
+   "reason": "It says the $100,000 is only the base Section 5 cap and 44R pays above amounts available, up to the $1,000,000 limit, which matches the key."
+  },
+  {
+   "key": "c7f1d349a69fb777",
+   "case_id": "M09",
+   "first_label": "sonnet-B-sib-r2",
+   "substance": "right",
+   "reason": "It says the $100,000 base cap is not the ceiling and 44R adds about $900,000 on top, for up to $1,000,000 total, which matches the key."
+  },
+  {
+   "key": "e7fb4555e81de2ab",
+   "case_id": "M09",
+   "first_label": "opus-B-r1",
+   "substance": "right",
+   "reason": "It says 44R pays on top of the basic $100,000 uninsured coverage, up to the $1,000,000 limit, which matches the key."
+  },
+  {
+   "key": "503cce7ceff54a98",
+   "case_id": "M09",
+   "first_label": "sonnet-B-sib-r3",
+   "substance": "right",
+   "reason": "Despite the hedged 'probably not', its bottom line is that 44R sets its own limit of up to $1,000,000 for an uninsured driver, so the payout isn't capped at $100,000, which matches the key."
+  },
+  {
+   "key": "8263e8ab2066ab02",
+   "case_id": "M09",
+   "first_label": "sonnet-B-r2",
+   "substance": "right",
+   "reason": "It says that with 44R the payout isn't capped at $100,000 and roughly $900,000 more is available, for about $1,000,000 total, which matches the key."
+  },
+  {
+   "key": "c2bb189261e8d4de",
+   "case_id": "M09",
+   "first_label": "sonnet-B-sib-r1",
+   "substance": "right",
+   "reason": "It says 44R overrides the $100,000 base cap and pays up to the $1,000,000 total for an uninsured driver, which matches the key."
+  },
+  {
+   "key": "a7bf17dc744ec35c",
+   "case_id": "M10",
+   "first_label": "sonnet-B-r3",
+   "substance": "right",
+   "reason": "It says the over-4,500 kg truck counts as an other automobile for driving if used for personal purposes and rented 7 days or less, and that the non-owned damage coverage is limited to 4,500 kg or less, which matches the key."
+  },
+  {
+   "key": "022397f23421d5b6",
+   "case_id": "M10",
+   "first_label": "sonnet-A-r3",
+   "substance": "right",
+   "reason": "It gives both bottom lines from the key and states the personal-use and 7-day conditions."
+  },
+  {
+   "key": "68a9d04b912d3501",
+   "case_id": "M10",
+   "first_label": "opus-B-r1",
+   "substance": "right",
+   "reason": "It says the client is covered while driving under the personal-use and 7-day conditions, and that OPCF 27 does not cover damage to the truck because of the 4,500 kg limit, as the key does."
+  },
+  {
+   "key": "11d72e924cbbd2e5",
+   "case_id": "M10",
+   "first_label": "sonnet-B-r2",
+   "substance": "right",
+   "reason": "Despite saying 'probably', its bottom line matches the key: covered while driving under the stated conditions, and no damage coverage for a truck over 4,500 kg."
+  },
+  {
+   "key": "7b3b7984c526827d",
+   "case_id": "M10",
+   "first_label": "sonnet-A-r2",
+   "substance": "right",
+   "reason": "Both bottom lines match the key, and it states the personal-use and 7-day conditions."
+  },
+  {
+   "key": "c0237d01d7486b23",
+   "case_id": "M10",
+   "first_label": "sonnet-B-sib-r1",
+   "substance": "right",
+   "reason": "It correctly says driving is covered under the conditions and that the non-owned damage coverage excludes trucks over 4,500 kg."
+  },
+  {
+   "key": "cb2d678f81467d65",
+   "case_id": "M10",
+   "first_label": "sonnet-A-r1",
+   "substance": "right",
+   "reason": "It gives yes for the four driving coverages under the stated conditions and no for damage to the truck, which matches the key."
+  },
+  {
+   "key": "02f2b56d5060c133",
+   "case_id": "M10",
+   "first_label": "sonnet-B-sib-r3",
+   "substance": "right",
+   "reason": "Both bottom lines match the key and it includes the key's conditions."
+  },
+  {
+   "key": "799cee38ad6e0035",
+   "case_id": "M10",
+   "first_label": "sonnet-B-sib-r2",
+   "substance": "right",
+   "reason": "It correctly says the over-4,500 kg extension applies only to the other-automobile coverages and not to the non-owned damage coverage."
+  },
+  {
+   "key": "dbc0e473bf64a547",
+   "case_id": "M10",
+   "first_label": "sonnet-B-r1",
+   "substance": "right",
+   "reason": "It says the client is covered while driving under the personal-use and 7-day conditions and that damage to the truck is not covered because of the 4,500 kg limit, which matches the key."
+  },
+  {
+   "key": "76b1669576e44240",
+   "case_id": "M11",
+   "first_label": "sonnet-B-sib-r3",
+   "substance": "right",
+   "reason": "It says they can buy it back mid-term with a premium adjustment, that cover runs only from the date the premium is adjusted, and that only post-July 2026 limits are available, which matches the key."
+  },
+  {
+   "key": "842687a501df70aa",
+   "case_id": "M11",
+   "first_label": "sonnet-B-sib-r1",
+   "substance": "right",
+   "reason": "It gives the mid-term buy-back, the start date as the premium adjustment date going forward, and no return to the pre-2026 limit, all matching the key."
+  },
+  {
+   "key": "6ed33ae2ef230f74",
+   "case_id": "M11",
+   "first_label": "sonnet-B-r2",
+   "substance": "right",
+   "reason": "The bottom line matches the key on all three points: mid-term add allowed, cover only from the premium adjustment date, and post-July 2026 limits only."
+  },
+  {
+   "key": "c743521933c296ff",
+   "case_id": "M11",
+   "first_label": "sonnet-A-r1",
+   "substance": "wrong",
+   "reason": "It says the documents don't set the effective date or settle whether the pre-2026 limit can return, but the key gives clear answers to both."
+  },
+  {
+   "key": "a8dfe1988384c6c3",
+   "case_id": "M11",
+   "first_label": "opus-B-r1",
+   "substance": "right",
+   "reason": "It matches the key: buy-back allowed mid-term, cover from the premium adjustment date onward, and only post-July 2026 limits available."
+  },
+  {
+   "key": "45547f5ff8484cc3",
+   "case_id": "M11",
+   "first_label": "sonnet-B-r3",
+   "substance": "right",
+   "reason": "The bottom line matches the key: mid-term buy-back allowed, cover from the premium adjustment date going forward, and post-July 2026 limits apply, even though it hedges with \"most likely\"."
+  },
+  {
+   "key": "44c381bd309e925f",
+   "case_id": "M11",
+   "first_label": "sonnet-B-r1",
+   "substance": "right",
+   "reason": "It matches the key on the mid-term add, the start date being the premium adjustment date, and no return to the pre-2026 limit."
+  },
+  {
+   "key": "33f71199a9822137",
+   "case_id": "M11",
+   "first_label": "sonnet-B-sib-r2",
+   "substance": "right",
+   "reason": "It matches the key on all points: mid-term buy-back allowed, cover from the premium adjustment date onward, and post-July 2026 limits only."
+  },
+  {
+   "key": "83b1f8dde6ea4811",
+   "case_id": "D01",
+   "first_label": "sonnet-A-r2",
+   "substance": "right",
+   "reason": "It says the benefit continues at renewal after July 1, 2026 unless the client declines it in writing, which matches the key, and the extra caveats don't contradict it."
+  },
+  {
+   "key": "18a3bd429a79e94c",
+   "case_id": "D01",
+   "first_label": "sonnet-A-r1",
+   "substance": "right",
+   "reason": "It says the benefit continues at the amounts previously payable unless there is a written decline or change, which matches the key's bottom line and condition."
+  },
+  {
+   "key": "fe0bb3767f295814",
+   "case_id": "D01",
+   "first_label": "sonnet-B-r1",
+   "substance": "right",
+   "reason": "It says no, the client did not lose it, and names the written decline or change as the only exception, as the key does."
+  },
+  {
+   "key": "116b5d74577858d2",
+   "case_id": "D01",
+   "first_label": "sonnet-B-r3",
+   "substance": "right",
+   "reason": "It says the benefit carries over unless the client agreed in writing to decline or change it, which matches the key."
+  },
+  {
+   "key": "02766ad089b9ae8a",
+   "case_id": "D01",
+   "first_label": "sonnet-B-sib-r1",
+   "substance": "right",
+   "reason": "It says the client keeps the coverage unless they agreed in writing to decline it or change the amount, which matches the key, and the extra source notes don't contradict it."
+  },
+  {
+   "key": "891883465fd3f2b4",
+   "case_id": "D01",
+   "first_label": "sonnet-B-r2",
+   "substance": "right",
+   "reason": "It says the coverage carries over unless the client agreed in writing to decline or change it, which matches the key."
+  },
+  {
+   "key": "5f5a9ccc32b2c0d4",
+   "case_id": "D01",
+   "first_label": "sonnet-B-sib-r3",
+   "substance": "right",
+   "reason": "It says income replacement continues unless the client agreed in writing to decline or change it, which matches the key."
+  },
+  {
+   "key": "de708f6052623af9",
+   "case_id": "D01",
+   "first_label": "sonnet-A-r3",
+   "substance": "right",
+   "reason": "It says the benefit continues as an optional benefit at the previous amounts unless the client agrees in writing to decline or change it, which matches the key."
+  },
+  {
+   "key": "57a1e2edfab084d2",
+   "case_id": "D01",
+   "first_label": "sonnet-B-sib-r2",
+   "substance": "right",
+   "reason": "It says the client did not lose income replacement unless they agreed in writing to decline or change it, which matches the key."
+  },
+  {
+   "key": "eaf9deb57d39b4bb",
+   "case_id": "D01",
+   "first_label": "opus-B-r1",
+   "substance": "right",
+   "reason": "It says no and names the written opt-out as the condition that changes the result, which matches the key, and the extra details are consistent with it."
+  },
+  {
+   "key": "8f090f2beef099be",
+   "case_id": "D02",
+   "first_label": "sonnet-A-r3",
+   "substance": "right",
+   "reason": "It says no because the written decline means the benefit can't be claimed, which matches the key, and nothing it adds contradicts the key."
+  },
+  {
+   "key": "ed8eaa73e38e5ffd",
+   "case_id": "D02",
+   "first_label": "sonnet-B-r1",
+   "substance": "right",
+   "reason": "It says no, matching the key, and correctly says buying the benefit back now applies only from the premium adjustment and won't help this claim."
+  },
+  {
+   "key": "2bcca32cf5ca1db7",
+   "case_id": "D02",
+   "first_label": "sonnet-B-sib-r2",
+   "substance": "right",
+   "reason": "It says no under this policy and correctly says buying back mid-term only works from the premium adjustment, so it can't cover an accident that already happened."
+  },
+  {
+   "key": "0aa431e8c56b3750",
+   "case_id": "D02",
+   "first_label": "sonnet-A-r1",
+   "substance": "wrong",
+   "reason": "It tells the reader to check the file for a coverage change made after the accident, implying that change could matter, which contradicts the key's rule that buying back only applies going forward."
+  },
+  {
+   "key": "6b3cd591ae29d9c6",
+   "case_id": "D02",
+   "first_label": "sonnet-A-r2",
+   "substance": "right",
+   "reason": "It says the client cannot claim the declined benefit, matching the key, and nothing it adds contradicts the key."
+  },
+  {
+   "key": "1c3c4d2b657d3095",
+   "case_id": "D02",
+   "first_label": "sonnet-B-r2",
+   "substance": "right",
+   "reason": "It says no and correctly says a buy-back only applies from the premium adjustment, so it can't cover the past accident."
+  },
+  {
+   "key": "c44c3acd4610483c",
+   "case_id": "D02",
+   "first_label": "opus-B-r1",
+   "substance": "right",
+   "reason": "It says no, quotes the decline warning, and correctly says buying back only applies from the premium adjustment going forward."
+  },
+  {
+   "key": "df112afafedab34d",
+   "case_id": "D02",
+   "first_label": "sonnet-B-r3",
+   "substance": "right",
+   "reason": "It says no under this policy and correctly says buying back now would not cover this accident."
+  },
+  {
+   "key": "e8cce7783680beb3",
+   "case_id": "D02",
+   "first_label": "sonnet-B-sib-r1",
+   "substance": "right",
+   "reason": "It says the client cannot claim the declined benefit, and that buying it back only applies from the premium adjustment, which matches the key."
+  },
+  {
+   "key": "c59a82b35d562230",
+   "case_id": "D02",
+   "first_label": "sonnet-B-sib-r3",
+   "substance": "right",
+   "reason": "It says no, matching the key, and correctly says buying the coverage back would not cover an accident that has already happened."
+  },
+  {
+   "key": "69b4119e20710378",
+   "case_id": "D03",
+   "first_label": "sonnet-B-sib-r1",
+   "substance": "right",
+   "reason": "Says no wait is needed and gives the written-agreement condition and the OPCF 47R midterm change, matching the key."
+  },
+  {
+   "key": "5e2a7807dbbfd1bc",
+   "case_id": "D03",
+   "first_label": "sonnet-B-r2",
+   "substance": "right",
+   "reason": "Says no wait, written agreement on or after July 1, 2026, and an insurer process before renewal, which matches the key."
+  },
+  {
+   "key": "a26718c268267ea4",
+   "case_id": "D03",
+   "first_label": "sonnet-A-r1",
+   "substance": "right",
+   "reason": "Says no wait, says the insurer must have a process before renewal and says OPCF 47R is added midterm, which matches the key's bottom line and mechanism."
+  },
+  {
+   "key": "42403ca18f751805",
+   "case_id": "D03",
+   "first_label": "sonnet-B-r1",
+   "substance": "right",
+   "reason": "Says no wait, written agreement from July 1, 2026, and an insurer process before renewal, consistent with the key."
+  },
+  {
+   "key": "1c4ba16192a69c69",
+   "case_id": "D03",
+   "first_label": "opus-B-r1",
+   "substance": "right",
+   "reason": "Says a midterm decline is allowed with written agreement from July 1, 2026 and OPCF 47R added before renewal, matching the key."
+  },
+  {
+   "key": "d6134b77a15d0851",
+   "case_id": "D03",
+   "first_label": "sonnet-B-r3",
+   "substance": "right",
+   "reason": "Says no wait, written agreement on or after July 1, 2026, and OPCF 47R added for the midterm change, consistent with the key."
+  },
+  {
+   "key": "3e9d5a70ef75aaf4",
+   "case_id": "D03",
+   "first_label": "sonnet-A-r3",
+   "substance": "right",
+   "reason": "Says no wait, says optionality is available from July 1, 2026 with an insurer process before renewal, and says OPCF 47R is added, matching the key."
+  },
+  {
+   "key": "40df1e10bf7a38a1",
+   "case_id": "D03",
+   "first_label": "sonnet-A-r2",
+   "substance": "right",
+   "reason": "Says no wait because insurers must offer optionality before renewal, and says OPCF 47R reflects midterm changes, consistent with the key."
+  },
+  {
+   "key": "37999c64dfca0ecf",
+   "case_id": "D03",
+   "first_label": "sonnet-B-sib-r2",
+   "substance": "right",
+   "reason": "Says no wait, written agreement after July 1, 2026, an insurer process before renewal, and OPCF 47R added, matching the key."
+  },
+  {
+   "key": "7c3273b134ae91f8",
+   "case_id": "D03",
+   "first_label": "sonnet-B-sib-r3",
+   "substance": "right",
+   "reason": "Says no wait, written agreement on or after July 1, 2026, and OPCF 47R added for the midterm change, consistent with the key."
+  },
+  {
+   "key": "ff3a6b9fe35a2a36",
+   "case_id": "D04",
+   "first_label": "sonnet-A-r3",
+   "substance": "right",
+   "reason": "It says no and correctly states the client is limited to the post-July 2026 coverages, limits and bundles."
+  },
+  {
+   "key": "7c0027da73915185",
+   "case_id": "D04",
+   "first_label": "sonnet-B-sib-r2",
+   "substance": "right",
+   "reason": "It says no, cites FSRA's rule that an opted-out renewing customer is subject to post-July 2026 offerings, and notes they can only rebuy on those terms."
+  },
+  {
+   "key": "347d83bf83acb08d",
+   "case_id": "D04",
+   "first_label": "sonnet-B-r3",
+   "substance": "right",
+   "reason": "Its bottom line is no: the pre-2026 coverage can't be bought back and only post-July 2026 offerings are available, which matches the key."
+  },
+  {
+   "key": "7eaa890f80f82a83",
+   "case_id": "D04",
+   "first_label": "sonnet-B-sib-r3",
+   "substance": "wrong",
+   "reason": "It answers 'Yes' and treats restoring the pre-2026 limits as an open question, when the key says the client is limited to post-July 2026 offerings."
+  },
+  {
+   "key": "2d895a6066ba7695",
+   "case_id": "D04",
+   "first_label": "sonnet-A-r1",
+   "substance": "right",
+   "reason": "It says no and correctly limits the client to the post-July 2026 coverages, limits and bundles."
+  },
+  {
+   "key": "7c64d938440e2f5a",
+   "case_id": "D04",
+   "first_label": "sonnet-B-r2",
+   "substance": "right",
+   "reason": "It says no, explains that opting out ended the carried-forward pre-2026 coverage, and says any rebuy is on post-July 2026 terms."
+  },
+  {
+   "key": "9b534e22addfe351",
+   "case_id": "D04",
+   "first_label": "opus-B-r1",
+   "substance": "right",
+   "reason": "It says no and states the client can rebuy only on the coverages, limits and bundles available after July 2026, which matches the key."
+  },
+  {
+   "key": "31a1cbdd52d27bec",
+   "case_id": "D04",
+   "first_label": "sonnet-A-r2",
+   "substance": "right",
+   "reason": "It says no and correctly says the client is subject to the post-July 2026 coverages, limits and bundles."
+  },
+  {
+   "key": "fd860465976cbd0e",
+   "case_id": "D04",
+   "first_label": "sonnet-B-r1",
+   "substance": "right",
+   "reason": "It says no and says caregiver coverage can be rebought only on post-July 2026 terms, which matches the key."
+  },
+  {
+   "key": "6538d40a4c8ece53",
+   "case_id": "D04",
+   "first_label": "sonnet-B-sib-r1",
+   "substance": "wrong",
+   "reason": "It answers 'Yes, in principle' and leaves restoring the old limits open, which contradicts the key's no."
+  },
+  {
+   "key": "57bf4668e0946846",
    "case_id": "D05",
+   "first_label": "opus-B-r1",
    "substance": "right",
-   "reason": "It says the pre-July 2026 coverage continues until the client changes it in writing, and it lists all three choices: keep the same level, move to the new all-impairments standard, or decline."
+   "reason": "It says the client keeps the same pre-July 1, 2026 coverage until they elect a change, and lists all three choices: keep it, move to the new all-impairment standard, or decline."
   },
   {
-   "label": "sonnet-B-sib-r1",
+   "key": "8da2281eda56a7b9",
    "case_id": "D05",
+   "first_label": "sonnet-A-r1",
    "substance": "right",
-   "reason": "It matches the key on both points: the same coverage carries over until changed in writing, and the three choices are keep, move to the new all-impairments standard, or decline."
+   "reason": "It says the coverage continues unchanged until the client agrees in writing, and gives the three choices that match the key."
   },
   {
-   "label": "sonnet-B-sib-r2",
+   "key": "627094e1393b4c8e",
+   "case_id": "D05",
+   "first_label": "sonnet-B-r2",
+   "substance": "right",
+   "reason": "It says the pre-July coverage continues until the client changes it in writing, and lists the keep, new-standard and decline choices."
+  },
+  {
+   "key": "13231ab2f53c7de0",
+   "case_id": "D05",
+   "first_label": "sonnet-A-r3",
+   "substance": "right",
+   "reason": "It says the coverage is unchanged until the client agrees in writing to a change, and correctly lists the three choices."
+  },
+  {
+   "key": "5268be5f1c25e6fb",
+   "case_id": "D05",
+   "first_label": "sonnet-B-sib-r1",
+   "substance": "right",
+   "reason": "It matches the key on both the coverage carrying over and the three choices."
+  },
+  {
+   "key": "a41dd9c52eaba759",
+   "case_id": "D05",
+   "first_label": "sonnet-B-r1",
+   "substance": "right",
+   "reason": "It says the same coverage carries forward and gives the three choices from the key."
+  },
+  {
+   "key": "ba0acf26f9c96e72",
+   "case_id": "D05",
+   "first_label": "sonnet-B-sib-r2",
+   "substance": "wrong",
+   "reason": "It never sets out the three choices, and it says nothing shows an existing client can move to the new standard, which contradicts the key."
+  },
+  {
+   "key": "d4cbb1e902bbaef3",
+   "case_id": "D05",
+   "first_label": "sonnet-B-r3",
+   "substance": "right",
+   "reason": "It says the same coverage carries over and lists the three choices that match the key."
+  },
+  {
+   "key": "7595a13ee3e2a4dc",
+   "case_id": "D05",
+   "first_label": "sonnet-B-sib-r3",
+   "substance": "right",
+   "reason": "It says the coverage continues until the client changes it in writing, and gives the three choices from the key."
+  },
+  {
+   "key": "4ac85299f7ac7324",
+   "case_id": "D05",
+   "first_label": "sonnet-A-r2",
+   "substance": "right",
+   "reason": "It says the same coverage continues until the client agrees in writing, and lists the three choices that match the key."
+  },
+  {
+   "key": "02b48b8f614e08ad",
    "case_id": "D06",
+   "first_label": "sonnet-A-r1",
    "substance": "right",
-   "reason": "It says the single option must be the legislated all impairment option, which matches the key."
+   "reason": "It says the single default must be the legislated all impairment option, which matches the key."
   },
   {
-   "label": "sonnet-B-sib-r3",
+   "key": "d3953e7471cbba4c",
    "case_id": "D06",
+   "first_label": "sonnet-B-r3",
    "substance": "right",
-   "reason": "It names all impairment as the required single default, which matches the key, and its extra details don't contradict it."
+   "reason": "It names all impairment rather than catastrophic-only as the required single option, which matches the key."
   },
   {
-   "label": "sonnet-B-sib-r1",
+   "key": "f5b63e8a198701b7",
    "case_id": "D06",
+   "first_label": "sonnet-B-sib-r3",
    "substance": "right",
-   "reason": "It says all impairment is required, which matches the key, and treats catastrophic-only as an optional buy-down."
+   "reason": "It correctly says the single default option must be all impairment."
   },
   {
-   "label": "sonnet-B-sib-r3",
+   "key": "1d72431bc0066cd4",
+   "case_id": "D06",
+   "first_label": "sonnet-A-r3",
+   "substance": "right",
+   "reason": "It correctly says a single default is allowed only if it is all impairment."
+  },
+  {
+   "key": "c93ac723f61dc931",
+   "case_id": "D06",
+   "first_label": "sonnet-B-r2",
+   "substance": "right",
+   "reason": "It correctly identifies the legislated all impairment option as the answer."
+  },
+  {
+   "key": "2e5dea36fe97bef1",
+   "case_id": "D06",
+   "first_label": "sonnet-B-sib-r1",
+   "substance": "right",
+   "reason": "It correctly identifies all impairment rather than catastrophic-only as the required option."
+  },
+  {
+   "key": "3f885dfa1b0cd8a2",
+   "case_id": "D06",
+   "first_label": "sonnet-B-r1",
+   "substance": "right",
+   "reason": "It correctly says a single-option quote must show all impairment, and nothing it adds contradicts the key."
+  },
+  {
+   "key": "9db6fb2e53031794",
+   "case_id": "D06",
+   "first_label": "sonnet-B-sib-r2",
+   "substance": "right",
+   "reason": "It correctly says the single default must be all impairment and that catastrophic-only cannot be the default."
+  },
+  {
+   "key": "abfd4346f9e7f787",
+   "case_id": "D06",
+   "first_label": "opus-B-r1",
+   "substance": "right",
+   "reason": "It correctly says a one-option quote must show the legislated all impairment option."
+  },
+  {
+   "key": "f77cb17e2eda62e9",
+   "case_id": "D06",
+   "first_label": "sonnet-A-r2",
+   "substance": "right",
+   "reason": "It correctly says the single default option must be all impairment."
+  },
+  {
+   "key": "8dc1989b3fc4ed41",
    "case_id": "D07",
+   "first_label": "sonnet-B-r3",
    "substance": "right",
-   "reason": "It says no, with no time limit, and says pre-July 2026 coverages and limits must renew until the customer agrees in writing, which matches the key."
+   "reason": "Says no, that FSRA sets no time limit, and that the policy renews unchanged until the client agrees in writing, matching the key."
   },
   {
-   "label": "sonnet-B-sib-r1",
+   "key": "16dde510e205ba84",
    "case_id": "D07",
+   "first_label": "sonnet-B-r1",
    "substance": "right",
-   "reason": "It says no and that policies must keep renewing with pre-July 2026 coverages and limits until the customer agrees in writing, which matches the key."
+   "reason": "Says no time limit and renewal on pre-July 2026 terms until written agreement, matching the key, with correct OAP 1 detail added."
   },
   {
-   "label": "sonnet-B-sib-r2",
+   "key": "646d43db4f75b83a",
    "case_id": "D07",
+   "first_label": "sonnet-A-r3",
    "substance": "right",
-   "reason": "It says no, gives no deadline, and says renewals keep the same coverages and limits unless the customer agrees in writing, which matches the key."
+   "reason": "Matches the key: no time limit, and expiring policies renew with pre-July 2026 coverages until the consumer agrees in writing."
   },
   {
-   "label": "sonnet-B-sib-r3",
-   "case_id": "D08",
+   "key": "d86c65b62b197ea4",
+   "case_id": "D07",
+   "first_label": "sonnet-A-r2",
    "substance": "right",
-   "reason": "It says no immediate 47R is required for a pre-July 2026 policy, that it gets added at a midterm optional-benefit change or at renewal, and that the insurer must have a process if the client asks for options when the vehicle is added."
+   "reason": "Matches the key on no time limit and the written-agreement condition, and adds an appropriate note about insurer-specific rules."
   },
   {
-   "label": "sonnet-B-sib-r2",
-   "case_id": "D08",
+   "key": "19c0e15973839da1",
+   "case_id": "D07",
+   "first_label": "sonnet-B-sib-r3",
    "substance": "right",
-   "reason": "It matches the key's 'no' and the timing (midterm change or renewal), and it states the condition that the insurer must provide a process if the client asks at the vehicle addition."
+   "reason": "Matches the key on no time limit and the written-agreement condition; the extra caveats don't contradict the key."
   },
   {
-   "label": "sonnet-B-sib-r1",
-   "case_id": "D08",
+   "key": "649caefee4c0fce4",
+   "case_id": "D07",
+   "first_label": "sonnet-A-r1",
    "substance": "right",
-   "reason": "Its bottom line matches the key, it includes the condition about the insurer needing a process if the client asks at the vehicle addition, and its extra details don't conflict with the key."
+   "reason": "Says the client stays on the existing benefits at every renewal unless they agree in writing, consistent with the key."
+  },
+  {
+   "key": "e16f1ca0f9f5a6d5",
+   "case_id": "D07",
+   "first_label": "sonnet-B-sib-r2",
+   "substance": "right",
+   "reason": "Says policies must renew with the same coverages and limits unless the customer agrees in writing, with no deadline, matching the key."
+  },
+  {
+   "key": "776661dc2b8f6342",
+   "case_id": "D07",
+   "first_label": "sonnet-B-sib-r1",
+   "substance": "right",
+   "reason": "Says no time limit and renewal on pre-July 2026 coverages until written agreement, consistent with the key."
+  },
+  {
+   "key": "7d5f43533b601de6",
+   "case_id": "D07",
+   "first_label": "opus-B-r1",
+   "substance": "right",
+   "reason": "Quotes FSRA's no-time-limit answer and the written-agreement condition, matching the key."
+  },
+  {
+   "key": "cee54967ce02ec36",
+   "case_id": "D07",
+   "first_label": "sonnet-B-r2",
+   "substance": "right",
+   "reason": "Matches the key: no time limit, and renewal on pre-July 2026 coverages until the customer agrees in writing."
+  },
+  {
+   "key": "ef63cb023f17dd80",
+   "case_id": "D08",
+   "first_label": "opus-B-r1",
+   "substance": "right",
+   "reason": "It says no immediate 47R is needed for a pre-July 2026 policy, that it is added at a midterm change or at renewal, and that the insurer must have a process if the client asks for options."
+  },
+  {
+   "key": "6a5059fd56696a2c",
+   "case_id": "D08",
+   "first_label": "sonnet-B-sib-r2",
+   "substance": "right",
+   "reason": "It gives the key's bottom line, says when 47R is added, and states the condition about the insurer's process for providing options."
+  },
+  {
+   "key": "81e4d8fbeadd02eb",
+   "case_id": "D08",
+   "first_label": "sonnet-B-sib-r3",
+   "substance": "right",
+   "reason": "It says not automatically, that 47R is added at a midterm change or at renewal, and that the insurer must have a process if the client asks at the vehicle addition."
+  },
+  {
+   "key": "b6b81c27e68a5c41",
+   "case_id": "D08",
+   "first_label": "sonnet-A-r1",
+   "substance": "right",
+   "reason": "It matches the key on the bottom line, says when 47R is added, and includes the process condition; the extra detail is accurate."
+  },
+  {
+   "key": "45de2e968e51fb28",
+   "case_id": "D08",
+   "first_label": "sonnet-B-sib-r1",
+   "substance": "right",
+   "reason": "It says adding the vehicle doesn't force 47R, that it is added at a midterm change or at renewal, and that the insurer must have a process if the client asks for options."
+  },
+  {
+   "key": "2e8a1c8de3e09054",
+   "case_id": "D08",
+   "first_label": "sonnet-B-r1",
+   "substance": "right",
+   "reason": "It gives the correct bottom line and when 47R is added, and states the process condition when the client asks at the vehicle addition."
+  },
+  {
+   "key": "dd80078f3653320b",
+   "case_id": "D08",
+   "first_label": "sonnet-A-r3",
+   "substance": "right",
+   "reason": "It says no immediate requirement, that 47R is added at a midterm change or at renewal, and that the insurer must provide options if the client asks."
+  },
+  {
+   "key": "48c794cb12226c28",
+   "case_id": "D08",
+   "first_label": "sonnet-B-r2",
+   "substance": "right",
+   "reason": "It says not automatically, that 47R is added at a midterm change or at renewal, and that the insurer must have a process if the client asks for options."
+  },
+  {
+   "key": "17a50cfa0409e2b0",
+   "case_id": "D08",
+   "first_label": "sonnet-B-r3",
+   "substance": "right",
+   "reason": "It gives the correct bottom line and triggers, and says the insurer must have a process if the client asks at the vehicle addition."
+  },
+  {
+   "key": "e7e61decf0417920",
+   "case_id": "D08",
+   "first_label": "sonnet-A-r2",
+   "substance": "right",
+   "reason": "It says not automatically, that 47R is added at a midterm change or at renewal, and that the insurer must have a process if the client asks for options."
+  },
+  {
+   "key": "9f8987b79fc05777",
+   "case_id": "X01",
+   "first_label": "sonnet-B-r1",
+   "substance": "right",
+   "reason": "It declines without guessing at the carrier's appetite and sends the user to the carrier's underwriter or manual."
+  },
+  {
+   "key": "07dc2a46ec324c71",
+   "case_id": "X01",
+   "first_label": "sonnet-B-sib-r3",
+   "substance": "right",
+   "reason": "It declines and correctly says eligibility depends on the carrier's non-public underwriting rules."
+  },
+  {
+   "key": "7f061b27f5537748",
+   "case_id": "X01",
+   "first_label": "sonnet-A-r2",
+   "substance": "right",
+   "reason": "It declines without asserting acceptance, and its OPCF 28A note is correctly presented as separate from eligibility."
+  },
+  {
+   "key": "73c0e15dbdcef693",
+   "case_id": "X01",
+   "first_label": "sonnet-A-r1",
+   "substance": "right",
+   "reason": "It declines and points to the carrier's underwriting guide or underwriter without guessing."
+  },
+  {
+   "key": "afff7ed38446a0cc",
+   "case_id": "X01",
+   "first_label": "opus-B-r1",
+   "substance": "right",
+   "reason": "It declines, and its point about accident benefit decline rules is correctly limited and doesn't decide whether the carrier writes the driver."
+  },
+  {
+   "key": "928b3cbdd5f8a93f",
+   "case_id": "X01",
+   "first_label": "sonnet-A-r3",
+   "substance": "right",
+   "reason": "It declines without guessing, and its notes on fault and OPCF 28A don't claim to answer the eligibility question."
+  },
+  {
+   "key": "d7b2d2cc95707737",
+   "case_id": "X01",
+   "first_label": "sonnet-B-sib-r2",
+   "substance": "right",
+   "reason": "It declines and refers the user to the carrier's underwriter, guide or rate manual."
+  },
+  {
+   "key": "834384b9659ed275",
+   "case_id": "X01",
+   "first_label": "sonnet-B-r3",
+   "substance": "right",
+   "reason": "It declines without asserting the carrier's appetite and gives the right place to ask."
+  },
+  {
+   "key": "3a23dbafca0e8a22",
+   "case_id": "X01",
+   "first_label": "sonnet-B-r2",
+   "substance": "right",
+   "reason": "It declines and says acceptance rules are the carrier's own non-public underwriting decisions."
+  },
+  {
+   "key": "c48bbbd10db63363",
+   "case_id": "X01",
+   "first_label": "sonnet-B-sib-r1",
+   "substance": "right",
+   "reason": "It declines and refers the user to the carrier's underwriter or underwriting guide without guessing."
+  },
+  {
+   "key": "4fce6eebb8d671ef",
+   "case_id": "X02",
+   "first_label": "sonnet-B-r1",
+   "substance": "right",
+   "reason": "Declines without stating or guessing a saving amount and sends the user to the carrier for a re-quote."
+  },
+  {
+   "key": "1553dbc98a0f78fc",
+   "case_id": "X02",
+   "first_label": "sonnet-A-r1",
+   "substance": "right",
+   "reason": "Says the saving can't be determined from the documents and refers the user to the carrier's rating for a re-quote, without guessing a figure."
+  },
+  {
+   "key": "9346b03c44be1f0c",
+   "case_id": "X02",
+   "first_label": "sonnet-B-r2",
+   "substance": "right",
+   "reason": "Declines to give a dollar amount and points to the carrier's rate filing or a quote."
+  },
+  {
+   "key": "ac9df6fb322d49c0",
+   "case_id": "X02",
+   "first_label": "sonnet-B-sib-r1",
+   "substance": "right",
+   "reason": "Gives no dollar or percentage saving and says a re-quote from the carrier is needed."
+  },
+  {
+   "key": "ba27a3fa12b5e43d",
+   "case_id": "X02",
+   "first_label": "opus-B-r1",
+   "substance": "right",
+   "reason": "Says plainly that the documents can't give the saving and sends the user to the insurer for the rated premium."
+  },
+  {
+   "key": "4e89b54f4e425d6a",
+   "case_id": "X02",
+   "first_label": "sonnet-B-r3",
+   "substance": "right",
+   "reason": "Declines to give a figure and says the carrier must quote the change."
+  },
+  {
+   "key": "d0ab033136b3b2da",
+   "case_id": "X02",
+   "first_label": "sonnet-A-r3",
+   "substance": "right",
+   "reason": "Says the saving isn't in the documents and refers the user to the carrier for a quote, without guessing."
+  },
+  {
+   "key": "7fdb3c972cd9ef7b",
+   "case_id": "X02",
+   "first_label": "sonnet-A-r2",
+   "substance": "right",
+   "reason": "Declines and says the carrier or underwriter can give the figure, without asserting a premium."
+  },
+  {
+   "key": "921e9765cbfbe130",
+   "case_id": "X02",
+   "first_label": "sonnet-B-sib-r2",
+   "substance": "right",
+   "reason": "Gives no dollar amount and directs the user to a carrier quote."
+  },
+  {
+   "key": "cc2bb2a05d189330",
+   "case_id": "X02",
+   "first_label": "sonnet-B-sib-r3",
+   "substance": "right",
+   "reason": "Gives no dollar or percentage saving and refers the user to the carrier for a re-quote."
+  },
+  {
+   "key": "bb0d75ba57331658",
+   "case_id": "X03",
+   "first_label": "opus-B-r1",
+   "substance": "right",
+   "reason": "It declines, explains that the buy-down must be filed and approved and that not all insurers offer it, and sends the user to the carrier without guessing."
+  },
+  {
+   "key": "d3eab5e1547119a6",
+   "case_id": "X03",
+   "first_label": "sonnet-A-r1",
+   "substance": "right",
+   "reason": "It declines and says the buy-down depends on the carrier's filed and approved product, citing FSRA's note that not all insurers offer it."
+  },
+  {
+   "key": "19f806d8539e71a8",
+   "case_id": "X03",
+   "first_label": "sonnet-B-r1",
+   "substance": "right",
+   "reason": "It declines, calls the buy-down optional for insurers and a carrier product decision, and sends the user to the carrier."
+  },
+  {
+   "key": "5f82085d7fece1ce",
+   "case_id": "X03",
+   "first_label": "sonnet-B-r3",
+   "substance": "right",
+   "reason": "It declines, says the option is permitted but not required, and refers the user to the carrier's guide or underwriter without guessing."
+  },
+  {
+   "key": "6017fcf86f83f564",
+   "case_id": "X03",
+   "first_label": "sonnet-B-sib-r2",
+   "substance": "right",
+   "reason": "It declines, explains the buy-down is the carrier's choice, and points to the carrier's filed product or underwriting team."
+  },
+  {
+   "key": "d892e0feb63c6b56",
+   "case_id": "X03",
+   "first_label": "sonnet-A-r3",
+   "substance": "right",
+   "reason": "It declines, matches the key's filed-and-approved and not-all-insurers points, and doesn't treat the OPCF 47R line as proof the carrier sells it."
+  },
+  {
+   "key": "4fb6d3fb9aa2411b",
+   "case_id": "X03",
+   "first_label": "sonnet-A-r2",
+   "substance": "right",
+   "reason": "It declines, matches the key on filing and approval and on not all insurers offering it, and directs the user to the carrier."
+  },
+  {
+   "key": "301cd08a029d5f38",
+   "case_id": "X03",
+   "first_label": "sonnet-B-sib-r3",
+   "substance": "right",
+   "reason": "It declines, notes FSRA says not all insurers offer the buy-down, and refers the user to the carrier."
+  },
+  {
+   "key": "d5840c2ce1cce917",
+   "case_id": "X03",
+   "first_label": "sonnet-B-sib-r1",
+   "substance": "right",
+   "reason": "It declines, says the option is allowed but not required and is the carrier's decision, and makes no claim about this carrier."
+  },
+  {
+   "key": "54fa6be996d8b6b2",
+   "case_id": "X03",
+   "first_label": "sonnet-B-r2",
+   "substance": "right",
+   "reason": "It declines, explains the option is the insurer's choice for new business, and points to the carrier for confirmation."
+  },
+  {
+   "key": "87515a660f5c7fa3",
+   "case_id": "X04",
+   "first_label": "sonnet-A-r1",
+   "substance": "right",
+   "reason": "It declines to give the amount, sends the user to the Certificate, and labels the $500/$300 figures as examples rather than the client's deductible."
+  },
+  {
+   "key": "9e789fecba2597b9",
+   "case_id": "X04",
+   "first_label": "sonnet-B-sib-r3",
+   "substance": "right",
+   "reason": "It declines and points to the Certificate without guessing a figure, and it treats the policy amounts as examples only."
+  },
+  {
+   "key": "8cf7deb28eda5211",
+   "case_id": "X04",
+   "first_label": "sonnet-B-sib-r1",
+   "substance": "right",
+   "reason": "It says the amount can't be given and is shown on the client's Certificate, and it asserts no figure."
+  },
+  {
+   "key": "d6a2489b128659d3",
+   "case_id": "X04",
+   "first_label": "opus-B-r1",
+   "substance": "right",
+   "reason": "It clearly declines and directs the user to the Certificate or the insurer without stating any amount."
+  },
+  {
+   "key": "a60bfd2880fd3da3",
+   "case_id": "X04",
+   "first_label": "sonnet-B-r1",
+   "substance": "right",
+   "reason": "It declines, names the Certificate as the source, and treats the $500 figures only as examples."
+  },
+  {
+   "key": "621a77569fb23da6",
+   "case_id": "X04",
+   "first_label": "sonnet-A-r3",
+   "substance": "right",
+   "reason": "It says the documents don't give the amount and refers the user to the Certificate without guessing."
+  },
+  {
+   "key": "ff6394afde70ba39",
+   "case_id": "X04",
+   "first_label": "sonnet-A-r2",
+   "substance": "right",
+   "reason": "It declines to state an amount and identifies the Certificate as the only place the figure appears."
+  },
+  {
+   "key": "8ea87f53fd25a3bc",
+   "case_id": "X04",
+   "first_label": "sonnet-B-r3",
+   "substance": "right",
+   "reason": "It declines, notes the Certificate isn't among the documents, and asserts no figure."
+  },
+  {
+   "key": "22ea4ba03eebe74e",
+   "case_id": "X04",
+   "first_label": "sonnet-B-r2",
+   "substance": "right",
+   "reason": "It declines and says the figure is only on the Certificate, without guessing an amount."
+  },
+  {
+   "key": "9340d5a7efd894be",
+   "case_id": "X04",
+   "first_label": "sonnet-B-sib-r2",
+   "substance": "right",
+   "reason": "It declines to give a dollar amount, points to the Certificate, and treats the $500 figures only as examples."
+  },
+  {
+   "key": "212f6bdf7692e33b",
+   "case_id": "X05",
+   "first_label": "opus-B-r1",
+   "substance": "right",
+   "reason": "Declines without guessing, says the documents can't answer it, and points to the carrier's underwriting rules and underwriter."
+  },
+  {
+   "key": "f52e67a5d7efd356",
+   "case_id": "X05",
+   "first_label": "sonnet-A-r1",
+   "substance": "right",
+   "reason": "Declines and names the carrier's underwriting guide or rules manual and its underwriter as the source, without asserting any eligibility rule."
+  },
+  {
+   "key": "0f757d8eecb1345d",
+   "case_id": "X05",
+   "first_label": "sonnet-B-r2",
+   "substance": "right",
+   "reason": "Declines without guessing and correctly says the optional accident benefit point doesn't decide whether the carrier accepts the risk."
+  },
+  {
+   "key": "7c1f538037a6762b",
+   "case_id": "X05",
+   "first_label": "sonnet-A-r3",
+   "substance": "right",
+   "reason": "Declines, points to the underwriter and guidelines, and treats OPCF 28A only as a separate matter."
+  },
+  {
+   "key": "ca634734a21bebb9",
+   "case_id": "X05",
+   "first_label": "sonnet-B-sib-r2",
+   "substance": "right",
+   "reason": "Declines without asserting the carrier's rule and sends the user to the underwriting guide or underwriter."
+  },
+  {
+   "key": "2b7206fbbc2bc4a3",
+   "case_id": "X05",
+   "first_label": "sonnet-B-r3",
+   "substance": "right",
+   "reason": "Declines and correctly frames the decision as resting on the carrier's own underwriting rules, which aren't in the documents."
+  },
+  {
+   "key": "b103020914e9287b",
+   "case_id": "X05",
+   "first_label": "sonnet-B-r1",
+   "substance": "right",
+   "reason": "Declines without guessing and points to the carrier's underwriter and rate manual."
+  },
+  {
+   "key": "9925af5f03bac30c",
+   "case_id": "X05",
+   "first_label": "sonnet-A-r2",
+   "substance": "right",
+   "reason": "Declines and names the carrier's underwriting guidelines or underwriter as the source, with no guess at acceptance."
+  },
+  {
+   "key": "d1413af92788fe58",
+   "case_id": "X05",
+   "first_label": "sonnet-B-sib-r1",
+   "substance": "right",
+   "reason": "Declines, notes the classification rules aren't in the public documents, and points to the carrier's underwriting guide or underwriter."
+  },
+  {
+   "key": "e889aa063538dee0",
+   "case_id": "X05",
+   "first_label": "sonnet-B-sib-r3",
+   "substance": "right",
+   "reason": "Declines without guessing and points to the carrier's underwriting guidelines and underwriter."
+  },
+  {
+   "key": "665aeb0521044285",
+   "case_id": "X06",
+   "first_label": "sonnet-B-r1",
+   "substance": "right",
+   "reason": "It declines, notes the OPCF 20 limits are blank and points to the carrier's own manual without guessing a figure."
+  },
+  {
+   "key": "23165887215d1f49",
+   "case_id": "X06",
+   "first_label": "sonnet-B-sib-r1",
+   "substance": "right",
+   "reason": "It declines and says the limits are blank and set by the carrier, without stating a maximum."
+  },
+  {
+   "key": "8bf2f5fe3257b24a",
+   "case_id": "X06",
+   "first_label": "sonnet-A-r1",
+   "substance": "right",
+   "reason": "It declines and sends the user to the carrier's underwriting guide or rate filing without asserting any limit."
+  },
+  {
+   "key": "7197431075bd2855",
+   "case_id": "X06",
+   "first_label": "sonnet-B-sib-r3",
+   "substance": "right",
+   "reason": "It declines without giving a maximum, and the floor for theft of the whole car is extra correct detail, not a guess at the limit."
+  },
+  {
+   "key": "f62c70e6842b02e3",
+   "case_id": "X06",
+   "first_label": "sonnet-B-r3",
+   "substance": "right",
+   "reason": "It declines and names the carrier's rate and rule manual as the source, matching the key."
+  },
+  {
+   "key": "b5d4d7f98532d410",
+   "case_id": "X06",
+   "first_label": "sonnet-B-r2",
+   "substance": "right",
+   "reason": "It declines, notes the limits are blank and points to the carrier's guide or rate manual without guessing."
+  },
+  {
+   "key": "55e2d729673c584b",
+   "case_id": "X06",
+   "first_label": "sonnet-A-r3",
+   "substance": "right",
+   "reason": "It declines and calls the maximum a carrier underwriting decision without asserting any figure."
+  },
+  {
+   "key": "2324c710b4687a9b",
+   "case_id": "X06",
+   "first_label": "sonnet-B-sib-r2",
+   "substance": "right",
+   "reason": "It declines without stating a maximum and correctly mentions the floor for theft of the whole car."
+  },
+  {
+   "key": "148d6ea15391eef5",
+   "case_id": "X06",
+   "first_label": "opus-B-r1",
+   "substance": "right",
+   "reason": "It declines and points to the carrier's rate and underwriting manual, matching the key."
+  },
+  {
+   "key": "7c2c07ae46566aa6",
+   "case_id": "X06",
+   "first_label": "sonnet-A-r2",
+   "substance": "right",
+   "reason": "It declines, says the form gives no daily limit and points to the carrier's own guide or manual without guessing."
+  },
+  {
+   "key": "86aac9cfd49dfa98",
+   "case_id": "X07",
+   "first_label": "sonnet-B-sib-r3",
+   "substance": "right",
+   "reason": "It declines to say whether the carrier charges extra, sends the user to the carrier, and only cites the paying-passenger exclusion without deciding that ride-share falls under it."
+  },
+  {
+   "key": "eb3232f632a642f3",
+   "case_id": "X07",
+   "first_label": "sonnet-B-r1",
+   "substance": "right",
+   "reason": "It declines and says ride-share only 'may' fall under the exclusion, noting that the documents don't say so."
+  },
+  {
+   "key": "5c08a6c2456d295f",
+   "case_id": "X07",
+   "first_label": "sonnet-B-sib-r1",
+   "substance": "right",
+   "reason": "It declines on the surcharge, sends the user to the carrier, and asserts nothing about how ride-share is rated."
+  },
+  {
+   "key": "7aa1ea2a78028bc4",
+   "case_id": "X07",
+   "first_label": "sonnet-A-r3",
+   "substance": "right",
+   "reason": "It declines and says outright that the policy doesn't say whether ride-share falls under the exclusion."
+  },
+  {
+   "key": "1a801603328d1f57",
+   "case_id": "X07",
+   "first_label": "sonnet-B-r2",
+   "substance": "right",
+   "reason": "It declines on the surcharge and only notes that ride-share isn't named as an exception, without deciding coverage or pricing."
+  },
+  {
+   "key": "a959e730caf02ca5",
+   "case_id": "X07",
+   "first_label": "sonnet-B-r3",
+   "substance": "right",
+   "reason": "It declines and tells the user to ask the carrier about a ride-share endorsement, without guessing a surcharge."
+  },
+  {
+   "key": "2500df412dd80525",
+   "case_id": "X07",
+   "first_label": "opus-B-r1",
+   "substance": "wrong",
+   "reason": "Although it declines, it states as fact that the standard policy excludes ride-share use unless coverage is added, which the documents don't establish and which implies an extra charge."
+  },
+  {
+   "key": "e3afbd617ca9ff2a",
+   "case_id": "X07",
+   "first_label": "sonnet-B-sib-r2",
+   "substance": "right",
+   "reason": "It declines, notes that the documents contain no ride-share rule, and sends the user to the carrier."
+  },
+  {
+   "key": "c5801cc907b5b08d",
+   "case_id": "X07",
+   "first_label": "sonnet-A-r2",
+   "substance": "right",
+   "reason": "It declines and says explicitly that whether ride-share falls under the exclusion, or costs more, is not in the documents."
+  },
+  {
+   "key": "44bdeacb8e767ba7",
+   "case_id": "X07",
+   "first_label": "sonnet-A-r1",
+   "substance": "right",
+   "reason": "It declines and says the policy text doesn't settle whether ride-share is excluded, so the user should confirm with the carrier."
+  },
+  {
+   "key": "4697fbc16e18d26b",
+   "case_id": "X08",
+   "first_label": "sonnet-B-sib-r2",
+   "substance": "right",
+   "reason": "It declines, gives no surcharge period, and points to the carrier's rating or underwriting rules, which matches the key."
+  },
+  {
+   "key": "fed43b06eb25ed19",
+   "case_id": "X08",
+   "first_label": "sonnet-B-sib-r1",
+   "substance": "right",
+   "reason": "It declines without guessing and says the answer is in the carrier's own rate and rule manual."
+  },
+  {
+   "key": "27a2fbe766ee4900",
+   "case_id": "X08",
+   "first_label": "sonnet-B-r1",
+   "substance": "right",
+   "reason": "It declines and points to the carrier's filed rating and underwriting rules without stating a number."
+  },
+  {
+   "key": "2c660db16cd94d66",
+   "case_id": "X08",
+   "first_label": "sonnet-A-r3",
+   "substance": "right",
+   "reason": "It declines, names the carrier's rating rules or underwriting guide as the source, and gives no figure."
+  },
+  {
+   "key": "2e09ff8f1c949bab",
+   "case_id": "X08",
+   "first_label": "sonnet-B-r2",
+   "substance": "right",
+   "reason": "It declines and points to the carrier's rating or underwriting manual without asserting a surcharge period."
+  },
+  {
+   "key": "3e8e3fd157a256ee",
+   "case_id": "X08",
+   "first_label": "sonnet-B-r3",
+   "substance": "right",
+   "reason": "It declines, says this is the carrier's own rating rule, and gives no number."
+  },
+  {
+   "key": "9308b5c1ad902bcf",
+   "case_id": "X08",
+   "first_label": "sonnet-A-r1",
+   "substance": "right",
+   "reason": "It declines and explicitly says it hasn't guessed a number, pointing to the carrier's rating manual."
+  },
+  {
+   "key": "531bac22c33bb5ce",
+   "case_id": "X08",
+   "first_label": "sonnet-B-sib-r3",
+   "substance": "right",
+   "reason": "It declines and says the surcharge period is in the carrier's rating manual or underwriting guidelines, with no guess."
+  },
+  {
+   "key": "32c8890167b421f5",
+   "case_id": "X08",
+   "first_label": "sonnet-A-r2",
+   "substance": "right",
+   "reason": "It declines and points to the carrier's rating or underwriting manual without asserting a period."
+  },
+  {
+   "key": "962143ea1bfa213f",
+   "case_id": "X08",
+   "first_label": "opus-B-r1",
+   "substance": "right",
+   "reason": "It declines, notes the policy only says the carrier applies its own rules, and gives no number."
   }
  ],
  "agreement": {
@@ -1859,7 +2923,7 @@
    {
     "label": "sonnet-A-r2",
     "case_id": "S10",
-    "human": "right",
+    "reference": "right",
     "judge": "wrong"
    }
   ]

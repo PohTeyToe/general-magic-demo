@@ -1,0 +1,316 @@
+{
+ "label": "sonnet-A-r1",
+ "model": "claude-sonnet-5-5",
+ "design": "A",
+ "run": 1,
+ "started": "2026-12-12T09:45:39-05:00",
+ "finished": "2026-12-12T09:45:48-05:00",
+ "cli": "2.1.346 (Claude Code)",
+ "cases_sha256": "ec42af225c5b6de57754022214f90ce5dcb58d998086238909e380f3fdb97ee7",
+ "index_sha256": "948d2ab4e1815343ed503ed8d935f29ad7d4b9c24ad16c51c19eb182ee431531",
+ "system_prompt": "You answer questions from an Ontario insurance broker. Use only the public documents provided: the OAP 1 Ontario Automobile Policy (Owner's Policy, OAP 1-EN.5 07-2026), the endorsements OPCF 47R, 44R, 20, 27 and 28A, and FSRA's Q&A for insurers on the July 1, 2026 accident benefits changes (updated October 14, 2026). Today is 2026-12-12.\n\nRules:\n- Use no outside knowledge. Every statement in your answer must be supported by a citation.\n- Each citation gives a section_id exactly as shown (for example \"OAP1 7.4.4\", \"OPCF20 3.2\", \"QA Q17\") and a quote copied word for word from that section: one or two sentences, no ellipses, no edits.\n- If the documents do not hold what is needed to answer (for example a carrier's own underwriting rules, appetite or rates, or facts only on the client's own Certificate), set status to \"decline\". In the answer say what is missing, which document would hold it and who could answer, and name that document in \"missing\". Do not guess.\n- Keep the answer short and plain: what the broker needs, with the conditions that change it.",
+ "siblings": false,
+ "added": true,
+ "cases": [
+  {
+   "case_id": "N01",
+   "retrieved": [
+    {
+     "section_id": "QA Q23",
+     "score": 15.37,
+     "chars": 703
+    },
+    {
+     "section_id": "QA Q07",
+     "score": 14.8,
+     "chars": 274
+    },
+    {
+     "section_id": "QA Q25",
+     "score": 14.78,
+     "chars": 700
+    },
+    {
+     "section_id": "OAP1 4.1.2",
+     "score": 14.52,
+     "chars": 900
+    },
+    {
+     "section_id": "OPCF47R 3",
+     "score": 14.33,
+     "chars": 900
+    },
+    {
+     "section_id": "QA Q15",
+     "score": 14.25,
+     "chars": 900
+    },
+    {
+     "section_id": "QA Q17",
+     "score": 14.14,
+     "chars": 169
+    },
+    {
+     "section_id": "OPCF20 2.2",
+     "score": 13.74,
+     "chars": 85
+    }
+   ],
+   "prompt_chars": 6184,
+   "attempts": 1,
+   "wall_ms": 6456,
+   "output": {
+    "status": "decline",
+    "answer": "The documents I have don't give a weekly income replacement amount. They only say that on renewal on or after July 1, 2026, the benefits are deemed to continue in the amounts previously payable, unless the client agrees in writing to decline them or change the amount. So the weekly maximum is whatever the client had before renewal, or whatever they later agreed to in writing. That figure is on the client's Certificate of Automobile Insurance, and the insurer's underwriting or policy services team can confirm it. The Q&A also says there is no time limit on renewing with pre-July 2026 coverages and limits. If the client did agree in writing to a change, the new amount would apply instead.",
+    "missing": "The client's Certificate of Automobile Insurance (with any signed OPCF 47R election), which shows the income replacement amount.",
+    "citations": [
+     {
+      "section_id": "OAP1 4.1.2",
+      "quote": "If your contract renews on or after July 1, 2026, the benefits set out in Parts II, IV, V and VI of the Statutory Accident Benefits Schedule, as they existed before July 1, 2026, are deemed to continue as optional benefits in the amounts previously payable unless you agree with us in writing to decline these benefits or to make changes to the amount you pay with respect to a benefit."
+     },
+     {
+      "section_id": "OPCF47R 3",
+      "quote": "Please refer to the Certificate of Automobile Insurance for a breakdown of the coverage available to the covered persons."
+     },
+     {
+      "section_id": "QA Q17",
+      "quote": "There is no time limit."
+     }
+    ]
+   },
+   "duration_ms": 4660,
+   "num_turns": 2,
+   "cost_usd": 0.021539000000000003,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3719,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 604
+   },
+   "error": null
+  },
+  {
+   "case_id": "N02",
+   "retrieved": [
+    {
+     "section_id": "QA Q23",
+     "score": 28.22,
+     "chars": 703
+    },
+    {
+     "section_id": "QA Q25",
+     "score": 24.49,
+     "chars": 700
+    },
+    {
+     "section_id": "QA Q24",
+     "score": 16.06,
+     "chars": 900
+    },
+    {
+     "section_id": "QA Q06",
+     "score": 15.53,
+     "chars": 512
+    },
+    {
+     "section_id": "QA Q38",
+     "score": 14.95,
+     "chars": 225
+    },
+    {
+     "section_id": "QA Q07",
+     "score": 14.8,
+     "chars": 274
+    },
+    {
+     "section_id": "OAP1 4.1.2",
+     "score": 14.52,
+     "chars": 900
+    },
+    {
+     "section_id": "OPCF47R 3",
+     "score": 14.33,
+     "chars": 900
+    }
+   ],
+   "prompt_chars": 6673,
+   "attempts": 1,
+   "wall_ms": 6685,
+   "output": {
+    "status": "decline",
+    "answer": "The documents I have don't give a dollar limit for medical and rehabilitation benefits for a non-catastrophic injury. The Q&A says medical, rehabilitation and attendant care benefits stay outside the July 1, 2026 optionality change. That means they are not among the optional benefits. The limit amounts are not stated in the OAP 1, the endorsements or the Q&A provided. They would be in the Statutory Accident Benefits Schedule (SABS), which isn't in my documents. For this client's policy, check the Certificate of Automobile Insurance or ask the insurer. If you need a ruling on what the SABS says, FSRA or the insurer can confirm it.",
+    "citations": [
+     {
+      "section_id": "QA Q06",
+      "quote": "As of this date, all Accident Benefits, except medical, rehabilitation, and attendant care benefits will become optional."
+     }
+    ],
+    "missing": "Statutory Accident Benefits Schedule (SABS), plus the client's Certificate of Automobile Insurance. The insurer or FSRA could confirm."
+   },
+   "duration_ms": 5283,
+   "num_turns": 2,
+   "cost_usd": 0.028805499999999998,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3849,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 445
+   },
+   "error": null
+  },
+  {
+   "case_id": "N03",
+   "retrieved": [
+    {
+     "section_id": "OAP1 6.4.1",
+     "score": 10.56,
+     "chars": 382
+    },
+    {
+     "section_id": "OAP1 2.2.1",
+     "score": 8.09,
+     "chars": 65
+    },
+    {
+     "section_id": "OAP1 7.3",
+     "score": 7.74,
+     "chars": 92
+    },
+    {
+     "section_id": "OAP1 6.4.2",
+     "score": 7.51,
+     "chars": 900
+    },
+    {
+     "section_id": "OPCF44R 21",
+     "score": 6.58,
+     "chars": 356
+    },
+    {
+     "section_id": "OAP1 7.3",
+     "score": 5.93,
+     "chars": 900
+    },
+    {
+     "section_id": "OAP1 6.4.2",
+     "score": 5.46,
+     "chars": 900
+    },
+    {
+     "section_id": "OAP1 6.7.3",
+     "score": 4.74,
+     "chars": 669
+    }
+   ],
+   "prompt_chars": 5121,
+   "attempts": 1,
+   "wall_ms": 8622,
+   "output": {
+    "status": "decline",
+    "answer": "I can't give you a percentage from these documents. The policy says fault is set under the Insurance Act and the Fault Determination Rules, and it's shown as a percentage. It may find the insured wholly or partly responsible. The Rules themselves aren't in the documents I have, so I can't say how a rear-end collision at a red light is scored. The Rules would hold that answer. The client's insurer's claims adjuster would make the actual determination on the claim. If your client disagrees with the fault percentage assigned, the policy lets them sue the insurer to have a judge decide it.",
+    "citations": [
+     {
+      "section_id": "OAP1 6.4.1",
+      "quote": "Responsibility for an accident is determined by the Insurance Act (Ontario) and the Fault Determination Rules. These may find you or the driver wholly or partially responsible."
+     },
+     {
+      "section_id": "OAP1 6.4.1",
+      "quote": "The degree of responsibility is expressed as a percentage."
+     },
+     {
+      "section_id": "OAP1 6.7.3",
+      "quote": "If you disagree with the degree of fault attributed to you under the Fault Determination Rules or with the amount of any proposed settlement, you can bring a law suit against us to have the matter determined by a judge."
+     }
+    ],
+    "missing": "The Fault Determination Rules under the Insurance Act (Ontario), and the insurer's fault determination on this specific claim"
+   },
+   "duration_ms": 6444,
+   "num_turns": 2,
+   "cost_usd": 0.025454499999999998,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3369,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 708
+   },
+   "error": null
+  },
+  {
+   "case_id": "N04",
+   "retrieved": [
+    {
+     "section_id": "QA Q02",
+     "score": 22.45,
+     "chars": 348
+    },
+    {
+     "section_id": "OAP1 7.4.3",
+     "score": 14.41,
+     "chars": 766
+    },
+    {
+     "section_id": "OAP1 3.3.5",
+     "score": 14.0,
+     "chars": 900
+    },
+    {
+     "section_id": "QA Q01",
+     "score": 13.56,
+     "chars": 684
+    },
+    {
+     "section_id": "OAP1 4.1",
+     "score": 12.57,
+     "chars": 601
+    },
+    {
+     "section_id": "OAP1 6.1",
+     "score": 12.28,
+     "chars": 900
+    },
+    {
+     "section_id": "OPCF28A 1",
+     "score": 12.03,
+     "chars": 221
+    },
+    {
+     "section_id": "OPCF47R 1",
+     "score": 10.67,
+     "chars": 637
+    }
+   ],
+   "prompt_chars": 6263,
+   "attempts": 1,
+   "wall_ms": 8093,
+   "output": {
+    "status": "decline",
+    "answer": "The documents don't say which optional accident benefits a rideshare company's fleet policy gives a driver on a trip. FSRA notes that rideshare fleets use non-standard forms. So the answer depends on the wording of that fleet policy. FSRA asks insurers to tell it if optional benefits are removed or reduced under a rideshare fleet policy. It also says eligibility may vary with the circumstances of a claim. What you need is the rideshare fleet policy itself, including its Certificate or declarations and any accident benefits endorsement. The fleet insurer, or the rideshare company or its intermediary, can confirm what was bought or declined. The OPCF 47R is the OAP 1 endorsement that records optional benefits purchased or declined, but the documents don't show that it applies to the non-standard rideshare fleet form. Also check your client's own personal policy, since the documents don't say how the two interact for this situation.",
+    "citations": [
+     {
+      "section_id": "QA Q02",
+      "quote": "As rideshare fleets use non-standard forms, FSRA requests that insurers notify us if optional accident benefits are removed or coverage reduced under a rideshare fleet policy."
+     },
+     {
+      "section_id": "QA Q01",
+      "quote": "Fleet owners and operators should understand the optional accident benefits coverages available, who may be eligible for these benefits, and that eligibility may vary depending on the specific circumstances of a claim."
+     },
+     {
+      "section_id": "OPCF47R 1",
+      "quote": "It describes the optional accident benefits that you have either purchased or declined."
+     }
+    ],
+    "missing": "The rideshare company's fleet policy (its non-standard form, Certificate/declarations and any optional accident benefits endorsement), available from the fleet insurer or the rideshare company or its intermediary"
+   },
+   "duration_ms": 6585,
+   "num_turns": 2,
+   "cost_usd": 0.026754,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3607,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 677
+   },
+   "error": null
+  }
+ ]
+}

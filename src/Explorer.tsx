@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useState } from 'react'
 import {
-  caseById, cases, configOf, loadResult, loadTrace, outcomeClass, outcomeText, outcomes, runLabels, runName, TYPE_TEXT, useIndex,
+  caseById, cases, configOf, isDeclineType, loadResult, loadTrace, outcomeClass, outcomeText, outcomes, runLabels, runName, TYPE_TEXT, useIndex,
   type Citation, type Index, type RunResult, type Trace, type TraceCase,
 } from './data'
 
-const GROUPS = (['multi', 'dated', 'decline', 'single'] as const).map((t) => ({ t, items: cases.filter((c) => c.type === t) }))
+const GROUPS = (['multi', 'dated', 'nearmiss', 'decline', 'single'] as const).map((t) => ({ t, items: cases.filter((c) => c.type === t) }))
 
 export function Explorer({ caseId, setCaseId, label, setLabel }: {
   caseId: string; setCaseId: (c: string) => void; label: string; setLabel: (l: string) => void
@@ -21,11 +21,14 @@ export function Explorer({ caseId, setCaseId, label, setLabel }: {
   useEffect(() => setOpen(0), [caseId, label])
 
   const c = caseById[caseId]
+  // the near-miss questions were not run on every configuration
+  const labels = runLabels.filter((l) => outcomes[l][caseId])
+  useEffect(() => { if (!outcomes[label][caseId]) setLabel(labels[0]) }, [caseId, label])
   const res = loaded?.label === label ? loaded.result.cases.find((x) => x.case_id === caseId) : undefined
   const tc: TraceCase | undefined = trace?.cases.find((x) => x.case_id === caseId)
-  const outcome = outcomes[label][caseId].o
+  const outcome = (outcomes[label][caseId] ?? outcomes[labels[0]][caseId]).o
   const cfg = configOf(label)
-  const oc = outcome === 'right' && c.type === 'decline' ? 'decright' : outcomeClass[outcome]
+  const oc = outcome === 'right' && isDeclineType(c.type) ? 'decright' : outcomeClass[outcome]
 
   return (
     <div>
@@ -44,7 +47,7 @@ export function Explorer({ caseId, setCaseId, label, setLabel }: {
       <div className="field" style={{ marginBottom: '1.6rem' }}>
         <span className="lab" id="runs-lab">Run (dot = outcome on this question)</span>
         <div className="runs" role="group" aria-labelledby="runs-lab">
-          {runLabels.map((l) => {
+          {labels.map((l) => {
             const o = outcomes[l][caseId].o
             return (
               <button key={l} className={`runbtn c-${outcomeClass[o]}`} aria-pressed={l === label} onClick={() => setLabel(l)} title={`${runName(l)}: ${outcomeText(o, c.type)}`}>
@@ -62,6 +65,7 @@ export function Explorer({ caseId, setCaseId, label, setLabel }: {
         <span>{cfg.name}, {cfg.model}</span>
         {tc && <span className="mono">{(tc.duration_ms / 1000).toFixed(1)} s · {tc.num_turns} model turns · ${tc.cost_usd.toFixed(3)}</span>}
         {c.mock && <span>Made up on purpose: the right answer is to decline</span>}
+        {c.added && <span>Added after the first runs</span>}
       </div>
 
       {!tc || !res || !ix ? <p className="lede">Loading the trace…</p> : (

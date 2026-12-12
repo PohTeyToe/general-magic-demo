@@ -26,7 +26,8 @@ Not collected: the SABS regulation (O. Reg. 34/10) on Ontario e-Laws, which serv
 - `index.json`: 226 sections with coverage tags, text hashes and links (`pipeline/build_index.py`, `pipeline/links.py`).
   Links are either found in the text ("section 7.4.4 of your policy") or added by hand after reading both sections;
   each says which. The link notes are our wording and are never shown to the model.
-- `edition_diff.json`: OAP 1 July 2025 edition against the current edition, section by section (`pipeline/diff_editions.py`).
+- `edition_diff.json`: OAP 1 July 2025 edition against the current edition, section by section, word order kept (`pipeline/diff_editions.py`).
+- `rule_change.json`: which stored answers cited, read, saw in a snippet, or cite a link to a changed section (`pipeline/rule_change.py`).
 - `results.json`, `results/*.json`, `outcomes.json`, `headline.json`: every code check and score (`pipeline/check.py`).
 - `costs.json`: tokens, time and cost from the CLI's usage report (`pipeline/costs.py`).
 - `gate.json`: the regression gate on the one change (`pipeline/gate.py`).
@@ -34,13 +35,17 @@ Not collected: the SABS regulation (O. Reg. 34/10) on Ontario e-Laws, which serv
 
 ## Written for the demo
 
-- `cases.json`: 41 questions, answer keys, required sources and conditions, written from the documents before any
-  run (first commit). Not real broker questions; not checked by an underwriter or a licensed broker.
+- `cases.json`: 41 questions, answer keys, required sources and conditions, written with Claude from the documents
+  before any run (first commit). Not real broker questions; not checked by an underwriter or a licensed broker.
   The 8 `decline` cases are made up on purpose (`mock: true`): no carrier is named and the right answer is to decline.
-- `human_labels.json`: 20 answers labelled by the build agent before the model judge ran.
+  The 4 `nearmiss` cases (N01 to N04) were added after the first runs, in review round 1, and committed before their
+  own runs. They are real questions about these documents whose answer sits outside them.
+- `reference_labels.json`: 20 answers labelled with Claude before the model judge first ran. A model checking a
+  model, not an underwriter.
 
 ## Model output (real, Claude standing in)
 
 - `traces/*.json`: every run's prompts, tool calls, answers, timings, tokens and cost. Claude Code CLI 2.1.346,
-  `claude-sonnet-5-5` and `claude-opus-5-5`, run 2026-12-12.
-- `judge.json`: substance verdicts from `claude-opus-5-5`, with the agreement against the hand labels.
+  `claude-sonnet-5-5` and `claude-opus-5-5`, run 2026-12-12. `<label>.added.json` holds the near-miss runs.
+- `judge.json`: substance verdicts from `claude-opus-5-5`, each stored under a hash of the answer it judged, with
+  the agreement against the reference labels.

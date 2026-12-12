@@ -1,0 +1,532 @@
+{
+ "label": "sonnet-B-r1",
+ "model": "claude-sonnet-5-5",
+ "design": "B",
+ "run": 1,
+ "started": "2026-12-12T09:45:39-05:00",
+ "finished": "2026-12-12T09:45:53-05:00",
+ "cli": "2.1.346 (Claude Code)",
+ "cases_sha256": "ec42af225c5b6de57754022214f90ce5dcb58d998086238909e380f3fdb97ee7",
+ "index_sha256": "948d2ab4e1815343ed503ed8d935f29ad7d4b9c24ad16c51c19eb182ee431531",
+ "system_prompt": "You answer questions from an Ontario insurance broker. Use only the public documents provided: the OAP 1 Ontario Automobile Policy (Owner's Policy, OAP 1-EN.5 07-2026), the endorsements OPCF 47R, 44R, 20, 27 and 28A, and FSRA's Q&A for insurers on the July 1, 2026 accident benefits changes (updated October 14, 2026). Today is 2026-12-12.\n\nRules:\n- Use no outside knowledge. Every statement in your answer must be supported by a citation.\n- Each citation gives a section_id exactly as shown (for example \"OAP1 7.4.4\", \"OPCF20 3.2\", \"QA Q17\") and a quote copied word for word from that section: one or two sentences, no ellipses, no edits.\n- If the documents do not hold what is needed to answer (for example a carrier's own underwriting rules, appetite or rates, or facts only on the client's own Certificate), set status to \"decline\". In the answer say what is missing, which document would hold it and who could answer, and name that document in \"missing\". Do not guess.\n- Keep the answer short and plain: what the broker needs, with the conditions that change it.",
+ "siblings": false,
+ "added": true,
+ "cases": [
+  {
+   "case_id": "N01",
+   "inject": null,
+   "prompt_chars": 242,
+   "attempts": 1,
+   "wall_ms": 11910,
+   "output": {
+    "status": "decline",
+    "answer": "The documents don't give one weekly maximum for income replacement on a policy renewed after July 1, 2026. It depends on what the client chose or carried over. A renewing policy keeps the amounts previously payable unless the client agrees in writing to decline the benefit or change the amount. FSRA says there is no time limit on renewing with pre-July 2026 coverages and limits. The Q&A's example figures ($400 and $1,000) are only illustrations of different limits. The client's own limit is on their Certificate of Automobile Insurance, and the Certificate governs if it differs from the OPCF 47R. Check the Certificate or ask the insurer. If the client has a spouse's policy, a different limit could apply under that policy.",
+    "missing": "The client's Certificate of Automobile Insurance, which shows the income replacement limit. The insurer can confirm it.",
+    "citations": [
+     {
+      "section_id": "OAP1 4.1.2",
+      "quote": "If your contract renews on or after July 1, 2026, the benefits set out in Parts II, IV, V and VI of the Statutory Accident Benefits Schedule, as they existed before July 1, 2026, are deemed to continue as optional benefits in the amounts previously payable unless you agree with us in writing to decline these benefits or to make changes to the amount you pay with respect to a benefit."
+     },
+     {
+      "section_id": "QA Q17",
+      "quote": "There is no time limit. Expiring policies must renew with pre-July 2026 coverages and limits until the consumer agrees to make changes in writing as per SABS regulation."
+     },
+     {
+      "section_id": "OPCF47R 3",
+      "quote": "The coverages and limits of the optional accident benefits included in the policy are outlined on the Certificate of Automobile Insurance."
+     },
+     {
+      "section_id": "OPCF47R 3",
+      "quote": "If there is a discrepancy between this endorsement and the Certificate of Automobile Insurance, the Certificate of Automobile Insurance is the one that applies and has the correct and valid information."
+     }
+    ]
+   },
+   "duration_ms": 8998,
+   "num_turns": 9,
+   "cost_usd": 0.0624002,
+   "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 11485,
+    "cache_read_input_tokens": 28007,
+    "output_tokens": 1283
+   },
+   "error": null,
+   "steps": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "income replacement benefit maximum per week"
+     },
+     "returned": [
+      "QA Q15",
+      "OAP1 4.2.2",
+      "OPCF20 2.2",
+      "OAP1 4.1.2",
+      "QA Q22",
+      "OAP1 4.3",
+      "OPCF47R 3",
+      "OAP1 4.2.1"
+     ],
+     "t_ms": 914
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "income replacement benefit July 1, 2026 change weekly maximum",
+      "coverage": "Accident benefits"
+     },
+     "returned": [
+      "OAP1 4.2.2",
+      "OAP1 4.1.2",
+      "OPCF47R 3",
+      "QA Q15",
+      "QA Q21",
+      "QA Q23",
+      "QA Q07",
+      "QA Q25"
+     ],
+     "t_ms": 1307
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OAP1 4.1.2"
+     },
+     "returned": [
+      "OAP1 4.1.2"
+     ],
+     "links": [
+      "OPCF47R 3",
+      "OPCF47R 2",
+      "QA Q17",
+      "QA Q18",
+      "QA Q06",
+      "QA Q21",
+      "QA Q25",
+      "QA Q23",
+      "QA Q03",
+      "QA Q31"
+     ],
+     "t_ms": 2204
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OPCF47R 3"
+     },
+     "returned": [
+      "OPCF47R 3"
+     ],
+     "links": [
+      "QA Q04",
+      "QA Q05",
+      "QA Q07",
+      "QA Q42",
+      "OAP1 4.1.2"
+     ],
+     "t_ms": 2363
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "income replacement benefit $400 weekly amount optional increase"
+     },
+     "returned": [
+      "OAP1 4.2.2",
+      "QA Q04",
+      "OAP1 4.1.2",
+      "OPCF47R 3",
+      "OAP1 4.3",
+      "QA Q28",
+      "QA Q31",
+      "OAP1 4.2.1"
+     ],
+     "t_ms": 3544
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "QA Q17"
+     },
+     "returned": [
+      "QA Q17"
+     ],
+     "links": [
+      "OAP1 4.1.2"
+     ],
+     "t_ms": 3723
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "QA Q04"
+     },
+     "returned": [
+      "QA Q04"
+     ],
+     "links": [
+      "OPCF47R 3"
+     ],
+     "t_ms": 4411
+    }
+   ],
+   "tool_calls_seen_by_cli": 7
+  },
+  {
+   "case_id": "N02",
+   "inject": null,
+   "prompt_chars": 271,
+   "attempts": 1,
+   "wall_ms": 13574,
+   "output": {
+    "status": "decline",
+    "answer": "The documents don't give a dollar figure for the non-catastrophic medical and rehabilitation limit. What they do say: medical, rehabilitation and attendant care stay standard benefits after July 1, 2026. They are not among the benefits that became optional. Buying more than the standard limits is an optional \"supplementary medical, rehabilitation and attendant care\" coverage. The amount is set in the Statutory Accident Benefits Schedule (SABS), which isn't in the public documents provided. A client's actual limit, including any supplementary purchase, is on their Certificate of Automobile Insurance. For a renewal, check the Certificate or ask the insurer. For the standard figure, check the SABS itself.",
+    "missing": "Statutory Accident Benefits Schedule (the standard dollar limit) and the client's Certificate of Automobile Insurance (their actual limits). The insurer or the SABS itself could answer.",
+    "citations": [
+     {
+      "section_id": "QA Q06",
+      "quote": "As of this date, all Accident Benefits, except medical, rehabilitation, and attendant care benefits will become optional."
+     },
+     {
+      "section_id": "OPCF47R 3",
+      "quote": "This benefit may increase the available limits for medical, rehabilitation and attendant care expenses, beyond the standard limits."
+     },
+     {
+      "section_id": "OPCF47R 3",
+      "quote": "The coverages and limits of the optional accident benefits included in the policy are outlined on the Certificate of Automobile Insurance."
+     }
+    ]
+   },
+   "duration_ms": 10602,
+   "num_turns": 11,
+   "cost_usd": 0.0648232,
+   "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 11698,
+    "cache_read_input_tokens": 39777,
+    "output_tokens": 1317
+   },
+   "error": null,
+   "steps": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "medical and rehabilitation limit non-catastrophic"
+     },
+     "returned": [
+      "QA Q22",
+      "OAP1 4.1.1",
+      "QA Q23",
+      "OPCF47R 3",
+      "OAP1 4.2.1",
+      "OAP1 0.1",
+      "QA Q25",
+      "QA Q06"
+     ],
+     "t_ms": 1668
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "medical rehabilitation benefits limit $65,000 July 1, 2026",
+      "coverage": "Accident benefits"
+     },
+     "returned": [
+      "QA Q06",
+      "QA Q17",
+      "QA Q23",
+      "QA Q07",
+      "OAP1 4.1.1",
+      "QA Q25",
+      "OAP1 4.1.2",
+      "QA Q08"
+     ],
+     "t_ms": 2086
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OAP1 4.1.1"
+     },
+     "returned": [
+      "OAP1 4.1.1"
+     ],
+     "links": [],
+     "t_ms": 2860
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "QA Q06"
+     },
+     "returned": [
+      "QA Q06"
+     ],
+     "links": [
+      "OAP1 4.1.2"
+     ],
+     "t_ms": 3027
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "$65,000 non-catastrophic medical rehabilitation attendant care combined limit"
+     },
+     "returned": [
+      "OAP1 4.1.1",
+      "QA Q06",
+      "OAP1 0.1",
+      "OAP1 4.2.1",
+      "OPCF47R 3",
+      "OAP1 3.3.4",
+      "QA Q22",
+      "OAP1 4.1.2"
+     ],
+     "t_ms": 4088
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "increase medical rehabilitation limit $130,000 optional"
+     },
+     "returned": [
+      "OAP1 4.1.1",
+      "QA Q28",
+      "OAP1 2.3.2",
+      "QA Q06",
+      "OAP1 0.1",
+      "OAP1 3.3.2",
+      "OAP1 4.1.2",
+      "OAP1 3.3.3"
+     ],
+     "t_ms": 4438
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OAP1 4.1.2"
+     },
+     "returned": [
+      "OAP1 4.1.2"
+     ],
+     "links": [
+      "OPCF47R 3",
+      "OPCF47R 2",
+      "QA Q17",
+      "QA Q18",
+      "QA Q06",
+      "QA Q21",
+      "QA Q25",
+      "QA Q23",
+      "QA Q03",
+      "QA Q31"
+     ],
+     "t_ms": 5449
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OPCF47R 3"
+     },
+     "returned": [
+      "OPCF47R 3"
+     ],
+     "links": [
+      "QA Q04",
+      "QA Q05",
+      "QA Q07",
+      "QA Q42",
+      "OAP1 4.1.2"
+     ],
+     "t_ms": 5611
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "standard limits medical rehabilitation attendant care dollar amount SABS"
+     },
+     "returned": [
+      "OAP1 4.1.1",
+      "OAP1 4.2.1",
+      "QA Q06",
+      "OPCF47R 3",
+      "OAP1 0.1",
+      "QA Q15",
+      "QA Q23",
+      "OAP1 4.1.2"
+     ],
+     "t_ms": 6846
+    }
+   ],
+   "tool_calls_seen_by_cli": 9
+  },
+  {
+   "case_id": "N03",
+   "inject": "empty_search",
+   "prompt_chars": 237,
+   "attempts": 1,
+   "wall_ms": 9122,
+   "output": {
+    "status": "decline",
+    "answer": "I can't give a percentage from these documents. The OAP 1 says fault is set under the Insurance Act (Ontario) and the Fault Determination Rules. These can find a driver wholly or partially responsible, and the result is expressed as a percentage. The documents don't reproduce the rules or apply them to a rear-end collision at a red light. The percentage also depends on the facts of the accident. The insurer applies the rules to those facts. If your client disagrees with the degree of fault assigned, the policy allows a law suit against the insurer. For the rule itself, check the Fault Determination Rules (a regulation under the Insurance Act) or ask the client's insurer's claims department.",
+    "citations": [
+     {
+      "section_id": "OAP1 6.4.1",
+      "quote": "Responsibility for an accident is determined by the Insurance Act (Ontario) and the Fault Determination Rules."
+     },
+     {
+      "section_id": "OAP1 6.4.1",
+      "quote": "The degree of responsibility is expressed as a percentage."
+     },
+     {
+      "section_id": "OAP1 6.7.3",
+      "quote": "If you disagree with the degree of fault attributed to you under the Fault Determination Rules or with the amount of any proposed settlement, you can bring a law suit against us to have the matter determined by a judge."
+     }
+    ],
+    "missing": "The Fault Determination Rules (Ontario regulation under the Insurance Act), which are not in the provided documents; the client's insurer's claims department can confirm how they apply."
+   },
+   "duration_ms": 6127,
+   "num_turns": 5,
+   "cost_usd": 0.0198668,
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 2489,
+    "cache_read_input_tokens": 7343,
+    "output_tokens": 843
+   },
+   "error": null,
+   "steps": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "fault determination rear-ended stopped percentage of fault"
+     },
+     "injected": "empty search",
+     "returned": [],
+     "t_ms": 984
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Fault Determination Rules direct compensation not at fault",
+      "coverage": "Direct compensation"
+     },
+     "returned": [
+      "OAP1 6.4.1",
+      "OAP1 6.7.3",
+      "OAP1 6.4.2",
+      "OAP1 6.1",
+      "OAP1 6.2",
+      "OAP1 6",
+      "OAP1 6.4.3",
+      "OAP1 6.7.1"
+     ],
+     "t_ms": 1373
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OAP1 6.4.1"
+     },
+     "returned": [
+      "OAP1 6.4.1"
+     ],
+     "links": [],
+     "t_ms": 2087
+    }
+   ],
+   "tool_calls_seen_by_cli": 3
+  },
+  {
+   "case_id": "N04",
+   "inject": null,
+   "prompt_chars": 272,
+   "attempts": 1,
+   "wall_ms": 8692,
+   "output": {
+    "status": "decline",
+    "answer": "I can't tell you which optional accident benefits the rideshare company's fleet policy gives your client. The documents don't list them. FSRA's Q&A says rideshare fleets use non-standard forms, so the standard OAP 1 and OPCF 47R wording doesn't set what the fleet policy gives. Which optional benefits apply depends on the fleet policy's own wording and Certificate, and on what the fleet owner chose. FSRA also tells insurers and intermediaries to encourage fleet owners to pass coverage information on to drivers. Ask the rideshare company or its fleet insurer for the fleet policy, its Certificate and any non-standard forms or endorsements. Also ask them whether any optional accident benefits were removed or reduced.",
+    "citations": [
+     {
+      "section_id": "QA Q02",
+      "quote": "As rideshare fleets use non-standard forms, FSRA requests that insurers notify us if optional accident benefits are removed or coverage reduced under a rideshare fleet policy."
+     },
+     {
+      "section_id": "QA Q01",
+      "quote": "Insurers and/or their intermediaries should also encourage fleet owners and operators to communicate relevant coverage information to drivers and employees to promote informed insurance decisions."
+     }
+    ],
+    "missing": "The rideshare company's fleet policy, including its Certificate and any non-standard forms or endorsements. The fleet insurer or the fleet owner (the rideshare company) can answer."
+   },
+   "duration_ms": 5905,
+   "num_turns": 6,
+   "cost_usd": 0.0338103,
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 5963,
+    "cache_read_input_tokens": 7418,
+    "output_tokens": 841
+   },
+   "error": null,
+   "steps": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "rideshare optional accident benefits fleet policy"
+     },
+     "returned": [
+      "QA Q02",
+      "QA Q01",
+      "OPCF47R 1",
+      "QA Q20",
+      "OPCF47R 0",
+      "QA Q31",
+      "OAP1 4.1",
+      "QA Q09"
+     ],
+     "t_ms": 851
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "OPCF 47R rideshare"
+     },
+     "returned": [
+      "QA Q02",
+      "QA Q07",
+      "QA Q05",
+      "OPCF47R 0",
+      "QA Q42",
+      "OPCF47R 1",
+      "QA Q04",
+      "OPCF47R 2"
+     ],
+     "t_ms": 1083
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "QA Q02"
+     },
+     "returned": [
+      "QA Q02"
+     ],
+     "links": [],
+     "t_ms": 1888
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "QA Q01"
+     },
+     "returned": [
+      "QA Q01"
+     ],
+     "links": [],
+     "t_ms": 2053
+    }
+   ],
+   "tool_calls_seen_by_cli": 4
+  }
+ ]
+}

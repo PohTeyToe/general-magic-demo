@@ -1,5 +1,5 @@
 {
- "how": "20 answers drawn at random (seed 1212) from the runs finished at the time, labelled right or wrong on substance against the answer key by the build agent, before the model judge ran. Committed before judge.json existed.",
+ "how": "20 answers drawn at random (seed 1212) from the runs finished at the time and labelled right or wrong on substance against the answer key. Written with Claude (the model that built this demo), not by an underwriter or a licensed broker: a model checking a model. Committed before the judge first ran.",
  "labels": [
   {
    "label": "sonnet-B-r1",

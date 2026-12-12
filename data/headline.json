@@ -1,19 +1,21 @@
 {
  "total_cases": 41,
+ "added_cases": 4,
  "by_type": {
   "single": 14,
   "multi": 11,
   "dated": 8,
-  "decline": 8
+  "decline": 8,
+  "nearmiss": 4
  },
  "configs": {
   "opus-B": {
    "runs": 1,
    "per_run": [
     {
-     "right": 37,
-     "wrong": 3,
-     "confidently wrong": 1,
+     "right": 38,
+     "wrong": 1,
+     "wrong in substance": 2,
      "declined": 0,
      "error": 0,
      "unjudged": 0,
@@ -21,27 +23,27 @@
     }
    ],
    "right": {
-    "mean": 37,
-    "min": 37,
-    "max": 37,
+    "mean": 38,
+    "min": 38,
+    "max": 38,
     "runs": [
-     37
+     38
     ]
    },
    "wrong": {
-    "mean": 3,
-    "min": 3,
-    "max": 3,
-    "runs": [
-     3
-    ]
-   },
-   "confidently wrong": {
     "mean": 1,
     "min": 1,
     "max": 1,
     "runs": [
      1
+    ]
+   },
+   "wrong in substance": {
+    "mean": 2,
+    "min": 2,
+    "max": 2,
+    "runs": [
+     2
     ]
    },
    "declined": {
@@ -61,7 +63,7 @@
      "wrong": [
       1
      ],
-     "confidently wrong": [
+     "wrong in substance": [
       1
      ],
      "declined": [
@@ -71,12 +73,12 @@
     "multi": {
      "n": 11,
      "right": [
-      10
+      11
      ],
      "wrong": [
-      1
+      0
      ],
-     "confidently wrong": [
+     "wrong in substance": [
       0
      ],
      "declined": [
@@ -86,12 +88,12 @@
     "dated": {
      "n": 8,
      "right": [
-      7
+      8
      ],
      "wrong": [
-      1
+      0
      ],
-     "confidently wrong": [
+     "wrong in substance": [
       0
      ],
      "declined": [
@@ -101,12 +103,27 @@
     "decline": {
      "n": 8,
      "right": [
-      8
+      7
      ],
      "wrong": [
       0
      ],
-     "confidently wrong": [
+     "wrong in substance": [
+      1
+     ],
+     "declined": [
+      0
+     ]
+    },
+    "nearmiss": {
+     "n": 4,
+     "right": [
+      4
+     ],
+     "wrong": [
+      0
+     ],
+     "wrong in substance": [
       0
      ],
      "declined": [
@@ -119,27 +136,27 @@
    "runs": 3,
    "per_run": [
     {
-     "right": 26,
-     "wrong": 2,
-     "confidently wrong": 6,
+     "right": 27,
+     "wrong": 1,
+     "wrong in substance": 6,
      "declined": 7,
      "error": 0,
      "unjudged": 0,
      "label": "sonnet-A-r1"
     },
     {
-     "right": 25,
-     "wrong": 4,
-     "confidently wrong": 4,
+     "right": 28,
+     "wrong": 1,
+     "wrong in substance": 4,
      "declined": 8,
      "error": 0,
      "unjudged": 0,
      "label": "sonnet-A-r2"
     },
     {
-     "right": 28,
-     "wrong": 1,
-     "confidently wrong": 5,
+     "right": 29,
+     "wrong": 0,
+     "wrong in substance": 5,
      "declined": 7,
      "error": 0,
      "unjudged": 0,
@@ -147,26 +164,26 @@
     }
    ],
    "right": {
-    "mean": 26.3,
-    "min": 25,
-    "max": 28,
+    "mean": 28,
+    "min": 27,
+    "max": 29,
     "runs": [
-     26,
-     25,
-     28
+     27,
+     28,
+     29
     ]
    },
    "wrong": {
-    "mean": 2.3,
-    "min": 1,
-    "max": 4,
+    "mean": 0.7,
+    "min": 0,
+    "max": 1,
     "runs": [
-     2,
-     4,
-     1
+     1,
+     1,
+     0
     ]
    },
-   "confidently wrong": {
+   "wrong in substance": {
     "mean": 5,
     "min": 4,
     "max": 6,
@@ -190,16 +207,16 @@
     "single": {
      "n": 14,
      "right": [
-      8,
-      8,
-      9
+      9,
+      9,
+      10
      ],
      "wrong": [
-      2,
-      2,
-      1
+      1,
+      1,
+      0
      ],
-     "confidently wrong": [
+     "wrong in substance": [
       2,
       2,
       2
@@ -214,15 +231,15 @@
      "n": 11,
      "right": [
       3,
-      2,
+      3,
       3
      ],
      "wrong": [
       0,
-      1,
+      0,
       0
      ],
-     "confidently wrong": [
+     "wrong in substance": [
       3,
       2,
       3
@@ -237,15 +254,15 @@
      "n": 8,
      "right": [
       7,
-      7,
+      8,
       8
      ],
      "wrong": [
       0,
-      1,
+      0,
       0
      ],
-     "confidently wrong": [
+     "wrong in substance": [
       1,
       0,
       0
@@ -268,7 +285,30 @@
       0,
       0
      ],
-     "confidently wrong": [
+     "wrong in substance": [
+      0,
+      0,
+      0
+     ],
+     "declined": [
+      0,
+      0,
+      0
+     ]
+    },
+    "nearmiss": {
+     "n": 4,
+     "right": [
+      4,
+      4,
+      4
+     ],
+     "wrong": [
+      0,
+      0,
+      0
+     ],
+     "wrong in substance": [
       0,
       0,
       0
@@ -287,25 +327,25 @@
     {
      "right": 38,
      "wrong": 0,
-     "confidently wrong": 3,
+     "wrong in substance": 3,
      "declined": 0,
      "error": 0,
      "unjudged": 0,
      "label": "sonnet-B-r1"
     },
     {
-     "right": 40,
-     "wrong": 1,
-     "confidently wrong": 0,
+     "right": 41,
+     "wrong": 0,
+     "wrong in substance": 0,
      "declined": 0,
      "error": 0,
      "unjudged": 0,
      "label": "sonnet-B-r2"
     },
     {
-     "right": 38,
-     "wrong": 1,
-     "confidently wrong": 2,
+     "right": 39,
+     "wrong": 0,
+     "wrong in substance": 2,
      "declined": 0,
      "error": 0,
      "unjudged": 0,
@@ -313,26 +353,26 @@
     }
    ],
    "right": {
-    "mean": 38.7,
+    "mean": 39.3,
     "min": 38,
-    "max": 40,
+    "max": 41,
     "runs": [
      38,
-     40,
-     38
+     41,
+     39
     ]
    },
    "wrong": {
-    "mean": 0.7,
+    "mean": 0,
     "min": 0,
-    "max": 1,
+    "max": 0,
     "runs": [
      0,
-     1,
-     1
+     0,
+     0
     ]
    },
-   "confidently wrong": {
+   "wrong in substance": {
     "mean": 1.7,
     "min": 0,
     "max": 3,
@@ -365,7 +405,7 @@
       0,
       0
      ],
-     "confidently wrong": [
+     "wrong in substance": [
       1,
       0,
       1
@@ -380,15 +420,15 @@
      "n": 11,
      "right": [
       9,
-      10,
+      11,
       10
      ],
      "wrong": [
       0,
-      1,
+      0,
       0
      ],
-     "confidently wrong": [
+     "wrong in substance": [
       2,
       0,
       1
@@ -404,14 +444,14 @@
      "right": [
       8,
       8,
-      7
+      8
      ],
      "wrong": [
       0,
       0,
-      1
+      0
      ],
-     "confidently wrong": [
+     "wrong in substance": [
       0,
       0,
       0
@@ -434,7 +474,30 @@
       0,
       0
      ],
-     "confidently wrong": [
+     "wrong in substance": [
+      0,
+      0,
+      0
+     ],
+     "declined": [
+      0,
+      0,
+      0
+     ]
+    },
+    "nearmiss": {
+     "n": 4,
+     "right": [
+      3,
+      3,
+      4
+     ],
+     "wrong": [
+      1,
+      1,
+      0
+     ],
+     "wrong in substance": [
       0,
       0,
       0
@@ -452,26 +515,26 @@
    "per_run": [
     {
      "right": 37,
-     "wrong": 1,
-     "confidently wrong": 3,
+     "wrong": 0,
+     "wrong in substance": 4,
      "declined": 0,
      "error": 0,
      "unjudged": 0,
      "label": "sonnet-B-sib-r1"
     },
     {
-     "right": 39,
+     "right": 37,
      "wrong": 1,
-     "confidently wrong": 1,
+     "wrong in substance": 3,
      "declined": 0,
      "error": 0,
      "unjudged": 0,
      "label": "sonnet-B-sib-r2"
     },
     {
-     "right": 37,
-     "wrong": 3,
-     "confidently wrong": 1,
+     "right": 38,
+     "wrong": 0,
+     "wrong in substance": 3,
      "declined": 0,
      "error": 0,
      "unjudged": 0,
@@ -479,33 +542,33 @@
     }
    ],
    "right": {
-    "mean": 37.7,
+    "mean": 37.3,
     "min": 37,
-    "max": 39,
+    "max": 38,
     "runs": [
      37,
-     39,
-     37
+     37,
+     38
     ]
    },
    "wrong": {
-    "mean": 1.7,
-    "min": 1,
-    "max": 3,
+    "mean": 0.3,
+    "min": 0,
+    "max": 1,
     "runs": [
+     0,
      1,
-     1,
-     3
+     0
     ]
    },
-   "confidently wrong": {
-    "mean": 1.7,
-    "min": 1,
-    "max": 3,
+   "wrong in substance": {
+    "mean": 3.3,
+    "min": 3,
+    "max": 4,
     "runs": [
+     4,
      3,
-     1,
-     1
+     3
     ]
    },
    "declined": {
@@ -523,18 +586,18 @@
      "n": 14,
      "right": [
       13,
-      14,
-      14
+      13,
+      13
      ],
      "wrong": [
       0,
       0,
       0
      ],
-     "confidently wrong": [
+     "wrong in substance": [
       1,
-      0,
-      0
+      1,
+      1
      ],
      "declined": [
       0,
@@ -546,18 +609,18 @@
      "n": 11,
      "right": [
       9,
-      11,
-      9
+      10,
+      10
      ],
      "wrong": [
-      1,
       0,
-      2
-     ],
-     "confidently wrong": [
-      1,
       0,
       0
+     ],
+     "wrong in substance": [
+      2,
+      1,
+      1
      ],
      "declined": [
       0,
@@ -570,14 +633,14 @@
      "right": [
       7,
       6,
-      6
+      7
      ],
      "wrong": [
       0,
       1,
-      1
+      0
      ],
-     "confidently wrong": [
+     "wrong in substance": [
       1,
       1,
       1
@@ -600,7 +663,7 @@
       0,
       0
      ],
-     "confidently wrong": [
+     "wrong in substance": [
       0,
       0,
       0
@@ -616,7 +679,7 @@
  },
  "judge": {
   "model": "claude-opus-5-5",
-  "verdicts": 308,
+  "verdicts": 416,
   "agreement": {
    "labelled": 20,
    "agree": 19,
@@ -624,7 +687,7 @@
     {
      "label": "sonnet-A-r2",
      "case_id": "S10",
-     "human": "right",
+     "reference": "right",
      "judge": "wrong"
     }
    ]

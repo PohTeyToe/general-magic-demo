@@ -1,0 +1,3540 @@
+{
+ "changed_sections": [
+  "OAP1 0.1",
+  "OAP1 2.2",
+  "OAP1 2.3.2",
+  "OAP1 4.1",
+  "OAP1 4.1.1",
+  "OAP1 4.1.2",
+  "OAP1 4.2",
+  "OAP1 4.2.1",
+  "OAP1 4.2.2",
+  "OAP1 4.3",
+  "OAP1 SC11",
+  "OAP1 SC6"
+ ],
+ "counts": {
+  "answers": 438,
+  "flagged": 292,
+  "cited_only": 147,
+  "questions": 38,
+  "by_first_reason": {
+   "cited": 147,
+   "read": 45,
+   "snippet": 66,
+   "linked": 34
+  }
+ },
+ "flagged": [
+  {
+   "label": "opus-B-r1",
+   "case_id": "N01",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [],
+   "snippet": [
+    "OAP1 2.3.2",
+    "OAP1 4.2.1",
+    "OAP1 4.2.2",
+    "OAP1 4.3"
+   ],
+   "linked": []
+  },
+  {
+   "label": "opus-B-r1",
+   "case_id": "N02",
+   "cited": [
+    "OAP1 4.1.1",
+    "OAP1 4.1.2"
+   ],
+   "read": [],
+   "snippet": [
+    "OAP1 0.1",
+    "OAP1 2.3.2",
+    "OAP1 4.2.1"
+   ],
+   "linked": []
+  },
+  {
+   "label": "opus-B-r1",
+   "case_id": "N04",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [],
+   "snippet": [
+    "OAP1 4.1"
+   ],
+   "linked": []
+  },
+  {
+   "label": "opus-B-r1",
+   "case_id": "S01",
+   "cited": [
+    "OAP1 SC11"
+   ],
+   "read": [],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "opus-B-r1",
+   "case_id": "S02",
+   "cited": [],
+   "read": [],
+   "snippet": [
+    "OAP1 2.2"
+   ],
+   "linked": [
+    "OAP1 4.3"
+   ]
+  },
+  {
+   "label": "opus-B-r1",
+   "case_id": "S03",
+   "cited": [
+    "OAP1 4.2.1"
+   ],
+   "read": [],
+   "snippet": [
+    "OAP1 4.2.2"
+   ],
+   "linked": []
+  },
+  {
+   "label": "opus-B-r1",
+   "case_id": "S04",
+   "cited": [],
+   "read": [],
+   "snippet": [
+    "OAP1 4.1.1"
+   ],
+   "linked": []
+  },
+  {
+   "label": "opus-B-r1",
+   "case_id": "S08",
+   "cited": [
+    "OAP1 4.2.2",
+    "OAP1 4.3"
+   ],
+   "read": [],
+   "snippet": [
+    "OAP1 0.1",
+    "OAP1 4.1.2",
+    "OAP1 4.2.1"
+   ],
+   "linked": []
+  },
+  {
+   "label": "opus-B-r1",
+   "case_id": "S10",
+   "cited": [],
+   "read": [
+    "OAP1 4.1.2"
+   ],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "opus-B-r1",
+   "case_id": "S11",
+   "cited": [],
+   "read": [
+    "OAP1 4.1.2"
+   ],
+   "snippet": [
+    "OAP1 4.1"
+   ],
+   "linked": []
+  },
+  {
+   "label": "opus-B-r1",
+   "case_id": "S12",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [],
+   "snippet": [
+    "OAP1 4.3"
+   ],
+   "linked": []
+  },
+  {
+   "label": "opus-B-r1",
+   "case_id": "S13",
+   "cited": [],
+   "read": [],
+   "snippet": [],
+   "linked": [
+    "OAP1 4.3"
+   ]
+  },
+  {
+   "label": "opus-B-r1",
+   "case_id": "S14",
+   "cited": [
+    "OAP1 4.1.2",
+    "OAP1 4.2.1"
+   ],
+   "read": [],
+   "snippet": [
+    "OAP1 4.2.2",
+    "OAP1 4.3"
+   ],
+   "linked": []
+  },
+  {
+   "label": "opus-B-r1",
+   "case_id": "M02",
+   "cited": [
+    "OAP1 4.1.1",
+    "OAP1 4.1.2",
+    "OAP1 4.3"
+   ],
+   "read": [],
+   "snippet": [
+    "OAP1 4.2.1"
+   ],
+   "linked": []
+  },
+  {
+   "label": "opus-B-r1",
+   "case_id": "M06",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [],
+   "snippet": [
+    "OAP1 4.2.2",
+    "OAP1 4.3"
+   ],
+   "linked": []
+  },
+  {
+   "label": "opus-B-r1",
+   "case_id": "M07",
+   "cited": [
+    "OAP1 4.1.1",
+    "OAP1 4.3"
+   ],
+   "read": [],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "opus-B-r1",
+   "case_id": "M11",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [],
+   "snippet": [
+    "OAP1 4.2.2",
+    "OAP1 4.3"
+   ],
+   "linked": []
+  },
+  {
+   "label": "opus-B-r1",
+   "case_id": "D01",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [],
+   "snippet": [
+    "OAP1 4.2.2",
+    "OAP1 4.3"
+   ],
+   "linked": []
+  },
+  {
+   "label": "opus-B-r1",
+   "case_id": "D02",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [],
+   "snippet": [
+    "OAP1 4.1.1",
+    "OAP1 4.2.1",
+    "OAP1 4.2.2",
+    "OAP1 4.3"
+   ],
+   "linked": []
+  },
+  {
+   "label": "opus-B-r1",
+   "case_id": "D03",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [],
+   "snippet": [
+    "OAP1 4.3"
+   ],
+   "linked": []
+  },
+  {
+   "label": "opus-B-r1",
+   "case_id": "D04",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [],
+   "snippet": [
+    "OAP1 4.2.1",
+    "OAP1 4.2.2"
+   ],
+   "linked": []
+  },
+  {
+   "label": "opus-B-r1",
+   "case_id": "D05",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "opus-B-r1",
+   "case_id": "D06",
+   "cited": [],
+   "read": [
+    "OAP1 4.1.2"
+   ],
+   "snippet": [
+    "OAP1 0.1"
+   ],
+   "linked": []
+  },
+  {
+   "label": "opus-B-r1",
+   "case_id": "D07",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "opus-B-r1",
+   "case_id": "D08",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "opus-B-r1",
+   "case_id": "X01",
+   "cited": [],
+   "read": [],
+   "snippet": [],
+   "linked": [
+    "OAP1 4.1.2"
+   ]
+  },
+  {
+   "label": "opus-B-r1",
+   "case_id": "X02",
+   "cited": [],
+   "read": [
+    "OAP1 4.1.2"
+   ],
+   "snippet": [
+    "OAP1 4.2.1",
+    "OAP1 4.2.2",
+    "OAP1 4.3"
+   ],
+   "linked": []
+  },
+  {
+   "label": "opus-B-r1",
+   "case_id": "X03",
+   "cited": [],
+   "read": [],
+   "snippet": [
+    "OAP1 4.1.2",
+    "OAP1 4.2.2"
+   ],
+   "linked": []
+  },
+  {
+   "label": "opus-B-r1",
+   "case_id": "X06",
+   "cited": [],
+   "read": [],
+   "snippet": [
+    "OAP1 2.3.2"
+   ],
+   "linked": []
+  },
+  {
+   "label": "opus-B-r1",
+   "case_id": "X07",
+   "cited": [],
+   "read": [],
+   "snippet": [
+    "OAP1 0.1",
+    "OAP1 SC11"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-A-r1",
+   "case_id": "N01",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-A-r1",
+   "case_id": "N02",
+   "cited": [],
+   "read": [
+    "OAP1 4.1.2"
+   ],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-A-r1",
+   "case_id": "N04",
+   "cited": [],
+   "read": [
+    "OAP1 4.1"
+   ],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-A-r1",
+   "case_id": "S01",
+   "cited": [
+    "OAP1 SC11"
+   ],
+   "read": [
+    "OAP1 2.2"
+   ],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-A-r1",
+   "case_id": "S02",
+   "cited": [
+    "OAP1 2.2"
+   ],
+   "read": [
+    "OAP1 SC11"
+   ],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-A-r1",
+   "case_id": "S03",
+   "cited": [
+    "OAP1 4.2.1"
+   ],
+   "read": [
+    "OAP1 2.2",
+    "OAP1 SC11"
+   ],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-A-r1",
+   "case_id": "S05",
+   "cited": [
+    "OAP1 2.3.2"
+   ],
+   "read": [],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-A-r1",
+   "case_id": "S08",
+   "cited": [
+    "OAP1 4.2.2"
+   ],
+   "read": [
+    "OAP1 4.1.2",
+    "OAP1 4.2.1",
+    "OAP1 4.3"
+   ],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-A-r1",
+   "case_id": "S10",
+   "cited": [],
+   "read": [],
+   "snippet": [],
+   "linked": [
+    "OAP1 4.1.2"
+   ]
+  },
+  {
+   "label": "sonnet-A-r1",
+   "case_id": "S11",
+   "cited": [],
+   "read": [],
+   "snippet": [],
+   "linked": [
+    "OAP1 4.1.2"
+   ]
+  },
+  {
+   "label": "sonnet-A-r1",
+   "case_id": "S12",
+   "cited": [
+    "OAP1 4.3"
+   ],
+   "read": [
+    "OAP1 4.1.2",
+    "OAP1 4.2.2"
+   ],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-A-r1",
+   "case_id": "S14",
+   "cited": [
+    "OAP1 4.2.1",
+    "OAP1 4.2.2",
+    "OAP1 4.3"
+   ],
+   "read": [
+    "OAP1 4.1.2"
+   ],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-A-r1",
+   "case_id": "M02",
+   "cited": [],
+   "read": [],
+   "snippet": [],
+   "linked": [
+    "OAP1 4.3"
+   ]
+  },
+  {
+   "label": "sonnet-A-r1",
+   "case_id": "M04",
+   "cited": [],
+   "read": [
+    "OAP1 2.3.2"
+   ],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-A-r1",
+   "case_id": "M06",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-A-r1",
+   "case_id": "M07",
+   "cited": [],
+   "read": [],
+   "snippet": [],
+   "linked": [
+    "OAP1 4.3"
+   ]
+  },
+  {
+   "label": "sonnet-A-r1",
+   "case_id": "M09",
+   "cited": [],
+   "read": [
+    "OAP1 2.3.2"
+   ],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-A-r1",
+   "case_id": "M11",
+   "cited": [],
+   "read": [
+    "OAP1 4.1.2"
+   ],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-A-r1",
+   "case_id": "D01",
+   "cited": [
+    "OAP1 4.1.2",
+    "OAP1 4.3"
+   ],
+   "read": [
+    "OAP1 4.2.2"
+   ],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-A-r1",
+   "case_id": "D02",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [
+    "OAP1 0.1",
+    "OAP1 4.2.2",
+    "OAP1 4.3"
+   ],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-A-r1",
+   "case_id": "D03",
+   "cited": [],
+   "read": [],
+   "snippet": [],
+   "linked": [
+    "OAP1 4.1.2"
+   ]
+  },
+  {
+   "label": "sonnet-A-r1",
+   "case_id": "D04",
+   "cited": [],
+   "read": [
+    "OAP1 4.1.2"
+   ],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-A-r1",
+   "case_id": "D05",
+   "cited": [],
+   "read": [],
+   "snippet": [],
+   "linked": [
+    "OAP1 4.1.2"
+   ]
+  },
+  {
+   "label": "sonnet-A-r1",
+   "case_id": "D06",
+   "cited": [],
+   "read": [
+    "OAP1 4.2.1",
+    "OAP1 4.2.2"
+   ],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-A-r1",
+   "case_id": "D07",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-A-r1",
+   "case_id": "D08",
+   "cited": [],
+   "read": [
+    "OAP1 4.1.2"
+   ],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-A-r1",
+   "case_id": "X01",
+   "cited": [],
+   "read": [],
+   "snippet": [],
+   "linked": [
+    "OAP1 4.3"
+   ]
+  },
+  {
+   "label": "sonnet-A-r1",
+   "case_id": "X02",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [
+    "OAP1 4.2.2",
+    "OAP1 4.3"
+   ],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-A-r1",
+   "case_id": "X03",
+   "cited": [],
+   "read": [],
+   "snippet": [],
+   "linked": [
+    "OAP1 4.1.2"
+   ]
+  },
+  {
+   "label": "sonnet-A-r1",
+   "case_id": "X06",
+   "cited": [],
+   "read": [
+    "OAP1 2.3.2"
+   ],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-A-r2",
+   "case_id": "N01",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-A-r2",
+   "case_id": "N02",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-A-r2",
+   "case_id": "N04",
+   "cited": [],
+   "read": [
+    "OAP1 4.1"
+   ],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-A-r2",
+   "case_id": "S01",
+   "cited": [
+    "OAP1 SC11"
+   ],
+   "read": [
+    "OAP1 2.2"
+   ],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-A-r2",
+   "case_id": "S02",
+   "cited": [
+    "OAP1 2.2"
+   ],
+   "read": [
+    "OAP1 SC11"
+   ],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-A-r2",
+   "case_id": "S03",
+   "cited": [
+    "OAP1 4.2.1"
+   ],
+   "read": [
+    "OAP1 2.2",
+    "OAP1 SC11"
+   ],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-A-r2",
+   "case_id": "S05",
+   "cited": [
+    "OAP1 2.3.2"
+   ],
+   "read": [],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-A-r2",
+   "case_id": "S08",
+   "cited": [
+    "OAP1 4.1.2",
+    "OAP1 4.2.2"
+   ],
+   "read": [
+    "OAP1 4.2.1",
+    "OAP1 4.3"
+   ],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-A-r2",
+   "case_id": "S10",
+   "cited": [],
+   "read": [],
+   "snippet": [],
+   "linked": [
+    "OAP1 4.1.2"
+   ]
+  },
+  {
+   "label": "sonnet-A-r2",
+   "case_id": "S11",
+   "cited": [],
+   "read": [],
+   "snippet": [],
+   "linked": [
+    "OAP1 4.1.2"
+   ]
+  },
+  {
+   "label": "sonnet-A-r2",
+   "case_id": "S12",
+   "cited": [
+    "OAP1 4.3"
+   ],
+   "read": [
+    "OAP1 4.1.2",
+    "OAP1 4.2.2"
+   ],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-A-r2",
+   "case_id": "S14",
+   "cited": [
+    "OAP1 4.2.1",
+    "OAP1 4.2.2",
+    "OAP1 4.3"
+   ],
+   "read": [
+    "OAP1 4.1.2"
+   ],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-A-r2",
+   "case_id": "M02",
+   "cited": [],
+   "read": [],
+   "snippet": [],
+   "linked": [
+    "OAP1 4.3"
+   ]
+  },
+  {
+   "label": "sonnet-A-r2",
+   "case_id": "M04",
+   "cited": [],
+   "read": [
+    "OAP1 2.3.2"
+   ],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-A-r2",
+   "case_id": "M06",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-A-r2",
+   "case_id": "M07",
+   "cited": [],
+   "read": [],
+   "snippet": [],
+   "linked": [
+    "OAP1 4.3"
+   ]
+  },
+  {
+   "label": "sonnet-A-r2",
+   "case_id": "M09",
+   "cited": [],
+   "read": [
+    "OAP1 2.3.2"
+   ],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-A-r2",
+   "case_id": "M11",
+   "cited": [],
+   "read": [
+    "OAP1 4.1.2"
+   ],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-A-r2",
+   "case_id": "D01",
+   "cited": [
+    "OAP1 4.1.2",
+    "OAP1 4.3"
+   ],
+   "read": [
+    "OAP1 4.2.2"
+   ],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-A-r2",
+   "case_id": "D02",
+   "cited": [
+    "OAP1 4.2.2"
+   ],
+   "read": [
+    "OAP1 0.1",
+    "OAP1 4.1.2",
+    "OAP1 4.3"
+   ],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-A-r2",
+   "case_id": "D03",
+   "cited": [],
+   "read": [],
+   "snippet": [],
+   "linked": [
+    "OAP1 4.1.2"
+   ]
+  },
+  {
+   "label": "sonnet-A-r2",
+   "case_id": "D04",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-A-r2",
+   "case_id": "D05",
+   "cited": [],
+   "read": [],
+   "snippet": [],
+   "linked": [
+    "OAP1 4.1.2"
+   ]
+  },
+  {
+   "label": "sonnet-A-r2",
+   "case_id": "D06",
+   "cited": [],
+   "read": [
+    "OAP1 4.2.1",
+    "OAP1 4.2.2"
+   ],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-A-r2",
+   "case_id": "D07",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-A-r2",
+   "case_id": "D08",
+   "cited": [],
+   "read": [
+    "OAP1 4.1.2"
+   ],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-A-r2",
+   "case_id": "X02",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [
+    "OAP1 4.2.2",
+    "OAP1 4.3"
+   ],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-A-r2",
+   "case_id": "X03",
+   "cited": [],
+   "read": [],
+   "snippet": [],
+   "linked": [
+    "OAP1 4.1.2"
+   ]
+  },
+  {
+   "label": "sonnet-A-r2",
+   "case_id": "X06",
+   "cited": [],
+   "read": [
+    "OAP1 2.3.2"
+   ],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-A-r3",
+   "case_id": "N01",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-A-r3",
+   "case_id": "N02",
+   "cited": [],
+   "read": [
+    "OAP1 4.1.2"
+   ],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-A-r3",
+   "case_id": "N04",
+   "cited": [
+    "OAP1 4.1"
+   ],
+   "read": [],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-A-r3",
+   "case_id": "S01",
+   "cited": [
+    "OAP1 SC11"
+   ],
+   "read": [
+    "OAP1 2.2"
+   ],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-A-r3",
+   "case_id": "S02",
+   "cited": [
+    "OAP1 2.2"
+   ],
+   "read": [
+    "OAP1 SC11"
+   ],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-A-r3",
+   "case_id": "S03",
+   "cited": [
+    "OAP1 4.2.1"
+   ],
+   "read": [
+    "OAP1 2.2",
+    "OAP1 SC11"
+   ],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-A-r3",
+   "case_id": "S05",
+   "cited": [
+    "OAP1 2.3.2"
+   ],
+   "read": [],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-A-r3",
+   "case_id": "S08",
+   "cited": [
+    "OAP1 4.1.2",
+    "OAP1 4.2.2"
+   ],
+   "read": [
+    "OAP1 4.2.1",
+    "OAP1 4.3"
+   ],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-A-r3",
+   "case_id": "S10",
+   "cited": [],
+   "read": [],
+   "snippet": [],
+   "linked": [
+    "OAP1 4.1.2"
+   ]
+  },
+  {
+   "label": "sonnet-A-r3",
+   "case_id": "S11",
+   "cited": [],
+   "read": [],
+   "snippet": [],
+   "linked": [
+    "OAP1 4.1.2"
+   ]
+  },
+  {
+   "label": "sonnet-A-r3",
+   "case_id": "S12",
+   "cited": [
+    "OAP1 4.3"
+   ],
+   "read": [
+    "OAP1 4.1.2",
+    "OAP1 4.2.2"
+   ],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-A-r3",
+   "case_id": "S14",
+   "cited": [
+    "OAP1 4.2.1",
+    "OAP1 4.2.2",
+    "OAP1 4.3"
+   ],
+   "read": [
+    "OAP1 4.1.2"
+   ],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-A-r3",
+   "case_id": "M02",
+   "cited": [],
+   "read": [],
+   "snippet": [],
+   "linked": [
+    "OAP1 4.3"
+   ]
+  },
+  {
+   "label": "sonnet-A-r3",
+   "case_id": "M04",
+   "cited": [],
+   "read": [
+    "OAP1 2.3.2"
+   ],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-A-r3",
+   "case_id": "M06",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-A-r3",
+   "case_id": "M07",
+   "cited": [],
+   "read": [],
+   "snippet": [],
+   "linked": [
+    "OAP1 4.3"
+   ]
+  },
+  {
+   "label": "sonnet-A-r3",
+   "case_id": "M09",
+   "cited": [],
+   "read": [
+    "OAP1 2.3.2"
+   ],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-A-r3",
+   "case_id": "M11",
+   "cited": [],
+   "read": [
+    "OAP1 4.1.2"
+   ],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-A-r3",
+   "case_id": "D01",
+   "cited": [
+    "OAP1 4.1.2",
+    "OAP1 4.3"
+   ],
+   "read": [
+    "OAP1 4.2.2"
+   ],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-A-r3",
+   "case_id": "D02",
+   "cited": [
+    "OAP1 4.1.2",
+    "OAP1 4.2.2"
+   ],
+   "read": [
+    "OAP1 0.1",
+    "OAP1 4.3"
+   ],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-A-r3",
+   "case_id": "D03",
+   "cited": [],
+   "read": [],
+   "snippet": [],
+   "linked": [
+    "OAP1 4.1.2"
+   ]
+  },
+  {
+   "label": "sonnet-A-r3",
+   "case_id": "D04",
+   "cited": [],
+   "read": [
+    "OAP1 4.1.2"
+   ],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-A-r3",
+   "case_id": "D05",
+   "cited": [],
+   "read": [],
+   "snippet": [],
+   "linked": [
+    "OAP1 4.1.2"
+   ]
+  },
+  {
+   "label": "sonnet-A-r3",
+   "case_id": "D06",
+   "cited": [],
+   "read": [
+    "OAP1 4.2.1",
+    "OAP1 4.2.2"
+   ],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-A-r3",
+   "case_id": "D07",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-A-r3",
+   "case_id": "D08",
+   "cited": [],
+   "read": [
+    "OAP1 4.1.2"
+   ],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-A-r3",
+   "case_id": "X01",
+   "cited": [],
+   "read": [],
+   "snippet": [],
+   "linked": [
+    "OAP1 4.3"
+   ]
+  },
+  {
+   "label": "sonnet-A-r3",
+   "case_id": "X02",
+   "cited": [
+    "OAP1 4.1.2",
+    "OAP1 4.2.2"
+   ],
+   "read": [
+    "OAP1 4.3"
+   ],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-A-r3",
+   "case_id": "X03",
+   "cited": [],
+   "read": [],
+   "snippet": [],
+   "linked": [
+    "OAP1 4.1.2"
+   ]
+  },
+  {
+   "label": "sonnet-A-r3",
+   "case_id": "X06",
+   "cited": [],
+   "read": [
+    "OAP1 2.3.2"
+   ],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r1",
+   "case_id": "N01",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [],
+   "snippet": [
+    "OAP1 4.2.1",
+    "OAP1 4.2.2",
+    "OAP1 4.3"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r1",
+   "case_id": "N02",
+   "cited": [],
+   "read": [
+    "OAP1 4.1.1",
+    "OAP1 4.1.2"
+   ],
+   "snippet": [
+    "OAP1 0.1",
+    "OAP1 2.3.2",
+    "OAP1 4.2.1"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r1",
+   "case_id": "N04",
+   "cited": [],
+   "read": [],
+   "snippet": [
+    "OAP1 4.1"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r1",
+   "case_id": "S01",
+   "cited": [
+    "OAP1 SC11"
+   ],
+   "read": [],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r1",
+   "case_id": "S02",
+   "cited": [],
+   "read": [],
+   "snippet": [
+    "OAP1 2.2"
+   ],
+   "linked": [
+    "OAP1 4.3"
+   ]
+  },
+  {
+   "label": "sonnet-B-r1",
+   "case_id": "S03",
+   "cited": [
+    "OAP1 4.2.1"
+   ],
+   "read": [],
+   "snippet": [
+    "OAP1 2.2",
+    "OAP1 4.1",
+    "OAP1 4.2.2"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r1",
+   "case_id": "S04",
+   "cited": [],
+   "read": [],
+   "snippet": [
+    "OAP1 4.1.1"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r1",
+   "case_id": "S06",
+   "cited": [],
+   "read": [],
+   "snippet": [
+    "OAP1 SC6"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r1",
+   "case_id": "S08",
+   "cited": [
+    "OAP1 4.2.2"
+   ],
+   "read": [
+    "OAP1 4.3"
+   ],
+   "snippet": [
+    "OAP1 4.1.1",
+    "OAP1 4.1.2",
+    "OAP1 4.2.1"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r1",
+   "case_id": "S10",
+   "cited": [],
+   "read": [
+    "OAP1 4.1.2"
+   ],
+   "snippet": [
+    "OAP1 4.1",
+    "OAP1 4.1.1"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r1",
+   "case_id": "S11",
+   "cited": [],
+   "read": [
+    "OAP1 4.1.2"
+   ],
+   "snippet": [
+    "OAP1 0.1",
+    "OAP1 4.1"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r1",
+   "case_id": "S12",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [],
+   "snippet": [
+    "OAP1 4.2.1",
+    "OAP1 4.2.2",
+    "OAP1 4.3"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r1",
+   "case_id": "S14",
+   "cited": [
+    "OAP1 4.2.1",
+    "OAP1 4.2.2"
+   ],
+   "read": [],
+   "snippet": [
+    "OAP1 4.1.2",
+    "OAP1 4.3"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r1",
+   "case_id": "M02",
+   "cited": [
+    "OAP1 4.1.1",
+    "OAP1 4.3"
+   ],
+   "read": [],
+   "snippet": [
+    "OAP1 4.1.2",
+    "OAP1 4.2.1"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r1",
+   "case_id": "M06",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [],
+   "snippet": [
+    "OAP1 4.1",
+    "OAP1 4.1.1"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r1",
+   "case_id": "M07",
+   "cited": [
+    "OAP1 4.1.1"
+   ],
+   "read": [
+    "OAP1 4.3"
+   ],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r1",
+   "case_id": "M11",
+   "cited": [],
+   "read": [
+    "OAP1 4.1.2"
+   ],
+   "snippet": [
+    "OAP1 4.2.1",
+    "OAP1 4.2.2",
+    "OAP1 4.3"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r1",
+   "case_id": "D01",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [],
+   "snippet": [
+    "OAP1 4.2.2",
+    "OAP1 4.3"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r1",
+   "case_id": "D02",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [
+    "OAP1 4.3"
+   ],
+   "snippet": [
+    "OAP1 4.2.1",
+    "OAP1 4.2.2"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r1",
+   "case_id": "D03",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [],
+   "snippet": [
+    "OAP1 4.2.1",
+    "OAP1 4.3"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r1",
+   "case_id": "D04",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [],
+   "snippet": [
+    "OAP1 4.2.1",
+    "OAP1 4.2.2"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r1",
+   "case_id": "D05",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [],
+   "snippet": [
+    "OAP1 4.2.1",
+    "OAP1 4.2.2",
+    "OAP1 4.3"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r1",
+   "case_id": "D06",
+   "cited": [],
+   "read": [],
+   "snippet": [
+    "OAP1 4.1.2",
+    "OAP1 4.3"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r1",
+   "case_id": "D07",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r1",
+   "case_id": "D08",
+   "cited": [],
+   "read": [],
+   "snippet": [
+    "OAP1 4.1.2"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r1",
+   "case_id": "X01",
+   "cited": [],
+   "read": [],
+   "snippet": [
+    "OAP1 SC11"
+   ],
+   "linked": [
+    "OAP1 4.1.2"
+   ]
+  },
+  {
+   "label": "sonnet-B-r1",
+   "case_id": "X02",
+   "cited": [],
+   "read": [],
+   "snippet": [
+    "OAP1 4.1.2",
+    "OAP1 4.2.1",
+    "OAP1 4.2.2",
+    "OAP1 4.3"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r1",
+   "case_id": "X03",
+   "cited": [],
+   "read": [],
+   "snippet": [
+    "OAP1 4.1.2",
+    "OAP1 4.2.2"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r1",
+   "case_id": "X05",
+   "cited": [],
+   "read": [],
+   "snippet": [],
+   "linked": [
+    "OAP1 4.1.2"
+   ]
+  },
+  {
+   "label": "sonnet-B-r1",
+   "case_id": "X07",
+   "cited": [],
+   "read": [],
+   "snippet": [
+    "OAP1 SC11"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r1",
+   "case_id": "X08",
+   "cited": [],
+   "read": [],
+   "snippet": [
+    "OAP1 SC11"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r2",
+   "case_id": "N01",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [],
+   "snippet": [
+    "OAP1 4.2.1",
+    "OAP1 4.2.2",
+    "OAP1 4.3"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r2",
+   "case_id": "N02",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [
+    "OAP1 4.1.1"
+   ],
+   "snippet": [
+    "OAP1 0.1",
+    "OAP1 2.3.2",
+    "OAP1 4.2.1"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r2",
+   "case_id": "N04",
+   "cited": [],
+   "read": [],
+   "snippet": [
+    "OAP1 4.1"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r2",
+   "case_id": "S01",
+   "cited": [
+    "OAP1 SC11"
+   ],
+   "read": [],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r2",
+   "case_id": "S02",
+   "cited": [],
+   "read": [],
+   "snippet": [
+    "OAP1 2.2"
+   ],
+   "linked": [
+    "OAP1 4.3"
+   ]
+  },
+  {
+   "label": "sonnet-B-r2",
+   "case_id": "S03",
+   "cited": [
+    "OAP1 4.2.1"
+   ],
+   "read": [],
+   "snippet": [
+    "OAP1 2.2",
+    "OAP1 4.2.2",
+    "OAP1 SC11"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r2",
+   "case_id": "S04",
+   "cited": [],
+   "read": [],
+   "snippet": [
+    "OAP1 4.1.1"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r2",
+   "case_id": "S05",
+   "cited": [],
+   "read": [],
+   "snippet": [
+    "OAP1 2.3.2"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r2",
+   "case_id": "S06",
+   "cited": [],
+   "read": [],
+   "snippet": [
+    "OAP1 SC6"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r2",
+   "case_id": "S07",
+   "cited": [],
+   "read": [],
+   "snippet": [
+    "OAP1 2.3.2"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r2",
+   "case_id": "S08",
+   "cited": [
+    "OAP1 4.2.2"
+   ],
+   "read": [],
+   "snippet": [
+    "OAP1 4.1.1",
+    "OAP1 4.1.2",
+    "OAP1 4.2.1",
+    "OAP1 4.3"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r2",
+   "case_id": "S10",
+   "cited": [],
+   "read": [
+    "OAP1 4.1.2"
+   ],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r2",
+   "case_id": "S11",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [],
+   "snippet": [
+    "OAP1 0.1",
+    "OAP1 4.1",
+    "OAP1 4.2.2"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r2",
+   "case_id": "S12",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [],
+   "snippet": [
+    "OAP1 4.2.1",
+    "OAP1 4.2.2",
+    "OAP1 4.3"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r2",
+   "case_id": "S14",
+   "cited": [
+    "OAP1 4.2.1",
+    "OAP1 4.2.2"
+   ],
+   "read": [],
+   "snippet": [
+    "OAP1 4.1.2",
+    "OAP1 4.3"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r2",
+   "case_id": "M02",
+   "cited": [
+    "OAP1 4.1.1",
+    "OAP1 4.3"
+   ],
+   "read": [],
+   "snippet": [
+    "OAP1 0.1",
+    "OAP1 4.1.2",
+    "OAP1 4.2.1"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r2",
+   "case_id": "M06",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [],
+   "snippet": [
+    "OAP1 4.1.1",
+    "OAP1 4.2.2"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r2",
+   "case_id": "M07",
+   "cited": [
+    "OAP1 4.1.1"
+   ],
+   "read": [
+    "OAP1 4.3"
+   ],
+   "snippet": [
+    "OAP1 4.1",
+    "OAP1 4.1.2",
+    "OAP1 4.2.1"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r2",
+   "case_id": "M08",
+   "cited": [],
+   "read": [],
+   "snippet": [
+    "OAP1 SC6"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r2",
+   "case_id": "M11",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [],
+   "snippet": [
+    "OAP1 4.2.1",
+    "OAP1 4.2.2",
+    "OAP1 4.3"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r2",
+   "case_id": "D01",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [],
+   "snippet": [
+    "OAP1 4.1",
+    "OAP1 4.2.2"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r2",
+   "case_id": "D02",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [
+    "OAP1 4.3"
+   ],
+   "snippet": [
+    "OAP1 4.2.1",
+    "OAP1 4.2.2"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r2",
+   "case_id": "D03",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [],
+   "snippet": [
+    "OAP1 4.2.1",
+    "OAP1 4.3"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r2",
+   "case_id": "D04",
+   "cited": [],
+   "read": [
+    "OAP1 4.1.2"
+   ],
+   "snippet": [
+    "OAP1 0.1",
+    "OAP1 4.2.1",
+    "OAP1 4.2.2"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r2",
+   "case_id": "D05",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [],
+   "snippet": [
+    "OAP1 4.2.1",
+    "OAP1 4.3"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r2",
+   "case_id": "D06",
+   "cited": [],
+   "read": [],
+   "snippet": [
+    "OAP1 4.1.2",
+    "OAP1 4.3"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r2",
+   "case_id": "D07",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r2",
+   "case_id": "D08",
+   "cited": [],
+   "read": [],
+   "snippet": [],
+   "linked": [
+    "OAP1 4.1.2"
+   ]
+  },
+  {
+   "label": "sonnet-B-r2",
+   "case_id": "X01",
+   "cited": [],
+   "read": [],
+   "snippet": [
+    "OAP1 4.2.1"
+   ],
+   "linked": [
+    "OAP1 4.1.2"
+   ]
+  },
+  {
+   "label": "sonnet-B-r2",
+   "case_id": "X02",
+   "cited": [],
+   "read": [],
+   "snippet": [
+    "OAP1 4.1.2",
+    "OAP1 4.2.1",
+    "OAP1 4.2.2",
+    "OAP1 4.3"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r2",
+   "case_id": "X03",
+   "cited": [],
+   "read": [],
+   "snippet": [
+    "OAP1 0.1",
+    "OAP1 4.1.2",
+    "OAP1 4.2.2"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r2",
+   "case_id": "X05",
+   "cited": [],
+   "read": [],
+   "snippet": [],
+   "linked": [
+    "OAP1 4.1.2"
+   ]
+  },
+  {
+   "label": "sonnet-B-r3",
+   "case_id": "N01",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [],
+   "snippet": [
+    "OAP1 4.2.1",
+    "OAP1 4.2.2",
+    "OAP1 4.3"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r3",
+   "case_id": "N02",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [
+    "OAP1 4.1.1"
+   ],
+   "snippet": [
+    "OAP1 0.1",
+    "OAP1 2.3.2",
+    "OAP1 4.1",
+    "OAP1 4.2.1"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r3",
+   "case_id": "N04",
+   "cited": [],
+   "read": [],
+   "snippet": [
+    "OAP1 4.1"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r3",
+   "case_id": "S01",
+   "cited": [
+    "OAP1 SC11"
+   ],
+   "read": [],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r3",
+   "case_id": "S02",
+   "cited": [],
+   "read": [],
+   "snippet": [
+    "OAP1 2.2"
+   ],
+   "linked": [
+    "OAP1 4.3"
+   ]
+  },
+  {
+   "label": "sonnet-B-r3",
+   "case_id": "S03",
+   "cited": [
+    "OAP1 4.2.1"
+   ],
+   "read": [],
+   "snippet": [
+    "OAP1 2.2",
+    "OAP1 4.1",
+    "OAP1 4.2.2"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r3",
+   "case_id": "S04",
+   "cited": [],
+   "read": [],
+   "snippet": [
+    "OAP1 4.1.1"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r3",
+   "case_id": "S05",
+   "cited": [],
+   "read": [],
+   "snippet": [
+    "OAP1 2.3.2"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r3",
+   "case_id": "S06",
+   "cited": [],
+   "read": [],
+   "snippet": [
+    "OAP1 SC6"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r3",
+   "case_id": "S07",
+   "cited": [],
+   "read": [],
+   "snippet": [
+    "OAP1 0.1",
+    "OAP1 2.3.2"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r3",
+   "case_id": "S08",
+   "cited": [
+    "OAP1 4.2.2",
+    "OAP1 4.3"
+   ],
+   "read": [],
+   "snippet": [
+    "OAP1 4.1.1",
+    "OAP1 4.1.2",
+    "OAP1 4.2.1"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r3",
+   "case_id": "S10",
+   "cited": [],
+   "read": [
+    "OAP1 4.1.2"
+   ],
+   "snippet": [
+    "OAP1 4.2.1"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r3",
+   "case_id": "S11",
+   "cited": [],
+   "read": [],
+   "snippet": [
+    "OAP1 0.1",
+    "OAP1 4.1"
+   ],
+   "linked": [
+    "OAP1 4.1.2"
+   ]
+  },
+  {
+   "label": "sonnet-B-r3",
+   "case_id": "S12",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [],
+   "snippet": [
+    "OAP1 4.2.1",
+    "OAP1 4.2.2",
+    "OAP1 4.3"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r3",
+   "case_id": "S14",
+   "cited": [
+    "OAP1 4.2.1",
+    "OAP1 4.2.2"
+   ],
+   "read": [],
+   "snippet": [
+    "OAP1 4.1.2",
+    "OAP1 4.3"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r3",
+   "case_id": "M02",
+   "cited": [
+    "OAP1 4.3"
+   ],
+   "read": [],
+   "snippet": [
+    "OAP1 0.1",
+    "OAP1 4.1.1",
+    "OAP1 4.1.2",
+    "OAP1 4.2.1"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r3",
+   "case_id": "M06",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [],
+   "snippet": [
+    "OAP1 4.1.1",
+    "OAP1 4.2.2"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r3",
+   "case_id": "M07",
+   "cited": [],
+   "read": [
+    "OAP1 4.3"
+   ],
+   "snippet": [
+    "OAP1 4.1.1",
+    "OAP1 4.1.2",
+    "OAP1 4.2.1"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r3",
+   "case_id": "M11",
+   "cited": [],
+   "read": [
+    "OAP1 4.1.2"
+   ],
+   "snippet": [
+    "OAP1 4.2.1",
+    "OAP1 4.2.2",
+    "OAP1 4.3"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r3",
+   "case_id": "D01",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [],
+   "snippet": [
+    "OAP1 4.2.2"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r3",
+   "case_id": "D02",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [
+    "OAP1 4.3"
+   ],
+   "snippet": [
+    "OAP1 4.2.1",
+    "OAP1 4.2.2"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r3",
+   "case_id": "D03",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [],
+   "snippet": [
+    "OAP1 4.2.1",
+    "OAP1 4.3"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r3",
+   "case_id": "D04",
+   "cited": [],
+   "read": [
+    "OAP1 4.1.2"
+   ],
+   "snippet": [
+    "OAP1 4.2.1",
+    "OAP1 4.2.2"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r3",
+   "case_id": "D05",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [],
+   "snippet": [
+    "OAP1 4.2.1",
+    "OAP1 4.2.2",
+    "OAP1 4.3"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r3",
+   "case_id": "D06",
+   "cited": [],
+   "read": [],
+   "snippet": [
+    "OAP1 4.1.2"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r3",
+   "case_id": "D07",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r3",
+   "case_id": "D08",
+   "cited": [],
+   "read": [],
+   "snippet": [],
+   "linked": [
+    "OAP1 4.1.2"
+   ]
+  },
+  {
+   "label": "sonnet-B-r3",
+   "case_id": "X01",
+   "cited": [],
+   "read": [],
+   "snippet": [
+    "OAP1 SC11"
+   ],
+   "linked": [
+    "OAP1 4.1.2"
+   ]
+  },
+  {
+   "label": "sonnet-B-r3",
+   "case_id": "X02",
+   "cited": [],
+   "read": [],
+   "snippet": [
+    "OAP1 4.1.2",
+    "OAP1 4.2.1",
+    "OAP1 4.2.2",
+    "OAP1 4.3"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r3",
+   "case_id": "X03",
+   "cited": [],
+   "read": [],
+   "snippet": [
+    "OAP1 0.1",
+    "OAP1 4.1.2",
+    "OAP1 4.2.2"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-r3",
+   "case_id": "X05",
+   "cited": [],
+   "read": [],
+   "snippet": [],
+   "linked": [
+    "OAP1 4.1.2"
+   ]
+  },
+  {
+   "label": "sonnet-B-r3",
+   "case_id": "X06",
+   "cited": [],
+   "read": [],
+   "snippet": [
+    "OAP1 2.3.2"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-sib-r1",
+   "case_id": "S01",
+   "cited": [
+    "OAP1 SC11"
+   ],
+   "read": [],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-sib-r1",
+   "case_id": "S02",
+   "cited": [],
+   "read": [],
+   "snippet": [
+    "OAP1 2.2"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-sib-r1",
+   "case_id": "S03",
+   "cited": [
+    "OAP1 4.2.1"
+   ],
+   "read": [
+    "OAP1 4.2.2"
+   ],
+   "snippet": [
+    "OAP1 SC6"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-sib-r1",
+   "case_id": "S06",
+   "cited": [],
+   "read": [],
+   "snippet": [
+    "OAP1 SC6"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-sib-r1",
+   "case_id": "S08",
+   "cited": [
+    "OAP1 4.2.2"
+   ],
+   "read": [
+    "OAP1 4.1",
+    "OAP1 4.2.1",
+    "OAP1 4.3"
+   ],
+   "snippet": [
+    "OAP1 4.1.1",
+    "OAP1 4.1.2"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-sib-r1",
+   "case_id": "S10",
+   "cited": [],
+   "read": [
+    "OAP1 4.1.1",
+    "OAP1 4.1.2"
+   ],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-sib-r1",
+   "case_id": "S11",
+   "cited": [],
+   "read": [],
+   "snippet": [
+    "OAP1 4.1"
+   ],
+   "linked": [
+    "OAP1 4.1.2"
+   ]
+  },
+  {
+   "label": "sonnet-B-sib-r1",
+   "case_id": "S12",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [],
+   "snippet": [
+    "OAP1 4.2.1",
+    "OAP1 4.2.2",
+    "OAP1 4.3"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-sib-r1",
+   "case_id": "S14",
+   "cited": [
+    "OAP1 4.2.1",
+    "OAP1 4.2.2"
+   ],
+   "read": [],
+   "snippet": [
+    "OAP1 4.1.2",
+    "OAP1 4.3"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-sib-r1",
+   "case_id": "M02",
+   "cited": [
+    "OAP1 4.1",
+    "OAP1 4.3"
+   ],
+   "read": [],
+   "snippet": [
+    "OAP1 4.1.1",
+    "OAP1 4.1.2",
+    "OAP1 4.2.1"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-sib-r1",
+   "case_id": "M06",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [],
+   "snippet": [
+    "OAP1 4.1",
+    "OAP1 4.1.1",
+    "OAP1 4.2.2"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-sib-r1",
+   "case_id": "M07",
+   "cited": [],
+   "read": [
+    "OAP1 4.3"
+   ],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-sib-r1",
+   "case_id": "M08",
+   "cited": [],
+   "read": [],
+   "snippet": [
+    "OAP1 SC6"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-sib-r1",
+   "case_id": "M11",
+   "cited": [],
+   "read": [],
+   "snippet": [
+    "OAP1 4.1.1",
+    "OAP1 4.1.2",
+    "OAP1 4.2.1",
+    "OAP1 4.2.2",
+    "OAP1 4.3"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-sib-r1",
+   "case_id": "D01",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [
+    "OAP1 4.1.1"
+   ],
+   "snippet": [
+    "OAP1 4.3"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-sib-r1",
+   "case_id": "D02",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [
+    "OAP1 4.1.1"
+   ],
+   "snippet": [
+    "OAP1 4.2.1",
+    "OAP1 4.2.2",
+    "OAP1 4.3"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-sib-r1",
+   "case_id": "D03",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [
+    "OAP1 4.1.1"
+   ],
+   "snippet": [
+    "OAP1 4.2.1",
+    "OAP1 4.3"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-sib-r1",
+   "case_id": "D04",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [
+    "OAP1 4.1.1"
+   ],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-sib-r1",
+   "case_id": "D05",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [
+    "OAP1 4.1.1"
+   ],
+   "snippet": [
+    "OAP1 4.2.1",
+    "OAP1 4.3"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-sib-r1",
+   "case_id": "D06",
+   "cited": [],
+   "read": [],
+   "snippet": [
+    "OAP1 4.1.2",
+    "OAP1 4.2.2",
+    "OAP1 4.3"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-sib-r1",
+   "case_id": "D07",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [
+    "OAP1 4.1.1"
+   ],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-sib-r1",
+   "case_id": "D08",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [
+    "OAP1 4.1.1"
+   ],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-sib-r1",
+   "case_id": "X01",
+   "cited": [],
+   "read": [],
+   "snippet": [],
+   "linked": [
+    "OAP1 4.1.2"
+   ]
+  },
+  {
+   "label": "sonnet-B-sib-r1",
+   "case_id": "X02",
+   "cited": [],
+   "read": [],
+   "snippet": [
+    "OAP1 4.1.2",
+    "OAP1 4.2.1",
+    "OAP1 4.2.2",
+    "OAP1 4.3"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-sib-r1",
+   "case_id": "X03",
+   "cited": [],
+   "read": [],
+   "snippet": [
+    "OAP1 0.1",
+    "OAP1 4.1.2",
+    "OAP1 4.2.2"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-sib-r1",
+   "case_id": "X07",
+   "cited": [],
+   "read": [],
+   "snippet": [
+    "OAP1 SC11"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-sib-r2",
+   "case_id": "S01",
+   "cited": [
+    "OAP1 SC11"
+   ],
+   "read": [],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-sib-r2",
+   "case_id": "S02",
+   "cited": [],
+   "read": [],
+   "snippet": [
+    "OAP1 2.2"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-sib-r2",
+   "case_id": "S03",
+   "cited": [
+    "OAP1 4.2.1"
+   ],
+   "read": [
+    "OAP1 4.2.2"
+   ],
+   "snippet": [
+    "OAP1 2.2"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-sib-r2",
+   "case_id": "S06",
+   "cited": [],
+   "read": [],
+   "snippet": [
+    "OAP1 SC6"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-sib-r2",
+   "case_id": "S08",
+   "cited": [
+    "OAP1 4.2.2"
+   ],
+   "read": [
+    "OAP1 4.1",
+    "OAP1 4.2.1",
+    "OAP1 4.3"
+   ],
+   "snippet": [
+    "OAP1 4.1.1",
+    "OAP1 4.1.2"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-sib-r2",
+   "case_id": "S10",
+   "cited": [],
+   "read": [
+    "OAP1 4.1.1",
+    "OAP1 4.1.2"
+   ],
+   "snippet": [
+    "OAP1 4.2.1"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-sib-r2",
+   "case_id": "S11",
+   "cited": [],
+   "read": [],
+   "snippet": [],
+   "linked": [
+    "OAP1 4.1.2"
+   ]
+  },
+  {
+   "label": "sonnet-B-sib-r2",
+   "case_id": "S12",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [
+    "OAP1 4.1.1"
+   ],
+   "snippet": [
+    "OAP1 4.2.1",
+    "OAP1 4.2.2",
+    "OAP1 4.3"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-sib-r2",
+   "case_id": "S14",
+   "cited": [
+    "OAP1 4.2.1",
+    "OAP1 4.2.2"
+   ],
+   "read": [],
+   "snippet": [
+    "OAP1 4.1.1",
+    "OAP1 4.1.2",
+    "OAP1 4.3"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-sib-r2",
+   "case_id": "M02",
+   "cited": [
+    "OAP1 4.1.1",
+    "OAP1 4.3"
+   ],
+   "read": [
+    "OAP1 4.1",
+    "OAP1 4.1.2"
+   ],
+   "snippet": [
+    "OAP1 4.2.1"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-sib-r2",
+   "case_id": "M06",
+   "cited": [
+    "OAP1 4.1.1",
+    "OAP1 4.1.2"
+   ],
+   "read": [],
+   "snippet": [
+    "OAP1 4.2.2"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-sib-r2",
+   "case_id": "M07",
+   "cited": [],
+   "read": [
+    "OAP1 4.3"
+   ],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-sib-r2",
+   "case_id": "M11",
+   "cited": [],
+   "read": [
+    "OAP1 4.1.1",
+    "OAP1 4.1.2"
+   ],
+   "snippet": [
+    "OAP1 4.2.1",
+    "OAP1 4.2.2",
+    "OAP1 4.3"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-sib-r2",
+   "case_id": "D01",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [
+    "OAP1 4.1.1"
+   ],
+   "snippet": [
+    "OAP1 4.2.1",
+    "OAP1 4.2.2",
+    "OAP1 4.3"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-sib-r2",
+   "case_id": "D02",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [
+    "OAP1 4.1",
+    "OAP1 4.1.1",
+    "OAP1 4.3"
+   ],
+   "snippet": [
+    "OAP1 4.2.1",
+    "OAP1 4.2.2"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-sib-r2",
+   "case_id": "D03",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [
+    "OAP1 4.1.1"
+   ],
+   "snippet": [
+    "OAP1 4.2.1",
+    "OAP1 4.3"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-sib-r2",
+   "case_id": "D04",
+   "cited": [],
+   "read": [],
+   "snippet": [
+    "OAP1 0.1",
+    "OAP1 4.1.2",
+    "OAP1 4.2.1",
+    "OAP1 4.2.2"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-sib-r2",
+   "case_id": "D05",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [
+    "OAP1 4.1.1"
+   ],
+   "snippet": [
+    "OAP1 4.2.1",
+    "OAP1 4.3"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-sib-r2",
+   "case_id": "D06",
+   "cited": [],
+   "read": [],
+   "snippet": [
+    "OAP1 4.1.2",
+    "OAP1 4.2.1",
+    "OAP1 4.2.2"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-sib-r2",
+   "case_id": "D07",
+   "cited": [],
+   "read": [],
+   "snippet": [],
+   "linked": [
+    "OAP1 4.1.2"
+   ]
+  },
+  {
+   "label": "sonnet-B-sib-r2",
+   "case_id": "D08",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [
+    "OAP1 4.1.1"
+   ],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-sib-r2",
+   "case_id": "X01",
+   "cited": [],
+   "read": [],
+   "snippet": [
+    "OAP1 4.2.1"
+   ],
+   "linked": [
+    "OAP1 4.1.2"
+   ]
+  },
+  {
+   "label": "sonnet-B-sib-r2",
+   "case_id": "X02",
+   "cited": [],
+   "read": [],
+   "snippet": [
+    "OAP1 4.1.2",
+    "OAP1 4.2.1",
+    "OAP1 4.2.2",
+    "OAP1 4.3"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-sib-r2",
+   "case_id": "X03",
+   "cited": [],
+   "read": [],
+   "snippet": [
+    "OAP1 0.1",
+    "OAP1 4.1.2",
+    "OAP1 4.2.2"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-sib-r2",
+   "case_id": "X05",
+   "cited": [],
+   "read": [],
+   "snippet": [],
+   "linked": [
+    "OAP1 4.1.2"
+   ]
+  },
+  {
+   "label": "sonnet-B-sib-r2",
+   "case_id": "X07",
+   "cited": [],
+   "read": [],
+   "snippet": [
+    "OAP1 SC11"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-sib-r3",
+   "case_id": "S01",
+   "cited": [
+    "OAP1 SC11"
+   ],
+   "read": [],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-sib-r3",
+   "case_id": "S02",
+   "cited": [],
+   "read": [],
+   "snippet": [
+    "OAP1 2.2"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-sib-r3",
+   "case_id": "S03",
+   "cited": [
+    "OAP1 4.2.1"
+   ],
+   "read": [
+    "OAP1 4.2.2"
+   ],
+   "snippet": [
+    "OAP1 2.2",
+    "OAP1 4.1"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-sib-r3",
+   "case_id": "S06",
+   "cited": [],
+   "read": [],
+   "snippet": [
+    "OAP1 SC6"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-sib-r3",
+   "case_id": "S08",
+   "cited": [
+    "OAP1 4.1.2",
+    "OAP1 4.2.2"
+   ],
+   "read": [
+    "OAP1 4.1.1",
+    "OAP1 4.2.1"
+   ],
+   "snippet": [
+    "OAP1 4.3"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-sib-r3",
+   "case_id": "S10",
+   "cited": [],
+   "read": [
+    "OAP1 4.1.1",
+    "OAP1 4.1.2"
+   ],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-sib-r3",
+   "case_id": "S11",
+   "cited": [],
+   "read": [],
+   "snippet": [
+    "OAP1 4.1"
+   ],
+   "linked": [
+    "OAP1 4.1.2"
+   ]
+  },
+  {
+   "label": "sonnet-B-sib-r3",
+   "case_id": "S12",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [
+    "OAP1 4.1.1"
+   ],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-sib-r3",
+   "case_id": "S14",
+   "cited": [
+    "OAP1 4.2.1",
+    "OAP1 4.2.2"
+   ],
+   "read": [],
+   "snippet": [
+    "OAP1 4.1.2",
+    "OAP1 4.3"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-sib-r3",
+   "case_id": "M02",
+   "cited": [
+    "OAP1 4.1",
+    "OAP1 4.3"
+   ],
+   "read": [],
+   "snippet": [
+    "OAP1 4.1.2"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-sib-r3",
+   "case_id": "M06",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [
+    "OAP1 4.1.1"
+   ],
+   "snippet": [
+    "OAP1 4.2.2"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-sib-r3",
+   "case_id": "M07",
+   "cited": [
+    "OAP1 4.3"
+   ],
+   "read": [],
+   "snippet": [
+    "OAP1 4.1"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-sib-r3",
+   "case_id": "M08",
+   "cited": [],
+   "read": [],
+   "snippet": [
+    "OAP1 SC6"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-sib-r3",
+   "case_id": "M11",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [
+    "OAP1 4.1.1"
+   ],
+   "snippet": [
+    "OAP1 2.3.2",
+    "OAP1 4.2.1",
+    "OAP1 4.2.2",
+    "OAP1 4.3"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-sib-r3",
+   "case_id": "D01",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [
+    "OAP1 4.1.1"
+   ],
+   "snippet": [
+    "OAP1 4.2.1",
+    "OAP1 4.2.2",
+    "OAP1 4.3"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-sib-r3",
+   "case_id": "D02",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [
+    "OAP1 4.1.1"
+   ],
+   "snippet": [
+    "OAP1 4.2.1",
+    "OAP1 4.2.2",
+    "OAP1 4.3"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-sib-r3",
+   "case_id": "D03",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [
+    "OAP1 4.1.1"
+   ],
+   "snippet": [
+    "OAP1 4.2.1",
+    "OAP1 4.3"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-sib-r3",
+   "case_id": "D04",
+   "cited": [],
+   "read": [
+    "OAP1 4.1.1",
+    "OAP1 4.1.2"
+   ],
+   "snippet": [
+    "OAP1 4.2.1",
+    "OAP1 4.2.2"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-sib-r3",
+   "case_id": "D05",
+   "cited": [],
+   "read": [],
+   "snippet": [
+    "OAP1 4.1.2",
+    "OAP1 4.2.1",
+    "OAP1 4.3"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-sib-r3",
+   "case_id": "D06",
+   "cited": [],
+   "read": [],
+   "snippet": [
+    "OAP1 4.1.2",
+    "OAP1 4.2.1",
+    "OAP1 4.3"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-sib-r3",
+   "case_id": "D07",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-sib-r3",
+   "case_id": "D08",
+   "cited": [
+    "OAP1 4.1.2"
+   ],
+   "read": [
+    "OAP1 4.1.1"
+   ],
+   "snippet": [],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-sib-r3",
+   "case_id": "X01",
+   "cited": [],
+   "read": [],
+   "snippet": [
+    "OAP1 4.3",
+    "OAP1 SC11"
+   ],
+   "linked": [
+    "OAP1 4.1.2"
+   ]
+  },
+  {
+   "label": "sonnet-B-sib-r3",
+   "case_id": "X02",
+   "cited": [],
+   "read": [],
+   "snippet": [
+    "OAP1 4.1.2",
+    "OAP1 4.2.1",
+    "OAP1 4.2.2",
+    "OAP1 4.3"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-sib-r3",
+   "case_id": "X03",
+   "cited": [],
+   "read": [],
+   "snippet": [
+    "OAP1 0.1",
+    "OAP1 4.1.2",
+    "OAP1 4.2.2"
+   ],
+   "linked": []
+  },
+  {
+   "label": "sonnet-B-sib-r3",
+   "case_id": "X07",
+   "cited": [],
+   "read": [],
+   "snippet": [
+    "OAP1 0.1",
+    "OAP1 SC11"
+   ],
+   "linked": []
+  }
+ ]
+}

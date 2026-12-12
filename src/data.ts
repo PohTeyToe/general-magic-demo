@@ -8,13 +8,14 @@ import costs from '../data/costs.json'
 import gate from '../data/gate.json'
 import findings from '../data/findings.json'
 import blog from '../data/blog_quotes.json'
+import ruleChange from '../data/rule_change.json'
 
-export type Outcome = 'right' | 'wrong' | 'confidently wrong' | 'declined' | 'error' | 'unjudged'
-export type CaseType = 'single' | 'multi' | 'dated' | 'decline'
+export type Outcome = 'right' | 'wrong' | 'wrong in substance' | 'declined' | 'error' | 'unjudged'
+export type CaseType = 'single' | 'multi' | 'dated' | 'decline' | 'nearmiss'
 
 export interface Case {
   id: string; type: CaseType; expect: 'answer' | 'decline'; question: string; key: string
-  required: string[][]; must: string[]; rule?: string; mock?: boolean
+  required: string[][]; must: string[]; rule?: string; mock?: boolean; added?: string
 }
 export interface Citation {
   section_id: string; resolved: string | null; quote: string; found: boolean; span: [number, number] | null
@@ -33,7 +34,7 @@ export const cases = casesFile.cases as Case[]
 export const caseById = Object.fromEntries(cases.map((c) => [c.id, c]))
 // outcome and cited sections for every run and question (small); full per-run results load on demand
 export const outcomes = outcomesFile as unknown as Record<string, Record<string, { o: Outcome; cited: string[] }>>
-export { headline, editionDiff, costs, gate, findings, blog }
+export { headline, editionDiff, costs, gate, findings, blog, ruleChange }
 export const judgeAgreement = headline.judge.agreement
 export const judgeModel = headline.judge.model
 
@@ -56,11 +57,13 @@ export function loadResult(label: string): Promise<RunResult> {
   return (resultLoaders[`../data/results/${label}.json`] as () => Promise<RunResult>)()
 }
 
-// traces are large, so each run loads only when it is opened
+// traces are large, so each run loads only when it is opened. Questions added after the first runs sit in
+// <label>.added.json next to <label>.json.
 const traceLoaders = import.meta.glob('../data/traces/*.json', { import: 'default' })
-export function loadTrace(label: string): Promise<Trace> {
-  const key = `../data/traces/${label}.json`
-  return (traceLoaders[key] as () => Promise<Trace>)()
+export async function loadTrace(label: string): Promise<Trace> {
+  const load = (k: string) => traceLoaders[`../data/traces/${k}.json`] as (() => Promise<Trace>) | undefined
+  const [main, added] = await Promise.all([load(label)!(), load(`${label}.added`)?.()])
+  return added ? { ...main, cases: [...main.cases, ...added.cases] } : main
 }
 export interface Step { tool: string; args: Record<string, string>; returned?: string[] | null; injected?: string; error?: boolean; links?: string[]; t_ms?: number }
 export interface TraceCase {
@@ -93,10 +96,10 @@ export function runName(label: string) {
 }
 
 export const outcomeClass: Record<Outcome, string> = {
-  right: 'right', wrong: 'wrong', 'confidently wrong': 'cw', declined: 'dec', error: 'dec', unjudged: 'dec',
+  right: 'right', wrong: 'wrong', 'wrong in substance': 'cw', declined: 'dec', error: 'dec', unjudged: 'dec',
 }
 export function outcomeText(o: Outcome, type: CaseType) {
-  if (o === 'right' && type === 'decline') return 'declined, and right to'
+  if (o === 'right' && isDeclineType(type)) return 'declined, and right to'
   if (o === 'wrong') return 'wrong: a code check failed'
   return o
 }
@@ -105,5 +108,8 @@ export const TYPE_TEXT: Record<CaseType, [string, string]> = {
   single: ['One document', 'the answer sits in one form'],
   multi: ['Two or more pieces', 'an endorsement or guidance changes the base answer'],
   dated: ['Depends on dates', 'the July 1, 2026 change and what the client signed'],
-  decline: ['Not in public documents', 'carrier rules or the client’s own papers; made up on purpose'],
+  decline: ['Carrier questions', 'made up on purpose; each says “this carrier”, so the right decline is easy'],
+  nearmiss: ['Near misses', 'added after the first runs: the documents talk around the answer, which sits in a regulation or form outside the set'],
 }
+export const isDeclineType = (t: CaseType) => t === 'decline' || t === 'nearmiss'
+export const REPO = 'https://github.com/PohTeyToe/general-magic-demo'
