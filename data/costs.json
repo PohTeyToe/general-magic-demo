@@ -1,0 +1,47 @@
+{
+ "opus-B": {
+  "runs": 1,
+  "answers": 41,
+  "right": 37,
+  "cost_usd_total": 3.93,
+  "cost_per_answer": 0.0959,
+  "cost_per_right": 0.1063,
+  "latency_s_median": 14.0,
+  "latency_s_p90": 20.8,
+  "input_tokens_per_answer": 23008,
+  "output_tokens_per_answer": 1818,
+  "cache_read_share": 0.696,
+  "model_turns_per_answer": 8.3,
+  "tool_calls_per_answer": 6.3
+ },
+ "sonnet-A": {
+  "runs": 3,
+  "answers": 123,
+  "right": 79,
+  "cost_usd_total": 1.7,
+  "cost_per_answer": 0.0138,
+  "cost_per_right": 0.0215,
+  "latency_s_median": 4.6,
+  "latency_s_p90": 8.8,
+  "input_tokens_per_answer": 3766,
+  "output_tokens_per_answer": 771,
+  "cache_read_share": 0.763,
+  "model_turns_per_answer": 2,
+  "tool_calls_per_answer": 0
+ },
+ "sonnet-B": {
+  "runs": 3,
+  "answers": 123,
+  "right": 116,
+  "cost_usd_total": 4.18,
+  "cost_per_answer": 0.034,
+  "cost_per_right": 0.036,
+  "latency_s_median": 7.1,
+  "latency_s_p90": 11.3,
+  "input_tokens_per_answer": 19127,
+  "output_tokens_per_answer": 1115,
+  "cache_read_share": 0.726,
+  "model_turns_per_answer": 7.6,
+  "tool_calls_per_answer": 5.6
+ }
+}

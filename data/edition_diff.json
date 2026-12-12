@@ -1,0 +1,288 @@
+{
+ "from": {
+  "edition": "OAP 1, approved for use on or after July 1, 2025",
+  "file": "https://www.fsrao.ca/media/14931/download",
+  "found_via": "FSRA page as archived by the Wayback Machine on 2026-01-26; PDF still served by FSRA"
+ },
+ "to": {
+  "edition": "OAP 1-EN.5 (07-2026), last updated 2026-07-30",
+  "file": "https://www.fsrao.ca/media/28946/download"
+ },
+ "note": "The July 2026 printing before FSRA's July 30 edit to section 4.2.1 was not found, so this diff covers the July 1, 2026 accident benefits change and the July 30 edit together.",
+ "sections_compared": 121,
+ "changed": [
+  {
+   "section_id": "OAP1 0.1",
+   "old_number": "0.1",
+   "title": "What Insurance is Required by Law",
+   "old_hash": "5af79b329ca0",
+   "new_hash": "bab1d42f5c45",
+   "status": "changed",
+   "words_changed": 124,
+   "edits": [
+    {
+     "op": "insert",
+     "old": "",
+     "new": "medical, rehabilitation and attendant care"
+    },
+    {
+     "op": "delete",
+     "old": "These benefits may include:",
+     "new": ""
+    },
+    {
+     "op": "delete",
+     "old": "• supplementary medical care, rehabilitation and attendant care; • a tax-free income benefit for wage earners or self-employed; • an allowance to those who have no income from employment; • an allowance when a caregiver is injured; and • funeral expenses and death benefits when a person dies in an accident.",
+     "new": ""
+    },
+    {
+     "op": "insert",
+     "old": "",
+     "new": "including, • supplementary medical care, rehabilitation and attendant care benefits; • a tax-free income benefit"
+    },
+    {
+     "op": "replace",
+     "old": "example, you may buy additional coverage",
+     "new": "wage earners or self-employed; • an allowance"
+    },
+    {
+     "op": "replace",
+     "old": "increase the standard level of accident benefits.",
+     "new": "those who have no income from employment; • an allowance when a caregiver is injured; and • funeral expenses and death benefits when a person dies in an accident."
+    }
+   ]
+  },
+  {
+   "section_id": "OAP1 2.2",
+   "old_number": "2.2",
+   "title": "Extending Your Insurance to Other Automobiles",
+   "old_hash": "36607d1c63ee",
+   "new_hash": "45ec855d7b92",
+   "status": "changed",
+   "words_changed": 32,
+   "edits": [
+    {
+     "op": "insert",
+     "old": "",
+     "new": "Newly Acquired Auto (Replacement Auto)"
+    },
+    {
+     "op": "delete",
+     "old": "Newly Acquired Auto",
+     "new": ""
+    },
+    {
+     "op": "delete",
+     "old": "(Replacement Auto)",
+     "new": ""
+    },
+    {
+     "op": "insert",
+     "old": "",
+     "new": "Yes Yes (Conditions Apply)"
+    },
+    {
+     "op": "replace",
+     "old": "(Conditions Apply)",
+     "new": "(ConditionsApply)"
+    },
+    {
+     "op": "insert",
+     "old": "",
+     "new": "Yes No"
+    },
+    {
+     "op": "replace",
+     "old": "Owned Trailer",
+     "new": "OwnedTrailer"
+    },
+    {
+     "op": "insert",
+     "old": "",
+     "new": "not described)"
+    },
+    {
+     "op": "delete",
+     "old": "not described)",
+     "new": ""
+    },
+    {
+     "op": "delete",
+     "old": "Yes Yes (Conditions Apply) Yes No",
+     "new": ""
+    }
+   ]
+  },
+  {
+   "section_id": "OAP1 2.3.2",
+   "old_number": "2.3.2",
+   "title": "Under More Than One Policy",
+   "old_hash": "eb86dfd9610c",
+   "new_hash": "fb3e5b427db2",
+   "status": "changed",
+   "words_changed": 3,
+   "edits": [
+    {
+     "op": "replace",
+     "old": "=2",
+     "new": "= 2"
+    }
+   ]
+  },
+  {
+   "section_id": "OAP1 4.1",
+   "old_number": null,
+   "title": "Accident Benefits – Standard and Optional",
+   "old_hash": null,
+   "new_hash": "76351e0d2c2c",
+   "status": "added",
+   "words_changed": 0,
+   "edits": []
+  },
+  {
+   "section_id": "OAP1 4.1",
+   "old_number": "4.1",
+   "title": "Who is Covered",
+   "old_hash": "014ba8d56422",
+   "new_hash": null,
+   "status": "removed",
+   "words_changed": 0,
+   "edits": []
+  },
+  {
+   "section_id": "OAP1 4.1.1",
+   "old_number": null,
+   "title": "Standard Accident Benefits",
+   "old_hash": null,
+   "new_hash": "2c70ce5ebff9",
+   "status": "added",
+   "words_changed": 0,
+   "edits": []
+  },
+  {
+   "section_id": "OAP1 4.1.2",
+   "old_number": null,
+   "title": "Optional Benefits",
+   "old_hash": null,
+   "new_hash": "dc88c31cb350",
+   "status": "added",
+   "words_changed": 0,
+   "edits": []
+  },
+  {
+   "section_id": "OAP1 4.2",
+   "old_number": "4.2",
+   "title": "Types and Benefits",
+   "old_hash": "086fda4f79ca",
+   "new_hash": null,
+   "status": "removed",
+   "words_changed": 0,
+   "edits": []
+  },
+  {
+   "section_id": "OAP1 4.2.1",
+   "old_number": "4.3.1",
+   "title": "Applying for Benefits - Procedures and Time Limits",
+   "old_hash": "1cc0982734be",
+   "new_hash": "f4917f64b8c7",
+   "status": "renumbered and changed",
+   "words_changed": 118,
+   "edits": [
+    {
+     "op": "delete",
+     "old": "Income Replacement Benefit, Non-Earner Benefit, Caregiver Benefit and Housekeeping and Home Maintenance Benefit within 10 business days of receiving the complete application for those benefits. We must pay the Death Benefit, Funeral Benefit and Payment of Other Expenses within 30 days of receiving the complete application. We must pay the",
+     "new": ""
+    },
+    {
+     "op": "insert",
+     "old": "",
+     "new": "We must pay the Income Replacement Benefit, Non-Earner Benefit, Caregiver Benefit and Housekeeping and Home Maintenance Benefit within 10 business days of receiving the complete application, provided you have purchased these benefits. We must pay the Death Benefit, Funeral Benefit, Lost Educational Expenses Benefit, Expenses of Visitors Benefit, and Damage to Personal Items Benefit within 30 days of receiving the complete application, provided you have purchased these benefits."
+    }
+   ]
+  },
+  {
+   "section_id": "OAP1 4.2.2",
+   "old_number": "4.3.2",
+   "title": "Choosing Which Benefit to Receive",
+   "old_hash": "9734744c9ca2",
+   "new_hash": "8367d7cfe010",
+   "status": "renumbered and changed",
+   "words_changed": 7,
+   "edits": [
+    {
+     "op": "replace",
+     "old": "benefit,",
+     "new": "benefit which you have purchased ,"
+    }
+   ]
+  },
+  {
+   "section_id": "OAP1 4.3",
+   "old_number": "4.4",
+   "title": "Limitations on Your Coverage",
+   "old_hash": "34179ae51c50",
+   "new_hash": "b278b585ae76",
+   "status": "renumbered and changed",
+   "words_changed": 27,
+   "edits": [
+    {
+     "op": "replace",
+     "old": "You",
+     "new": "Even if you have purchased these optional benefits, you"
+    },
+    {
+     "op": "replace",
+     "old": "Benefit",
+     "new": "Benefit,"
+    },
+    {
+     "op": "replace",
+     "old": "Payment",
+     "new": "benefits for lost educational expenses, expenses"
+    },
+    {
+     "op": "replace",
+     "old": "Other Expenses",
+     "new": "visitors, or housekeeping and home maintenance"
+    }
+   ]
+  },
+  {
+   "section_id": "OAP1 SC6",
+   "old_number": "SC6",
+   "title": "Requirements Where Loss or Damage to Automobile",
+   "old_hash": "4b627423bfe0",
+   "new_hash": "b50d5e656d48",
+   "status": "changed",
+   "words_changed": 4,
+   "edits": [
+    {
+     "op": "replace",
+     "old": "(6)",
+     "new": "(6.2)"
+    },
+    {
+     "op": "replace",
+     "old": "non-original",
+     "new": "nonoriginal"
+    }
+   ]
+  },
+  {
+   "section_id": "OAP1 SC11",
+   "old_number": "SC11",
+   "title": "Termination",
+   "old_hash": "2dc964df3a1b",
+   "new_hash": "236293b2a33e",
+   "status": "changed",
+   "words_changed": 2,
+   "edits": [
+    {
+     "op": "replace",
+     "old": ";",
+     "new": "delivered;"
+    }
+   ]
+  }
+ ]
+}

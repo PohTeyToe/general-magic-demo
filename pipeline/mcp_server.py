@@ -14,6 +14,7 @@ from retrieval import Corpus
 corpus = Corpus(os.environ["INDEX"])
 LOG = os.environ.get("TOOL_LOG")
 INJECT = os.environ.get("INJECT", "")
+SIBLINGS = os.environ.get("SIBLINGS") == "1"  # the one change made after runs 1 to 3
 state = {"search": 0, "read": 0}
 T0 = time.time()
 
@@ -24,7 +25,8 @@ TOOLS = [
                     "'Uninsured automobile', 'Direct compensation', 'Family protection', 'Statutory conditions', 'excluded driver', 'other automobiles'.",
      "inputSchema": {"type": "object", "properties": {"query": {"type": "string"}, "coverage": {"type": "string"}}, "required": ["query"]}},
     {"name": "read_section",
-     "description": "Read the full text of one section by id (for example 'OAP1 7.4.4', 'OPCF20 3.2', 'QA Q17'). Also lists the sections that change it, refer to it or explain it.",
+     "description": "Read the full text of one section by id (for example 'OAP1 7.4.4', 'OPCF20 3.2', 'QA Q17'). Also lists the sections that change it, refer to it or explain it"
+                    + (", and returns the other subsections of the same numbered part." if os.environ.get("SIBLINGS") == "1" else "."),
      "inputSchema": {"type": "object", "properties": {"section_id": {"type": "string"}}, "required": ["section_id"]}},
     {"name": "follow_reference",
      "description": "Return the full text of every section linked to this one: endorsements that change it, sections it refers to, and FSRA guidance that explains it.",
@@ -54,7 +56,7 @@ def call(name, args):
         if INJECT == "bad_id" and state["read"] == 1:
             log({"tool": name, "args": args, "injected": "index lookup failed", "error": True})
             return {"error": f"Section id '{sid}' could not be loaded from the index. Check the id with search."}, True
-        r = corpus.read_section(sid)
+        r = corpus.read_section(sid, with_siblings=SIBLINGS)
         if r is None:
             log({"tool": name, "args": args, "error": True, "returned": None})
             return {"error": f"No section with id '{sid}'. Ids look like 'OAP1 7.4.4', 'OPCF20 3.2', 'QA Q17'. Use search to find ids."}, True

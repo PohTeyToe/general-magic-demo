@@ -82,15 +82,29 @@ class Corpus:
                 break
         return res
 
-    def read_section(self, section_id):
+    def siblings(self, s):
+        """Other subsections of the same numbered part (OPCF27 3.2.1 to 3.2.5). Limits are often split across
+        siblings, and an agent that reads some of them misses the rest (the M03 failure in runs 1 to 3)."""
+        if "." not in s["num"]:
+            return []
+        parent = s["num"].rsplit(".", 1)[0]
+        sib = [o for o in self.sections if o["doc"] == s["doc"] and o["id"] != s["id"]
+               and o["num"].rsplit(".", 1)[0] == parent and o["num"].count(".") == s["num"].count(".")]
+        full = sum(len(o["text"]) for o in sib) <= 2500
+        return [{"section_id": o["id"], "title": o["title"], "text": o["text"] if full else o["text"][:240]} for o in sib]
+
+    def read_section(self, section_id, with_siblings=False):
         s = self.by_id.get(section_id.strip())
         if not s:
             return None
-        return {"section_id": s["id"], "document": self.docs[s["doc"]]["title"], "edition": self.docs[s["doc"]]["edition"],
+        out = {"section_id": s["id"], "document": self.docs[s["doc"]]["title"], "edition": self.docs[s["doc"]]["edition"],
                 "title": s["title"], "coverage": s["coverage"], "text": s["text"],
                 "links": [{"other": l["to"] if l["from"] == s["id"] else l["from"],
                            "relation": (l["kind"] if l["from"] == s["id"] else {"changes": "changed by", "refers to": "referred to by", "explains": "explained by"}[l["kind"]])}
                           for l in s["links"]]}
+        if with_siblings:
+            out["same_part"] = self.siblings(s)
+        return out
 
     def follow_reference(self, section_id):
         s = self.by_id.get(section_id.strip())

@@ -34,6 +34,7 @@ SCHEMA = {"type": "object", "properties": {
         "section_id": {"type": "string"}, "quote": {"type": "string"}}, "required": ["section_id", "quote"]}},
     "missing": {"type": "string"}}, "required": ["status", "answer", "citations"]}
 
+SIBLINGS = False  # set by --siblings: read_section also returns the sibling subsections
 TOOLS = ["mcp__docs__search", "mcp__docs__read_section", "mcp__docs__follow_reference"]
 
 
@@ -86,7 +87,8 @@ def run_case(case, design, model, run, corpus, label):
         if log_path.exists():
             log_path.unlink()
         cfg = {"mcpServers": {"docs": {"command": PY, "args": ["-I", str(ROOT / "pipeline" / "mcp_server.py")],
-                                       "env": {"INDEX": str(DATA / "index.json"), "TOOL_LOG": str(log_path), "INJECT": inject}}}}
+                                       "env": {"INDEX": str(DATA / "index.json"), "TOOL_LOG": str(log_path), "INJECT": inject,
+                                               "SIBLINGS": "1" if SIBLINGS else "0"}}}}
         cfg_path = WORK / f"{label}-{cid}.mcp.json"
         cfg_path.write_text(json.dumps(cfg), encoding="utf-8")
         args += ["--mcp-config", str(cfg_path), "--allowedTools", ",".join(TOOLS), "--max-turns", "16"]
@@ -134,13 +136,17 @@ def main():
     ap.add_argument("--run", type=int, required=True)
     ap.add_argument("--only", default="")
     ap.add_argument("--workers", type=int, default=6)
+    ap.add_argument("--siblings", action="store_true", help="the change made after runs 1 to 3")
+    ap.add_argument("--tag", default="")
     a = ap.parse_args()
+    global SIBLINGS
+    SIBLINGS = a.siblings
     cases = json.load(open(DATA / "cases.json", encoding="utf-8"))["cases"]
     if a.only:
         cases = [c for c in cases if c["id"] in a.only.split(",")]
     corpus = Corpus(DATA / "index.json")
     short = "opus" if "opus" in a.model else "sonnet"
-    label = f"{short}-{a.design}-r{a.run}"
+    label = f"{short}-{a.design}{a.tag}-r{a.run}"
     started = datetime.datetime.now().astimezone().isoformat(timespec="seconds")
     with ThreadPoolExecutor(a.workers) as ex:
         recs = list(ex.map(lambda c: run_case(c, a.design, a.model, a.run, corpus, label), cases))
@@ -149,7 +155,7 @@ def main():
            "cli": subprocess.run(["claude", "--version"], capture_output=True, text=True).stdout.strip(),
            "cases_sha256": hashlib.sha256((DATA / "cases.json").read_bytes()).hexdigest(),
            "index_sha256": hashlib.sha256((DATA / "index.json").read_bytes()).hexdigest(),
-           "system_prompt": SYSTEM, "cases": recs}
+           "system_prompt": SYSTEM, "siblings": SIBLINGS, "cases": recs}
     (DATA / "traces").mkdir(exist_ok=True)
     dst = DATA / "traces" / (label + (f"-partial" if a.only else "") + ".json")
     json.dump(out, open(dst, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
