@@ -43,5 +43,20 @@
   "cache_read_share": 0.726,
   "model_turns_per_answer": 7.6,
   "tool_calls_per_answer": 5.6
+ },
+ "sonnet-B-sib": {
+  "runs": 3,
+  "answers": 123,
+  "right": 113,
+  "cost_usd_total": 4.38,
+  "cost_per_answer": 0.0356,
+  "cost_per_right": 0.0387,
+  "latency_s_median": 6.8,
+  "latency_s_p90": 11.9,
+  "input_tokens_per_answer": 18750,
+  "output_tokens_per_answer": 1107,
+  "cache_read_share": 0.695,
+  "model_turns_per_answer": 7.2,
+  "tool_calls_per_answer": 5.2
  }
 }

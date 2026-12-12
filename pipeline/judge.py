@@ -65,11 +65,15 @@ def main():
     a = ap.parse_args()
     WORK.mkdir(parents=True, exist_ok=True)
     cases, by_case = items_to_judge()
-    jobs = [(cases[c], its) for c, its in by_case.items() if its]
+    # verdicts already given are kept; only answers from new runs are judged
+    prev = json.load(open(DATA / "judge.json", encoding="utf-8")) if (DATA / "judge.json").exists() else {"verdicts": [], "cost_usd": 0}
+    done = {(v["label"], v["case_id"]) for v in prev["verdicts"]}
+    jobs = [(cases[c], [i for i in its if (i["label"], i["case_id"]) not in done]) for c, its in by_case.items()]
+    jobs = [j for j in jobs if j[1]]
     with ThreadPoolExecutor(5) as ex:
         res = list(ex.map(lambda j: judge_case(j[0], j[1], a.model), jobs))
-    verdicts = [v for r, _ in res for v in r]
-    cost = sum(c for _, c in res)
+    verdicts = prev["verdicts"] + [v for r, _ in res for v in r]
+    cost = prev["cost_usd"] + sum(c for _, c in res)
     out = {"model": a.model, "system_prompt": SYSTEM, "cost_usd": round(cost, 2), "verdicts": verdicts}
     hl = DATA / "human_labels.json"
     if hl.exists():

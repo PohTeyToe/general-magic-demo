@@ -1,0 +1,17 @@
+{
+ "source": "https://generalmagic.inc/blog/insurance-specific-ai",
+ "title": "Our insurance-specific AI beats the market on accuracy and speed",
+ "authors": "Jai Mansukhani and Parsa Youssefpour",
+ "published": "2026-10-29",
+ "checked": "2026-12-12",
+ "note": "Each quote was checked by code to appear word for word in the page text fetched on 2026-12-12.",
+ "quotes": {
+  "decline_matters": "Knowing when there isn’t enough information to answer is just as important.",
+  "declines_marked_wrong": "If a system declined to answer, it was marked wrong.",
+  "more_documents": "the more documents a question involved, the further ahead our architecture pulled",
+  "bigger_model": "Swapping in a more powerful model barely helped.",
+  "naive_rag": "We built a standard retrieval setup (often called naive RAG) so each model could search the same benchmark set as our pipeline.",
+  "hard_part": "It is finding the right information across many long, detailed insurance documents: rules, exceptions and tables that link to one another.",
+  "rules_change": "small differences in wording change the answer, and rules change often"
+ }
+}

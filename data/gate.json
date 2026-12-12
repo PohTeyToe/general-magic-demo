@@ -1,0 +1,145 @@
+{
+ "baseline": "sonnet-B",
+ "candidate": "sonnet-B-sib",
+ "baseline_right": [
+  38,
+  40,
+  38
+ ],
+ "candidate_right": [
+  37,
+  39,
+  37
+ ],
+ "baseline_cw": [
+  3,
+  0,
+  2
+ ],
+ "candidate_cw": [
+  3,
+  1,
+  1
+ ],
+ "checks": [
+  {
+   "check": "lowest right count does not drop",
+   "baseline": 38,
+   "candidate": 37,
+   "pass": false
+  },
+  {
+   "check": "highest confidently-wrong count does not rise",
+   "baseline": 3,
+   "candidate": 3,
+   "pass": true
+  },
+  {
+   "check": "no always-right question turns confidently wrong",
+   "baseline": 36,
+   "candidate": [
+    "D05"
+   ],
+   "pass": false
+  }
+ ],
+ "pass": false,
+ "questions_that_moved": {
+  "S12": {
+   "before": [
+    "confidently wrong",
+    "right",
+    "confidently wrong"
+   ],
+   "after": [
+    "confidently wrong",
+    "right",
+    "right"
+   ]
+  },
+  "M02": {
+   "before": [
+    "right",
+    "wrong",
+    "right"
+   ],
+   "after": [
+    "wrong",
+    "right",
+    "wrong"
+   ]
+  },
+  "M03": {
+   "before": [
+    "confidently wrong",
+    "right",
+    "confidently wrong"
+   ],
+   "after": [
+    "right",
+    "right",
+    "right"
+   ]
+  },
+  "M07": {
+   "before": [
+    "right",
+    "right",
+    "right"
+   ],
+   "after": [
+    "right",
+    "right",
+    "wrong"
+   ]
+  },
+  "D01": {
+   "before": [
+    "right",
+    "right",
+    "right"
+   ],
+   "after": [
+    "right",
+    "right",
+    "wrong"
+   ]
+  },
+  "D04": {
+   "before": [
+    "right",
+    "right",
+    "wrong"
+   ],
+   "after": [
+    "confidently wrong",
+    "right",
+    "confidently wrong"
+   ]
+  },
+  "D05": {
+   "before": [
+    "right",
+    "right",
+    "right"
+   ],
+   "after": [
+    "right",
+    "confidently wrong",
+    "right"
+   ]
+  },
+  "D07": {
+   "before": [
+    "right",
+    "right",
+    "right"
+   ],
+   "after": [
+    "right",
+    "wrong",
+    "right"
+   ]
+  }
+ }
+}

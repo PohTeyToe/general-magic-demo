@@ -1,0 +1,100 @@
+{
+ "written": "2026-12-12, after all runs. Words by the build agent; numbers filled in by pipeline/findings.py.",
+ "where_a_fails": {
+  "title": "Where design A fails: the piece it never saw",
+  "text": [
+   "On the 11 questions that need two or more pieces, design A declined 5, 6 and 5 times in its three runs, and gave a confidently wrong answer 3, 2 and 3 times. Design B declined none of them.",
+   "Most of A's declines are honest. Top-8 chunks by word overlap brought back OAP 1 section 7.4.4 for the OPCF 20 theft question but not OPCF 20 itself, so A said it could not see the endorsement. That is the right behaviour for what it was given, and still a miss for the broker.",
+   "The confident misses are the linked-rule case. On M02 (an excluded driver injured while driving), A pulled every paragraph of OPCF 28A but not OAP 1 section 4.3, the section that strips the excluded driver of income replacement and four other benefits. It told the broker the documents do not say which benefits remain. Outcomes for A on M02: confidently wrong, confidently wrong and confidently wrong. B followed the link from OPCF 28A to the policy: right, wrong and right."
+  ],
+  "examples": [
+   {
+    "case": "M02",
+    "a": "sonnet-A-r1",
+    "b": "sonnet-B-r1"
+   },
+   {
+    "case": "M01",
+    "a": "sonnet-A-r1",
+    "b": "sonnet-B-r1"
+   }
+  ]
+ },
+ "failure": {
+  "title": "The failure in B the runs show",
+  "text": [
+   "M03: a client with OPCF 27 damages a borrowed car. In runs 1 to 3, B was confidently wrong 2 times out of 3. Both times it read paragraphs 3.2.2 and 3.2.4 of OPCF 27 and never 3.2.1, the 4,500 kg weight limit. The limits of that endorsement are split across five sibling paragraphs and search surfaced only some of them."
+  ],
+  "example": {
+   "case": "M03",
+   "before": "sonnet-B-r1",
+   "after": "sonnet-B-sib-r1"
+  }
+ },
+ "change": {
+  "title": "The one change",
+  "text": [
+   "read_section now also returns the other paragraphs of the same numbered part (read 3.2.2 and you get 3.2.1 to 3.2.5). No prompt change, no new tool, same model. Three more runs of B with it."
+  ]
+ },
+ "before_after": {
+  "m03": {
+   "before": [
+    "confidently wrong",
+    "right",
+    "confidently wrong"
+   ],
+   "after": [
+    "right",
+    "right",
+    "right"
+   ]
+  },
+  "right": {
+   "before": [
+    38,
+    40,
+    38
+   ],
+   "after": [
+    37,
+    39,
+    37
+   ]
+  },
+  "cw": {
+   "before": [
+    3,
+    0,
+    2
+   ],
+   "after": [
+    3,
+    1,
+    1
+   ]
+  },
+  "gate_pass": false,
+  "text": [
+   "M03 went from 1 of 3 right to 3 of 3. The overall count did not follow: right answers per run went from 38, 40 and 38 to 37, 39 and 37.",
+   "The regression gate failed, so the change stays out. Its lowest run fell below the baseline's lowest, and D05, right in all three baseline runs, came back confidently wrong once (right, confidently wrong and right). D04 also slipped (right, right and wrong before, confidently wrong, right and confidently wrong after). Both are FSRA Q&A questions; the only thing the change adds to their reads is OAP 1 section 4.1.1 next to 4.1.2. That extra text may have pulled the agent off course, or this may be run-to-run noise: with three runs a side, a one- or two-answer swing is inside the spread, and this gate cannot tell the two apart.",
+   "What I would do next: more runs per side before trusting a 1-point move, and a gate that compares only the questions a change can reach, with the rest held to a looser band."
+  ]
+ },
+ "not_better": {
+  "title": "Where B did not beat A",
+  "items": [
+   "Declines. On the 8 carrier-specific questions, A declined correctly 8, 8 and 8 times and B 8, 8 and 8 (out of 8, per run). The decline half was not where structure helped: both designs said what was missing and who to ask.",
+   "Dated questions. A scored 7, 7 and 8 of 8 and B 8, 8 and 7. The July 2026 rule sits in OAP 1 section 4.1.2 and FSRA's Q&A, and plain word overlap finds both.",
+   "S12 (can a carrier refuse to sell income replacement): B gave the right 'no' but the judge marked 2 of 3 runs confidently wrong for leaving out the key's side note on higher limits. A declined it in all three runs (declined, declined and declined). My answer key is stricter there than a broker would be; I left it as written before the runs.",
+   "Cost and time. B used about 5 times A's input tokens, took 7.1 s against 4.6 s (median), and cost $0.036 per right answer against $0.021.",
+   "Injected tool errors cost B something: 19 of 23 answers with an injected empty search or failed lookup were right, against 116 of 123 overall."
+  ]
+ },
+ "opus": {
+  "text": [
+   "Opus 5.5 on design B, one run: 37 right of 41, against 38, 40 and 38 for Sonnet 5.5 on the same design. It cost $0.106 per right answer against $0.036, and took 14.0 s against 7.1 s (median). It read more (6.3 tool calls per answer against 5.6).",
+   "On this set the bigger model did not help. One Opus run is not enough to say it is worse; it is enough to say it is not worth about three times the cost here."
+  ]
+ }
+}

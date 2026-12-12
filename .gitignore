@@ -8,4 +8,6 @@ __pycache__/
 .vercel/
 BRIEF.md
 data/index_raw.json
-.run_all.log
+.run_*.log
+.playwright-cli/
+.dev.log

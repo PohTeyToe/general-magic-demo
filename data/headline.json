@@ -446,6 +446,188 @@
      ]
     }
    }
+  },
+  "sonnet-B-sib": {
+   "runs": 3,
+   "per_run": [
+    {
+     "right": 37,
+     "wrong": 1,
+     "confidently wrong": 3,
+     "declined": 0,
+     "error": 0,
+     "unjudged": 0,
+     "label": "sonnet-B-sib-r1"
+    },
+    {
+     "right": 39,
+     "wrong": 1,
+     "confidently wrong": 1,
+     "declined": 0,
+     "error": 0,
+     "unjudged": 0,
+     "label": "sonnet-B-sib-r2"
+    },
+    {
+     "right": 37,
+     "wrong": 3,
+     "confidently wrong": 1,
+     "declined": 0,
+     "error": 0,
+     "unjudged": 0,
+     "label": "sonnet-B-sib-r3"
+    }
+   ],
+   "right": {
+    "mean": 37.7,
+    "min": 37,
+    "max": 39,
+    "runs": [
+     37,
+     39,
+     37
+    ]
+   },
+   "wrong": {
+    "mean": 1.7,
+    "min": 1,
+    "max": 3,
+    "runs": [
+     1,
+     1,
+     3
+    ]
+   },
+   "confidently wrong": {
+    "mean": 1.7,
+    "min": 1,
+    "max": 3,
+    "runs": [
+     3,
+     1,
+     1
+    ]
+   },
+   "declined": {
+    "mean": 0,
+    "min": 0,
+    "max": 0,
+    "runs": [
+     0,
+     0,
+     0
+    ]
+   },
+   "by_type": {
+    "single": {
+     "n": 14,
+     "right": [
+      13,
+      14,
+      14
+     ],
+     "wrong": [
+      0,
+      0,
+      0
+     ],
+     "confidently wrong": [
+      1,
+      0,
+      0
+     ],
+     "declined": [
+      0,
+      0,
+      0
+     ]
+    },
+    "multi": {
+     "n": 11,
+     "right": [
+      9,
+      11,
+      9
+     ],
+     "wrong": [
+      1,
+      0,
+      2
+     ],
+     "confidently wrong": [
+      1,
+      0,
+      0
+     ],
+     "declined": [
+      0,
+      0,
+      0
+     ]
+    },
+    "dated": {
+     "n": 8,
+     "right": [
+      7,
+      6,
+      6
+     ],
+     "wrong": [
+      0,
+      1,
+      1
+     ],
+     "confidently wrong": [
+      1,
+      1,
+      1
+     ],
+     "declined": [
+      0,
+      0,
+      0
+     ]
+    },
+    "decline": {
+     "n": 8,
+     "right": [
+      8,
+      8,
+      8
+     ],
+     "wrong": [
+      0,
+      0,
+      0
+     ],
+     "confidently wrong": [
+      0,
+      0,
+      0
+     ],
+     "declined": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  }
+ },
+ "judge": {
+  "model": "claude-opus-5-5",
+  "verdicts": 308,
+  "agreement": {
+   "labelled": 20,
+   "agree": 19,
+   "disagreements": [
+    {
+     "label": "sonnet-A-r2",
+     "case_id": "S10",
+     "human": "right",
+     "judge": "wrong"
+    }
+   ]
   }
  }
 }

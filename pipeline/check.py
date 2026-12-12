@@ -118,12 +118,22 @@ def main():
         results[d["label"]] = {"model": d["model"], "design": d["design"], "run": d["run"],
                                "cases": [check_record(d["label"], r) for r in d["cases"]]}
     json.dump(results, open(DATA / "results.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    # the site loads one run's results at a time, plus a small map of outcomes and cited sections for every run
+    (DATA / "results").mkdir(exist_ok=True)
+    for label, r in results.items():
+        json.dump(r, open(DATA / "results" / f"{label}.json", "w", encoding="utf-8"), ensure_ascii=False)
+    compact = {label: {c["case_id"]: {"o": c["outcome"], "cited": sorted({x["resolved"] for x in c["checks"]["citations"] if x["resolved"]})}
+                       for c in r["cases"]} for label, r in results.items()}
+    json.dump(compact, open(DATA / "outcomes.json", "w", encoding="utf-8"), ensure_ascii=False)
 
     groups = defaultdict(list)
     for label, r in results.items():
-        groups[f"{'opus' if 'opus' in r['model'] else 'sonnet'}-{r['design']}"].append((label, r))
+        groups[re.sub(r"-r\d+$", "", label)].append((label, r))
     OUTS = ["right", "wrong", "confidently wrong", "declined"]
     head = {"total_cases": len(cases), "by_type": {}, "configs": {}}
+    if (DATA / "judge.json").exists():
+        jf = json.load(open(DATA / "judge.json", encoding="utf-8"))
+        head["judge"] = {"model": jf["model"], "verdicts": len(jf["verdicts"]), "agreement": jf.get("agreement")}
     for g, runs in sorted(groups.items()):
         per_run = []
         for label, r in sorted(runs):

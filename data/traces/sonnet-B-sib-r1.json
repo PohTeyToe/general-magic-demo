@@ -1,0 +1,4866 @@
+{
+ "label": "sonnet-B-sib-r1",
+ "model": "claude-sonnet-5-5",
+ "design": "B",
+ "run": 1,
+ "started": "2026-12-12T08:31:28-05:00",
+ "finished": "2026-12-12T08:32:45-05:00",
+ "cli": "2.1.346 (Claude Code)",
+ "cases_sha256": "e84c76ad8e6043d20d80bebe522394f70fcf496473f0d9ec85a5999b5ddb3077",
+ "index_sha256": "948d2ab4e1815343ed503ed8d935f29ad7d4b9c24ad16c51c19eb182ee431531",
+ "system_prompt": "You answer questions from an Ontario insurance broker. Use only the public documents provided: the OAP 1 Ontario Automobile Policy (Owner's Policy, OAP 1-EN.5 07-2026), the endorsements OPCF 47R, 44R, 20, 27 and 28A, and FSRA's Q&A for insurers on the July 1, 2026 accident benefits changes (updated October 14, 2026). Today is 2026-12-12.\n\nRules:\n- Use no outside knowledge. Every statement in your answer must be supported by a citation.\n- Each citation gives a section_id exactly as shown (for example \"OAP1 7.4.4\", \"OPCF20 3.2\", \"QA Q17\") and a quote copied word for word from that section: one or two sentences, no ellipses, no edits.\n- If the documents do not hold what is needed to answer (for example a carrier's own underwriting rules, appetite or rates, or facts only on the client's own Certificate), set status to \"decline\". In the answer say what is missing, which document would hold it and who could answer, and name that document in \"missing\". Do not guess.\n- Keep the answer short and plain: what the broker needs, with the conditions that change it.",
+ "siblings": true,
+ "cases": [
+  {
+   "case_id": "S01",
+   "inject": null,
+   "prompt_chars": 261,
+   "attempts": 1,
+   "wall_ms": 8300,
+   "output": {
+    "status": "answer",
+    "answer": "The client can cancel at any time by advising the insurer. The refund is worked out on a short rate basis, not pro rata. Short rate means the premium owed includes the insurer's handling costs. The refund is the premium actually paid minus the short rate premium for the expired time. The insurer refunds it as soon as practicable.\n\nSome premium is kept regardless if the client's Certificate of Automobile Insurance sets a minimum premium (a minimum retained premium). That amount is not refunded. The short rate premium for the expired time can never be treated as less than that minimum.\n\nThe documents don't give the actual short rate table or the minimum premium amount. The insurer or the client's Certificate would have those.",
+    "citations": [
+     {
+      "section_id": "OAP1 1.7.1",
+      "quote": "You may cancel your insurance at any time by advising us."
+     },
+     {
+      "section_id": "OAP1 1.7.1",
+      "quote": "If you cancel, we will calculate the premium you owe on a short rate basis. Short rate means that the premium you owe will include our handling costs."
+     },
+     {
+      "section_id": "OAP1 1.7.1",
+      "quote": "There may be a minimum premium set out in your Certificate of Automobile Insurance. This will not be refunded."
+     },
+     {
+      "section_id": "OAP1 SC11",
+      "quote": "(4) Where this contract is terminated by the insured, the insurer shall refund as soon as practicable the excess of premium actually paid by the insured over the short rate premium for the expired time, but in no event shall the short rate premium for the expired time be deemed to be less than any minimum retained premium specified."
+     }
+    ],
+    "missing": "The client's Certificate of Automobile Insurance (any minimum premium) and the insurer's short rate calculation"
+   },
+   "duration_ms": 6030,
+   "num_turns": 6,
+   "cost_usd": 0.0364156,
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 6515,
+    "cache_read_input_tokens": 6051,
+    "output_tokens": 937
+   },
+   "error": null,
+   "steps": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "cancellation refund premium short rate pro rata"
+     },
+     "returned": [
+      "OAP1 1.7.1",
+      "OAP1 1.6.2",
+      "OAP1 SC2",
+      "OAP1 1.7.2",
+      "OPCF44R 18",
+      "OAP1 SC11",
+      "OPCF44R 8",
+      "OAP1 1.6.3"
+     ],
+     "t_ms": 979
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "termination of policy by insured statutory conditions",
+      "coverage": "Statutory conditions"
+     },
+     "returned": [
+      "OAP1 8"
+     ],
+     "t_ms": 1348
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OAP1 1.7.1"
+     },
+     "returned": [
+      "OAP1 1.7.1"
+     ],
+     "links": [],
+     "t_ms": 2105
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OAP1 SC11"
+     },
+     "returned": [
+      "OAP1 SC11"
+     ],
+     "links": [],
+     "t_ms": 2272
+    }
+   ],
+   "tool_calls_seen_by_cli": 4
+  },
+  {
+   "case_id": "S02",
+   "inject": null,
+   "prompt_chars": 334,
+   "attempts": 1,
+   "wall_ms": 6585,
+   "output": {
+    "status": "answer",
+    "answer": "The client has 14 days from delivery to tell the insurer. They must also pay any additional premium required. An additional (not replacement) car is covered only if both of these are true: the insurer insures all the automobiles the client owns, and any claim for the additional car is made against a coverage the insurer provides for all the client's other automobiles. Coverage doesn't extend to a newly acquired automobile if the client is in the business of selling automobiles. The car must also not be covered under any other policy.",
+    "citations": [
+     {
+      "section_id": "OAP1 2.2.1",
+      "quote": "Your newly acquired automobile(s) will be insured as long as you inform us within 14 days from the time of delivery and pay any additional premium required."
+     },
+     {
+      "section_id": "OAP1 2.2.1",
+      "quote": "We will cover an additional automobile as long as:\n• we insure all automobiles you own, and • any claim you make for the additional automobile is made against a coverage we provide for all your other automobiles."
+     },
+     {
+      "section_id": "OAP1 2.2.1",
+      "quote": "Special Condition: Coverage is not extended to a newly acquired automobile if you are in the business of selling automobiles."
+     },
+     {
+      "section_id": "OAP1 2.2.1",
+      "quote": "A newly acquired automobile is an automobile or trailer that you acquire as owner and that is not covered under any other policy."
+     }
+    ]
+   },
+   "duration_ms": 4625,
+   "num_turns": 4,
+   "cost_usd": 0.025068,
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 4379,
+    "cache_read_input_tokens": 5796,
+    "output_tokens": 658
+   },
+   "error": null,
+   "steps": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "newly acquired automobile notify insurer within days additional automobile"
+     },
+     "returned": [
+      "OAP1 2.2.1",
+      "OAP1 2.2",
+      "OPCF44R 1.6",
+      "OPCF28A 2",
+      "OAP1 1.6.1",
+      "OAP1 SC2",
+      "OAP1 SC7",
+      "OAP1 1.4"
+     ],
+     "t_ms": 1100
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OAP1 2.2.1"
+     },
+     "returned": [
+      "OAP1 2.2.1"
+     ],
+     "links": [
+      "OPCF28A 2"
+     ],
+     "t_ms": 1766
+    }
+   ],
+   "tool_calls_seen_by_cli": 2
+  },
+  {
+   "case_id": "S03",
+   "inject": "bad_id",
+   "prompt_chars": 287,
+   "attempts": 1,
+   "wall_ms": 9455,
+   "output": {
+    "status": "answer",
+    "answer": "Notice: your client must tell the insurer within 7 days of the accident, or as soon after that as possible. The insurer then sends an application. Return: the person applying must send back the completed application within 30 days of receiving it. If either time limit is missed for good reason, the client may still be entitled to benefits, but payment may be delayed. The general statutory condition also gives 7 days for notice. If the insured can't give notice within 7 days because of incapacity, they must do it as soon as possible after that.",
+    "citations": [
+     {
+      "section_id": "OAP1 4.2.1",
+      "quote": "Anyone applying for Accident Benefits must tell us within 7 days of the accident or as soon after that as possible."
+     },
+     {
+      "section_id": "OAP1 4.2.1",
+      "quote": "The person applying for the benefits must send us the completed application within 30 days of receiving it."
+     },
+     {
+      "section_id": "OAP1 4.2.1",
+      "quote": "You or other insured persons may still be entitled to benefits if these time limits are not met for good reason, but payment of the benefit may be delayed."
+     },
+     {
+      "section_id": "OAP1 SC7",
+      "quote": "if the insured is unable because of incapacity to give the notice within seven days of the incident, the insured shall comply as soon as possible thereafter."
+     }
+    ]
+   },
+   "duration_ms": 7103,
+   "num_turns": 8,
+   "cost_usd": 0.0452425,
+   "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 8222,
+    "cache_read_input_tokens": 20159,
+    "output_tokens": 995
+   },
+   "error": null,
+   "steps": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "notice of accident to insurer within 7 days application for accident benefits"
+     },
+     "returned": [
+      "OAP1 4.2.1",
+      "OAP1 SC7",
+      "OAP1 5.3.4",
+      "OAP1 1.7.2",
+      "OAP1 SC6",
+      "QA Q34",
+      "OAP1 1.4",
+      "OAP1 5.4.3"
+     ],
+     "t_ms": 984
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "completed application form return within days of receiving",
+      "coverage": "Accident benefits"
+     },
+     "returned": [
+      "OAP1 4.2.1",
+      "QA Q42",
+      "QA Q39",
+      "OPCF47R 0",
+      "OPCF47R 2",
+      "OAP1 4.2.2",
+      "QA Q21",
+      "OPCF47R 3"
+     ],
+     "t_ms": 1370
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OAP1 4.2.1"
+     },
+     "injected": "index lookup failed",
+     "error": true,
+     "t_ms": 2213
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OAP1 SC7"
+     },
+     "returned": [
+      "OAP1 SC7"
+     ],
+     "links": [],
+     "t_ms": 2378
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Applying for Benefits Procedures and Time Limits 30 days return application",
+      "coverage": "Accident benefits"
+     },
+     "returned": [
+      "OAP1 4.2.1",
+      "OAP1 4.2.2",
+      "QA Q17",
+      "OPCF47R 2",
+      "QA Q33",
+      "QA Q21",
+      "QA Q13",
+      "QA Q14"
+     ],
+     "t_ms": 3246
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OAP1 4.2.2"
+     },
+     "returned": [
+      "OAP1 4.2.2"
+     ],
+     "links": [],
+     "t_ms": 4286
+    }
+   ],
+   "tool_calls_seen_by_cli": 6
+  },
+  {
+   "case_id": "S04",
+   "inject": null,
+   "prompt_chars": 277,
+   "attempts": 1,
+   "wall_ms": 7258,
+   "output": {
+    "status": "answer",
+    "answer": "Yes. If the described automobile is stolen and the client has Comprehensive, the policy pays reasonable expenses for a similar rental. If they choose not to rent, it pays reasonable taxi or public transportation costs instead. Coverage starts 72 hours after the theft is reported to the insurer or the police. The maximum is $900, and that cap applies whether they rent or use taxis or public transit. Coverage continues after the policy expires until the car is repaired or replaced, or until money is offered to settle the claim, whichever is sooner. With no OPCF 20 on the policy, these standard limits apply.",
+    "citations": [
+     {
+      "section_id": "OAP1 7.4.4",
+      "quote": "If a described automobile is stolen, and you are protected by the All Perils, Comprehensive, or Specified Perils options, we will pay reasonable expenses for the rental of a similar substitute automobile."
+     },
+     {
+      "section_id": "OAP1 7.4.4",
+      "quote": "We won’t cover these costs until 72 hours after the theft has been reported to us or to the police."
+     },
+     {
+      "section_id": "OAP1 7.4.4",
+      "quote": "The most we will pay in either case for such expenses is $900."
+     },
+     {
+      "section_id": "OAP1 7.4.4",
+      "quote": "If you choose not to rent an automobile, we will pay reasonable expenses incurred for taxis or public transportation."
+     }
+    ]
+   },
+   "duration_ms": 5257,
+   "num_turns": 5,
+   "cost_usd": 0.0318797,
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 5797,
+    "cache_read_input_tokens": 7204,
+    "output_tokens": 762
+   },
+   "error": null,
+   "steps": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "theft of automobile rental expenses comprehensive"
+     },
+     "returned": [
+      "OAP1 7.4.4",
+      "OAP1 7.1.2",
+      "OAP1 7.4.3",
+      "OPCF20 2.3",
+      "OAP1 5.3.3",
+      "OPCF20 2.1",
+      "OAP1 3.3.5",
+      "QA Q15"
+     ],
+     "t_ms": 903
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "transportation replacement rental stolen vehicle 48 hours",
+      "coverage": "Loss or damage"
+     },
+     "returned": [
+      "OAP1 7.4.4",
+      "OPCF20 3.2",
+      "OPCF20 2.1",
+      "OPCF20 2",
+      "OPCF20 3",
+      "OPCF20 2.2",
+      "OPCF20 0",
+      "OPCF20 1"
+     ],
+     "t_ms": 1302
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OAP1 7.4.4"
+     },
+     "returned": [
+      "OAP1 7.4.4"
+     ],
+     "links": [
+      "OPCF20 1",
+      "OPCF20 2.3",
+      "OPCF20 3.2"
+     ],
+     "t_ms": 2050
+    }
+   ],
+   "tool_calls_seen_by_cli": 3
+  },
+  {
+   "case_id": "S05",
+   "inject": null,
+   "prompt_chars": 259,
+   "attempts": 1,
+   "wall_ms": 8572,
+   "output": {
+    "status": "answer",
+    "answer": "The insurer pays up to the liability limit on the Certificate. On top of that limit, it pays the defence and investigation costs, the legal costs the court assesses against the client in a lawsuit it defended, and post-judgment interest on the part of the judgment within the limit. The client owes any judgment amount above the limit, plus interest on that excess. The policy suggests the client may want to hire their own lawyer, at their own cost, if the claim is for more than the limit. The policy's example uses a $500,000 limit, $600,000 awarded and $10,000 in costs. The insurer pays the $10,000 and $500,000, and the client owes $100,000 plus interest on it. The client's actual limit is on their Certificate of Automobile Insurance, which I haven't seen.",
+    "citations": [
+     {
+      "section_id": "OAP1 3.3.1",
+      "quote": "We will pay all legal costs the court assesses against you and other insured persons in the lawsuit we have defended."
+     },
+     {
+      "section_id": "OAP1 3.3.1",
+      "quote": "If there is a judgment against you or other insured persons, we will pay any post-judgment interest owed on that part of the amount the court orders that falls within the liability limits of your policy."
+     },
+     {
+      "section_id": "OAP1 3.3.1",
+      "quote": "If you are sued for more than the limits of your policy, you may wish to hire, at your cost, your own lawyer to protect yourself against the additional risk."
+     },
+     {
+      "section_id": "OAP1 3.3.2",
+      "quote": "We will cover the $10,000 in costs, and $500,000 of the judgment."
+     },
+     {
+      "section_id": "OAP1 3.3.2",
+      "quote": "You will be responsible for the remaining $100,000 of the judgment and any interest owed on that."
+     },
+     {
+      "section_id": "OAP1 3.3.2",
+      "quote": "The limit under your policy is shown on the Certificate of Automobile Insurance."
+     }
+    ]
+   },
+   "duration_ms": 6506,
+   "num_turns": 6,
+   "cost_usd": 0.03915250000000001,
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 7039,
+    "cache_read_input_tokens": 7265,
+    "output_tokens": 990
+   },
+   "error": null,
+   "steps": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "judgment exceeds liability limit defence costs interest",
+      "coverage": "Liability"
+     },
+     "returned": [
+      "OAP1 3.3.2",
+      "OAP1 3.3.1",
+      "OAP1 3.3.4",
+      "OAP1 3.3.3",
+      "OPCF27 3.2.4",
+      "OAP1 3.3.5",
+      "OAP1 3.3",
+      "OPCF27 4.1"
+     ],
+     "t_ms": 1050
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "insurer will pay costs and interest on judgment in addition to limit"
+     },
+     "returned": [
+      "OAP1 3.3.2",
+      "OAP1 3.3.4",
+      "OAP1 3.3.1",
+      "QA Q22",
+      "OAP1 3.3.5",
+      "OAP1 SC3",
+      "OAP1 SC2",
+      "OPCF44R 21"
+     ],
+     "t_ms": 1377
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OAP1 3.3.2"
+     },
+     "returned": [
+      "OAP1 3.3.2"
+     ],
+     "links": [
+      "OPCF27 3.2.3"
+     ],
+     "t_ms": 2372
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OAP1 3.3.1"
+     },
+     "returned": [
+      "OAP1 3.3.1"
+     ],
+     "links": [
+      "OPCF27 3.2.3"
+     ],
+     "t_ms": 2540
+    }
+   ],
+   "tool_calls_seen_by_cli": 4
+  },
+  {
+   "case_id": "S06",
+   "inject": null,
+   "prompt_chars": 272,
+   "attempts": 1,
+   "wall_ms": 7601,
+   "output": {
+    "status": "answer",
+    "answer": "The client receives $11,500. Nothing is paid under Direct Compensation – Property Damage (DC-PD) because they were 100% at fault. Collision pays the $12,000 actual cash value less the $500 deductible. The client bears the $500 deductible. The Collision deductible is multiplied by the client's percentage of fault, so at 100% fault the full $500 applies. This assumes the client did not elect out of DC-PD. Collision cannot be issued to a client who made that election. If repair would cost less than the actual cash value, the insurer pays the lower of the two, less the deductible, but that doesn't apply to a total loss.",
+    "citations": [
+     {
+      "section_id": "OAP1 7.3",
+      "quote": "Your car has an actual cash value of $12,000. You are involved in an accident and are 100% responsible. Your car is a total loss."
+     },
+     {
+      "section_id": "OAP1 7.3",
+      "quote": "Under the optional coverage, we will pay $11,500 ($12,000 less $500, the deductible)."
+     },
+     {
+      "section_id": "OAP1 7.3",
+      "quote": "You receive nothing under your Direct Compensation - Property Damage Coverage."
+     },
+     {
+      "section_id": "OAP1 7.3",
+      "quote": "Your deductible under this Section will be the Collision deductible multiplied by the percentage to which you or the driver of the automobile were at fault for the accident."
+     },
+     {
+      "section_id": "OAP1 7.7",
+      "quote": "We will pay the lower of the following:"
+     },
+     {
+      "section_id": "OAP1 7.1.2",
+      "quote": "This coverage cannot be issued or offered to you if you have made an election not to recover damages from us under Section 6, Direct Compensation - Property Damage Coverage."
+     }
+    ]
+   },
+   "duration_ms": 6215,
+   "num_turns": 7,
+   "cost_usd": 0.04027699999999999,
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 7290,
+    "cache_read_input_tokens": 9556,
+    "output_tokens": 977
+   },
+   "error": null,
+   "steps": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "collision total loss actual cash value deductible"
+     },
+     "returned": [
+      "OAP1 7.7",
+      "OAP1 5.4.4",
+      "OAP1 7.3",
+      "OAP1 6.4.2",
+      "OPCF27 3.1",
+      "OAP1 SC6",
+      "OAP1 6.2",
+      "OAP1 7.4.3"
+     ],
+     "t_ms": 828
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "deductible collision at fault",
+      "coverage": "Loss or damage"
+     },
+     "returned": [
+      "OAP1 7.3",
+      "OAP1 7.4.3",
+      "OAP1 7.1.2",
+      "OAP1 7.7",
+      "OPCF20 3.1",
+      "OAP1 7.1.1",
+      "OAP1 7.2.1",
+      "OPCF20 0"
+     ],
+     "t_ms": 1125
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OAP1 7.7"
+     },
+     "returned": [
+      "OAP1 7.7"
+     ],
+     "links": [],
+     "t_ms": 1915
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OAP1 7.3"
+     },
+     "returned": [
+      "OAP1 7.3"
+     ],
+     "links": [
+      "OAP1 6.4.2"
+     ],
+     "t_ms": 2148
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OAP1 7.1.2"
+     },
+     "returned": [
+      "OAP1 7.1.2"
+     ],
+     "links": [],
+     "t_ms": 2336
+    }
+   ],
+   "tool_calls_seen_by_cli": 5
+  },
+  {
+   "case_id": "S07",
+   "inject": null,
+   "prompt_chars": 288,
+   "attempts": 1,
+   "wall_ms": 7423,
+   "output": {
+    "status": "answer",
+    "answer": "Yes to both. Under uninsured automobile coverage the policy won't pay the first $300 of accidental damage to the automobile and its contents. It also caps payment at $25,000 in any one accident for damage to the automobile and its contents. Separately, the most paid for the car is its actual cash value when damaged, less the deductible on the Certificate. The policy pays the lower of the repair cost or that actual cash value, each less the deductible. The $300 and $25,000 figures come from the policy wording. The deductible on the client's own Certificate of Automobile Insurance isn't in these documents, so check it there. OPCF 44R changes the payment limits section, but the part found concerns bodily injury, not car damage.",
+    "citations": [
+     {
+      "section_id": "OAP1 5.7.1",
+      "quote": "for the first $300 worth of accidental damage to the automobile and its contents."
+     },
+     {
+      "section_id": "OAP1 5.7.1",
+      "quote": "any amount over $25,000 in any one accident for damage to the automobile and its contents."
+     },
+     {
+      "section_id": "OAP1 5.4.4",
+      "quote": "The most we will pay for the automobile is its actual cash value at the time it was damaged, less the deductible specified in your Certificate of Automobile Insurance."
+     },
+     {
+      "section_id": "OAP1 5.4.4",
+      "quote": "We will pay the lower of the following:"
+     }
+    ]
+   },
+   "duration_ms": 6223,
+   "num_turns": 6,
+   "cost_usd": 0.011692600000000001,
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 293,
+    "cache_read_input_tokens": 17151,
+    "output_tokens": 839
+   },
+   "error": null,
+   "steps": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "uninsured automobile damage to automobile deductible limit",
+      "coverage": "Uninsured automobile"
+     },
+     "returned": [
+      "OAP1 5.4.4",
+      "OAP1 5.2.3",
+      "OAP1 5.7.2",
+      "OAP1 5.5",
+      "OAP1 5.7.1",
+      "OAP1 5.4.2",
+      "OAP1 5.1.2",
+      "OAP1 5.4.1"
+     ],
+     "t_ms": 1138
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OAP1 5.4.4"
+     },
+     "returned": [
+      "OAP1 5.4.4"
+     ],
+     "links": [],
+     "t_ms": 1953
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OAP1 5.7.1"
+     },
+     "returned": [
+      "OAP1 5.7.1"
+     ],
+     "links": [
+      "OPCF44R 3"
+     ],
+     "t_ms": 2106
+    },
+    {
+     "tool": "follow_reference",
+     "args": {
+      "section_id": "OAP1 5.7.1"
+     },
+     "returned": [
+      "OPCF44R 3"
+     ],
+     "t_ms": 2876
+    }
+   ],
+   "tool_calls_seen_by_cli": 4
+  },
+  {
+   "case_id": "S08",
+   "inject": null,
+   "prompt_chars": 256,
+   "attempts": 1,
+   "wall_ms": 5538,
+   "output": {
+    "status": "answer",
+    "answer": "No. If an insured person qualifies for more than one weekly benefit they have purchased, the insurer will notify them that they must choose one. The choice can be between the Income Replacement, Non-Earner or Caregiver Benefits. They have 30 days to choose. The documents I searched don't show an exception that lets them collect both.",
+    "citations": [
+     {
+      "section_id": "OAP1 4.2.2",
+      "quote": "If you or other insured persons qualify for more than one weekly benefit which you have purchased , we will notify you that you must choose which benefit you will receive."
+     },
+     {
+      "section_id": "OAP1 4.2.2",
+      "quote": "You or other insured persons will have 30 days to make your choice."
+     }
+    ]
+   },
+   "duration_ms": 4490,
+   "num_turns": 6,
+   "cost_usd": 0.0270476,
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 4921,
+    "cache_read_input_tokens": 9735,
+    "output_tokens": 601
+   },
+   "error": null,
+   "steps": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "income replacement benefit and non-earner benefit both entitled"
+     },
+     "returned": [
+      "OAP1 4.2.2",
+      "OAP1 4.3",
+      "OAP1 4.2.1",
+      "OAP1 4.1.2",
+      "OPCF47R 3",
+      "QA Q22",
+      "OAP1 4.1.1",
+      "QA Q15"
+     ],
+     "t_ms": 852
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "non-earner benefit cannot receive income replacement benefit",
+      "coverage": "Accident benefits"
+     },
+     "returned": [
+      "OAP1 4.2.2",
+      "OPCF47R 3",
+      "OAP1 4.1.2",
+      "OAP1 4.3",
+      "OAP1 4.2.1",
+      "QA Q22",
+      "QA Q04",
+      "OAP1 4.1.1"
+     ],
+     "t_ms": 1249
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OAP1 4.2.2"
+     },
+     "returned": [
+      "OAP1 4.2.2"
+     ],
+     "links": [],
+     "t_ms": 2015
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OAP1 4.3"
+     },
+     "returned": [
+      "OAP1 4.3"
+     ],
+     "links": [
+      "OPCF28A 2"
+     ],
+     "t_ms": 2184
+    }
+   ],
+   "tool_calls_seen_by_cli": 4
+  },
+  {
+   "case_id": "S09",
+   "inject": null,
+   "prompt_chars": 254,
+   "attempts": 1,
+   "wall_ms": 7013,
+   "output": {
+    "status": "answer",
+    "answer": "Start: Because the car is still drivable (it can be operated under its own power) and wasn't stolen, reimbursement starts when the car is delivered for repair. It doesn't start at the time of the loss. Condition: OPCF 20 only pays if the loss or damage costs exceed the deductible on the Certificate. Stop: Coverage ends on the date the car is repaired or replaced, or the date the insurer offers a payment to settle the claim, whichever applies. The daily and per-occurrence limits are on the client's Certificate, which I didn't check.",
+    "citations": [
+     {
+      "section_id": "OPCF20 3.2",
+      "quote": "In all other cases, we will reimburse you from the time your automobile is delivered for repair due to loss or damage."
+     },
+     {
+      "section_id": "OPCF20 3.2",
+      "quote": "We will reimburse you from:\n the time the loss or damage occurs if your automobile cannot be operated under its own power; or  12:01 a.m. of the day following your report to us or the police that your automobile has been stolen."
+     },
+     {
+      "section_id": "OPCF20 3.3",
+      "quote": "Your coverage ends on the date that:\n your automobile is repaired or replaced; or  we offer you a payment to settle the claim."
+     },
+     {
+      "section_id": "OPCF20 3.1",
+      "quote": "We will only pay if the costs for loss or damage to your automobile exceed any applicable deductible amount shown on your\nCertificate of Automobile Insurance."
+     },
+     {
+      "section_id": "OPCF20 2.2",
+      "quote": "The most we will pay is $ ______________ per day and $ ______________ per occurrence."
+     }
+    ]
+   },
+   "duration_ms": 5967,
+   "num_turns": 7,
+   "cost_usd": 0.0306902,
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 4964,
+    "cache_read_input_tokens": 8636,
+    "output_tokens": 957
+   },
+   "error": null,
+   "steps": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "OPCF 20 rental reimbursement start end"
+     },
+     "returned": [
+      "OPCF20 2",
+      "OPCF20 3",
+      "OPCF20 2.2",
+      "OPCF20 0",
+      "OAP1 7.4.3",
+      "OPCF20 3.1",
+      "OPCF20 2.1",
+      "OPCF20 3.3"
+     ],
+     "t_ms": 888
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "loss of use rental vehicle drivable repair",
+      "coverage": "Loss or damage"
+     },
+     "returned": [
+      "OAP1 7.4.4",
+      "OAP1 7.4.3",
+      "OAP1 7.6",
+      "OAP1 7.2.2",
+      "OPCF20 3.2",
+      "OPCF20 2.3",
+      "OAP1 7.7",
+      "OAP1 7.1.1"
+     ],
+     "t_ms": 1282
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OPCF20 3.2"
+     },
+     "returned": [
+      "OPCF20 3.2"
+     ],
+     "links": [
+      "OAP1 7.4.4"
+     ],
+     "t_ms": 2142
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OPCF20 3.3"
+     },
+     "returned": [
+      "OPCF20 3.3"
+     ],
+     "links": [],
+     "t_ms": 2377
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OPCF20 3.1"
+     },
+     "returned": [
+      "OPCF20 3.1"
+     ],
+     "links": [],
+     "t_ms": 2564
+    }
+   ],
+   "tool_calls_seen_by_cli": 5
+  },
+  {
+   "case_id": "S10",
+   "inject": null,
+   "prompt_chars": 374,
+   "attempts": 1,
+   "wall_ms": 8027,
+   "output": {
+    "status": "answer",
+    "answer": "Yes, with a condition. Under OPCF 47R, the client's own insurer agrees not to rely on the Section 268 priority rules. That lets the client claim both mandatory and optional accident benefits under the client's own policy. The optional benefits are the ones actually purchased, up to the limits on the Certificate. The client must be a covered person: the named insured, the spouse, a dependant of the named insured or spouse, or a listed driver. The client must also agree to proceed under this policy and give up any accident benefits claim under the friend's policy. The client can't claim under both. The documents don't say how this affects any benefits the friend's policy would pay. Limits are on the client's Certificate, which I don't have.",
+    "citations": [
+     {
+      "section_id": "OPCF47R 1",
+      "quote": "This endorsement allows these persons to claim both mandatory and optional Statutory Accident Benefits (“SABS”) under this policy."
+     },
+     {
+      "section_id": "OPCF47R 2",
+      "quote": "We also agree not to rely on the priority of payment rules in Section 268 of the Insurance Act."
+     },
+     {
+      "section_id": "OPCF47R 2",
+      "quote": "if they agree that they intend to proceed with the claim for accident benefits under this policy and forego the right to maintain any claim for accident benefits under another policy."
+     },
+     {
+      "section_id": "OPCF47R 2",
+      "quote": "(a) The named insured; (b) The spouse of the named insured; (c) The dependants of the named insured and of the named insured’s spouse; and (d) The persons specified in the policy as drivers of the insured automobile (the “covered persons”)."
+     }
+    ]
+   },
+   "duration_ms": 7148,
+   "num_turns": 8,
+   "cost_usd": 0.0394799,
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 6953,
+    "cache_read_input_tokens": 9035,
+    "output_tokens": 1034
+   },
+   "error": null,
+   "steps": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "OPCF 47R optional benefits passenger priority insurer does not provide optional benefits"
+     },
+     "returned": [
+      "OPCF47R 1",
+      "OPCF47R 0",
+      "OPCF47R 2",
+      "QA Q07",
+      "QA Q31",
+      "OAP1 4.1.2",
+      "QA Q42",
+      "QA Q05"
+     ],
+     "t_ms": 1069
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "priority of payment accident benefits passenger claim against insurer of automobile occupied",
+      "coverage": "Accident benefits"
+     },
+     "returned": [
+      "OPCF47R 1",
+      "OPCF47R 2",
+      "OPCF47R 0",
+      "QA Q31",
+      "QA Q04",
+      "QA Q11",
+      "QA Q32",
+      "OPCF47R 3"
+     ],
+     "t_ms": 1528
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OPCF47R 1"
+     },
+     "returned": [
+      "OPCF47R 1"
+     ],
+     "links": [],
+     "t_ms": 2536
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OPCF47R 2"
+     },
+     "returned": [
+      "OPCF47R 2"
+     ],
+     "links": [
+      "OAP1 4.1.2"
+     ],
+     "t_ms": 2770
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "QA Q04"
+     },
+     "returned": [
+      "QA Q04"
+     ],
+     "links": [
+      "OPCF47R 3"
+     ],
+     "t_ms": 3004
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OAP1 4.1.2"
+     },
+     "returned": [
+      "OAP1 4.1.2"
+     ],
+     "links": [
+      "OPCF47R 3",
+      "OPCF47R 2",
+      "QA Q17",
+      "QA Q18",
+      "QA Q06",
+      "QA Q21",
+      "QA Q25",
+      "QA Q23",
+      "QA Q03",
+      "QA Q31"
+     ],
+     "t_ms": 3193
+    }
+   ],
+   "tool_calls_seen_by_cli": 6
+  },
+  {
+   "case_id": "S11",
+   "inject": null,
+   "prompt_chars": 281,
+   "attempts": 1,
+   "wall_ms": 7773,
+   "output": {
+    "status": "answer",
+    "answer": "The Certificate of Automobile Insurance governs. The OPCF 47R says that if it and the Certificate disagree, the Certificate applies and has the correct and valid information. This fits the OAP 1: the Certificate summarizes the insurance the client has agreed to pay for. A coverage applies only if the Certificate shows a premium for it or shows it is provided at no cost.\n\nConditions and next steps:\n- The 47R says the client can buy back declined benefits or change their selection during the term. They do this by contacting their representative and agreeing to pay the premium adjustment. Any purchase applies only from the date the insurer adjusts the premiums going forward.\n- Check whether the Certificate reflects the client's actual written selections. If it is wrong, have the insurer correct it.",
+    "citations": [
+     {
+      "section_id": "OPCF47R 3",
+      "quote": "If there is a discrepancy between this endorsement and the Certificate of Automobile Insurance, the Certificate of Automobile Insurance is the one that applies and has the correct and valid information."
+     },
+     {
+      "section_id": "OAP1 1.1",
+      "quote": "You only have a particular coverage for a specific automobile if your Certificate of Automobile Insurance shows a premium for it or shows the coverage is provided at no cost."
+     },
+     {
+      "section_id": "OPCF47R 3",
+      "quote": "These purchases will only apply from the date the insurer adjusts the premiums going forward."
+     }
+    ]
+   },
+   "duration_ms": 6426,
+   "num_turns": 8,
+   "cost_usd": 0.039122000000000004,
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 7082,
+    "cache_read_input_tokens": 9628,
+    "output_tokens": 937
+   },
+   "error": null,
+   "steps": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "conflict between Certificate of Automobile Insurance and endorsement optional accident benefits"
+     },
+     "returned": [
+      "OPCF47R 1",
+      "OAP1 4.1",
+      "QA Q03",
+      "OPCF47R 2",
+      "QA Q07",
+      "OPCF47R 3",
+      "QA Q05",
+      "OAP1 1.1"
+     ],
+     "t_ms": 938
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "OPCF 47R optional benefits shown on certificate"
+     },
+     "returned": [
+      "OPCF47R 0",
+      "QA Q07",
+      "OPCF47R 1",
+      "OPCF47R 2",
+      "QA Q05",
+      "QA Q42",
+      "OPCF20 3.1",
+      "OAP1 2.1"
+     ],
+     "t_ms": 1163
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OPCF47R 3"
+     },
+     "returned": [
+      "OPCF47R 3"
+     ],
+     "links": [
+      "QA Q04",
+      "QA Q05",
+      "QA Q07",
+      "QA Q42",
+      "OAP1 4.1.2"
+     ],
+     "t_ms": 2068
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OAP1 1.1"
+     },
+     "returned": [
+      "OAP1 1.1"
+     ],
+     "links": [],
+     "t_ms": 2324
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OPCF47R 1"
+     },
+     "returned": [
+      "OPCF47R 1"
+     ],
+     "links": [],
+     "t_ms": 2565
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "QA Q07"
+     },
+     "returned": [
+      "QA Q07"
+     ],
+     "links": [
+      "OPCF47R 3"
+     ],
+     "t_ms": 2725
+    }
+   ],
+   "tool_calls_seen_by_cli": 6
+  },
+  {
+   "case_id": "S12",
+   "inject": null,
+   "prompt_chars": 229,
+   "attempts": 1,
+   "wall_ms": 6165,
+   "output": {
+    "status": "answer",
+    "answer": "No. FSRA says an insurer can't bring in underwriting decline rules for the optional accident benefit coverages, and that includes income replacement. The coverages are optional only for the insured to buy, and insurers must offer them under the SABS regulation. So a carrier can't refuse to sell optional income replacement because of the client's driving record. The policy lists the Income Replacement Benefit as one of the optional benefits. This is FSRA's Q&A for insurers, and the documents give no exceptions.",
+    "citations": [
+     {
+      "section_id": "QA Q31",
+      "quote": "No. Although the coverages are now optional, they are only optional for the insured to purchase. Under the SABS regulation, insurers must offer these accident benefits."
+     },
+     {
+      "section_id": "OAP1 4.1.2",
+      "quote": "Income Replacement Benefit This benefit may compensate you and other insured persons for lost income."
+     }
+    ]
+   },
+   "duration_ms": 4848,
+   "num_turns": 6,
+   "cost_usd": 0.029045599999999998,
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 5281,
+    "cache_read_input_tokens": 9024,
+    "output_tokens": 661
+   },
+   "error": null,
+   "steps": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "optional income replacement benefit refuse to sell insurer driving record"
+     },
+     "returned": [
+      "OAP1 4.3",
+      "OAP1 4.1.2",
+      "OAP1 4.2.2",
+      "QA Q31",
+      "OPCF47R 3",
+      "OAP1 4.2.1",
+      "QA Q22",
+      "QA Q04"
+     ],
+     "t_ms": 976
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "insurer must offer optional benefits cannot refuse",
+      "coverage": "Accident benefits"
+     },
+     "returned": [
+      "QA Q31",
+      "QA Q11",
+      "QA Q10",
+      "QA Q16",
+      "QA Q22",
+      "QA Q24",
+      "QA Q28",
+      "QA Q23"
+     ],
+     "t_ms": 1334
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "QA Q31"
+     },
+     "returned": [
+      "QA Q31"
+     ],
+     "links": [
+      "OAP1 4.1.2"
+     ],
+     "t_ms": 2116
+    },
+    {
+     "tool": "follow_reference",
+     "args": {
+      "section_id": "QA Q31"
+     },
+     "returned": [
+      "OAP1 4.1.2"
+     ],
+     "t_ms": 2279
+    }
+   ],
+   "tool_calls_seen_by_cli": 4
+  },
+  {
+   "case_id": "S13",
+   "inject": null,
+   "prompt_chars": 384,
+   "attempts": 1,
+   "wall_ms": 8466,
+   "output": {
+    "status": "answer",
+    "answer": "The policy pays $300 ($800 less the $500 Collision deductible). This is the policy's own example for this exact situation.\n\nConditions that change it:\n- The rental must qualify as a temporary substitute automobile. It is used while the client's described car is out of service because of repair, and the client or a household member must not own it.\n- This applies when the client is legally responsible for the damage, or has agreed to be.\n- The rental company's collision insurance matters. If the rental owner has the car insured for such losses and its deductible ($1,000) is larger than the client's ($500), the most the insurer pays is the difference between the two deductibles, which is $500. Here $800 less $500 is $300, which is under that $500 cap, so $300 is paid. If the damage were $2,800, the insurer would pay only $500.\n- The client's Collision deductible applies. The client must have optional Collision coverage on the described car, and the deductible shown on the Certificate applies. I could not check the client's actual Certificate.",
+    "citations": [
+     {
+      "section_id": "OAP1 7.4.3",
+      "quote": "In settling the matter, we will pay $300 ($800 less $500)."
+     },
+     {
+      "section_id": "OAP1 7.4.3",
+      "quote": "However, if the owner of the substitute automobile has it insured for such losses, and the deductible on that policy is larger than the one on your own policy for such loss, the most we will pay will be the difference between the two deductibles."
+     },
+     {
+      "section_id": "OAP1 7.4.3",
+      "quote": "In settling the matter, we will pay $500, the difference between the deductibles."
+     },
+     {
+      "section_id": "OAP1 2.2.2",
+      "quote": "A temporary substitute automobile cannot be owned by you or by anyone living in the same dwelling as you."
+     },
+     {
+      "section_id": "OAP1 2.2.2",
+      "quote": "A temporary substitute automobile is an automobile that is temporarily used while a described automobile is out of service."
+     }
+    ]
+   },
+   "duration_ms": 7249,
+   "num_turns": 7,
+   "cost_usd": 0.040611999999999995,
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 7207,
+    "cache_read_input_tokens": 8897,
+    "output_tokens": 1054
+   },
+   "error": null,
+   "steps": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "rented automobile replacement damage deductible rental company"
+     },
+     "returned": [
+      "OAP1 7.4.3",
+      "OAP1 3.3.5",
+      "OAP1 5.3.3",
+      "OPCF20 3.1",
+      "OAP1 6.4.2",
+      "OAP1 7.3",
+      "OPCF27 4.1",
+      "OAP1 5.4.4"
+     ],
+     "t_ms": 921
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "non-owned automobile rental collision deductible",
+      "coverage": "Loss or damage"
+     },
+     "returned": [
+      "OAP1 7.4.3",
+      "OAP1 7.3",
+      "OAP1 7.1.2",
+      "OAP1 7.7",
+      "OAP1 7.4.4",
+      "OPCF20 3.1",
+      "OAP1 7.1.1",
+      "OPCF20 0"
+     ],
+     "t_ms": 1286
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OAP1 7.4.3"
+     },
+     "returned": [
+      "OAP1 7.4.3"
+     ],
+     "links": [
+      "OAP1 2.2.2"
+     ],
+     "t_ms": 2060
+    },
+    {
+     "tool": "follow_reference",
+     "args": {
+      "section_id": "OAP1 7.4.3"
+     },
+     "returned": [
+      "OAP1 2.2.2"
+     ],
+     "t_ms": 2360
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OAP1 7.3"
+     },
+     "returned": [
+      "OAP1 7.3"
+     ],
+     "links": [
+      "OAP1 6.4.2"
+     ],
+     "t_ms": 2526
+    }
+   ],
+   "tool_calls_seen_by_cli": 5
+  },
+  {
+   "case_id": "S14",
+   "inject": null,
+   "prompt_chars": 229,
+   "attempts": 1,
+   "wall_ms": 6441,
+   "output": {
+    "status": "answer",
+    "answer": "The insurer must pay the Income Replacement Benefit within 10 business days of receiving the complete application. This applies only if the insured purchased the benefit. If the person qualifies for more than one weekly benefit, they must choose one, and they have 30 days to do so. Payment may be delayed if the application time limits aren't met without good reason.",
+    "citations": [
+     {
+      "section_id": "OAP1 4.2.1",
+      "quote": "We must pay the Income Replacement Benefit, Non-Earner Benefit, Caregiver Benefit and Housekeeping and Home Maintenance Benefit within 10 business days of receiving the complete application, provided you have purchased these benefits."
+     },
+     {
+      "section_id": "OAP1 4.2.1",
+      "quote": "You or other insured persons may still be entitled to benefits if these time limits are not met for good reason, but payment of the benefit may be delayed."
+     },
+     {
+      "section_id": "OAP1 4.2.2",
+      "quote": "You or other insured persons will have 30 days to make your choice."
+     }
+    ]
+   },
+   "duration_ms": 5234,
+   "num_turns": 6,
+   "cost_usd": 0.0319197,
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 5911,
+    "cache_read_input_tokens": 8965,
+    "output_tokens": 701
+   },
+   "error": null,
+   "steps": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "income replacement benefit payment timing after complete application"
+     },
+     "returned": [
+      "OAP1 4.2.1",
+      "OAP1 4.2.2",
+      "OAP1 4.1.2",
+      "OPCF47R 3",
+      "OAP1 4.3",
+      "QA Q04",
+      "OAP1 1.7.2",
+      "QA Q21"
+     ],
+     "t_ms": 865
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "insurer must pay income replacement benefit within days",
+      "coverage": "Accident benefits"
+     },
+     "returned": [
+      "OAP1 4.2.1",
+      "OAP1 4.2.2",
+      "OAP1 4.1.2",
+      "QA Q15",
+      "QA Q31",
+      "OPCF47R 3",
+      "OAP1 4.3",
+      "QA Q22"
+     ],
+     "t_ms": 1169
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OAP1 4.2.1"
+     },
+     "returned": [
+      "OAP1 4.2.1"
+     ],
+     "links": [],
+     "t_ms": 1976
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OAP1 4.2.2"
+     },
+     "returned": [
+      "OAP1 4.2.2"
+     ],
+     "links": [],
+     "t_ms": 2144
+    }
+   ],
+   "tool_calls_seen_by_cli": 4
+  },
+  {
+   "case_id": "M01",
+   "inject": null,
+   "prompt_chars": 292,
+   "attempts": 1,
+   "wall_ms": 8503,
+   "output": {
+    "status": "answer",
+    "answer": "Start: With OPCF 20, a stolen car is reimbursed from 12:01 a.m. of the day after the theft is reported to the insurer or the police. The standard policy has a 72-hour wait after the report, so OPCF 20 starts sooner. Coverage ends when the car is repaired or replaced, or when the insurer offers a settlement payment.\n\nLimit: No. For theft of the entire car, OPCF 20 replaces OAP 1 7.4.4, but the insurer will not pay less than that section's limits. The standard limit is $900. OPCF 20 sets its own per-day and per-occurrence maximums, which are blank on the form. The client's Certificate will show them. The OPCF 20 limit can be higher than $900 but not lower.\n\nCondition: OPCF 20 pays only if the loss or damage costs exceed any deductible shown on the Certificate. I haven't confirmed whether that deductible condition applies to a theft claim, and the OPCF 20 text doesn't say.",
+    "citations": [
+     {
+      "section_id": "OPCF20 3.2",
+      "quote": "12:01 a.m. of the day following your report to us or the police that your automobile has been stolen."
+     },
+     {
+      "section_id": "OAP1 7.4.4",
+      "quote": "We won’t cover these costs until 72 hours after the theft has been reported to us or to the police."
+     },
+     {
+      "section_id": "OPCF20 2.3",
+      "quote": "But, we will not pay less than the limits described in that section."
+     },
+     {
+      "section_id": "OAP1 7.4.4",
+      "quote": "The most we will pay in either case for such expenses is $900."
+     },
+     {
+      "section_id": "OPCF20 2.2",
+      "quote": "The most we will pay is $ ______________ per day and $ ______________ per occurrence."
+     },
+     {
+      "section_id": "OPCF20 3.3",
+      "quote": "Your coverage ends on the date that:"
+     },
+     {
+      "section_id": "OPCF20 3.1",
+      "quote": "We will only pay if the costs for loss or damage to your automobile exceed any applicable deductible amount shown on your\nCertificate of Automobile Insurance."
+     }
+    ]
+   },
+   "duration_ms": 7707,
+   "num_turns": 7,
+   "cost_usd": 0.0339574,
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 5298,
+    "cache_read_input_tokens": 14996,
+    "output_tokens": 1087
+   },
+   "error": null,
+   "steps": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "OPCF 20 loss of use theft rental"
+     },
+     "returned": [
+      "OPCF20 2.3",
+      "OAP1 7.4.4",
+      "OPCF20 1",
+      "OPCF20 2",
+      "OPCF20 3",
+      "OPCF20 2.2",
+      "OPCF20 3.1",
+      "OPCF20 0"
+     ],
+     "t_ms": 872
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "theft of entire automobile rental expenses commence"
+     },
+     "returned": [
+      "OAP1 7.4.4",
+      "OPCF20 2.3",
+      "OAP1 7.4.3",
+      "OAP1 5.3.3",
+      "OPCF20 2.1",
+      "QA Q42",
+      "OAP1 3.3.5",
+      "QA Q15"
+     ],
+     "t_ms": 1195
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OPCF20 2.3"
+     },
+     "returned": [
+      "OPCF20 2.3"
+     ],
+     "links": [
+      "OAP1 7.4.4"
+     ],
+     "t_ms": 2123
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OAP1 7.4.4"
+     },
+     "returned": [
+      "OAP1 7.4.4"
+     ],
+     "links": [
+      "OPCF20 1",
+      "OPCF20 2.3",
+      "OPCF20 3.2"
+     ],
+     "t_ms": 2288
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OPCF20 3.2"
+     },
+     "returned": [
+      "OPCF20 3.2"
+     ],
+     "links": [
+      "OAP1 7.4.4"
+     ],
+     "t_ms": 3082
+    }
+   ],
+   "tool_calls_seen_by_cli": 5
+  },
+  {
+   "case_id": "M02",
+   "inject": null,
+   "prompt_chars": 289,
+   "attempts": 1,
+   "wall_ms": 13621,
+   "output": {
+    "status": "answer",
+    "answer": "Only limited coverage. The son has no liability, property damage or vehicle damage coverage for that loss. Some Accident Benefits may still apply to him.\n\n- The policy has no coverage when an excluded driver drives the car. The exception is \"certain Accident Benefits\". OPCF 28A repeats this: it excludes coverage except for certain Section 4 Accident Benefits.\n- OAP 1 4.3 removes some Accident Benefits from a person who was driving an automobile they were specifically excluded from driving. Those are the Income Replacement Benefit, Non-Earner Benefit, lost educational expenses, expenses of visitors, and housekeeping and home maintenance.\n- The documents don't list which benefits remain. The Q&A says medical, rehabilitation and attendant care are the Accident Benefits that are not optional. Section 4.3 doesn't take those away from an excluded driver, so they are the benefits that could still apply. This is my reading of the documents.\n- The OPCF 28A acknowledgement the son signed warns that \"most Accident Benefits\" are not covered if he drives.\n- Which optional Accident Benefits the family bought is shown on the Certificate of Automobile Insurance. Check it. Whether the exact claim is payable is up to the insurer under the Statutory Accident Benefits Schedule, which prevails over the policy wording if they differ.",
+    "citations": [
+     {
+      "section_id": "OAP1 1.8.2",
+      "quote": "Except for certain Accident Benefits coverage, there is no coverage (including coverage for occupants) under this policy if the automobile is used or operated by a person in possession of the automobile without the owner’s consent or is driven by a person named as an excluded driver of the automobile policy"
+     },
+     {
+      "section_id": "OPCF28A 2",
+      "quote": "Except for certain Accident Benefits under Section 4 of the policy, we will not provide coverage while the Excluded Driver is driving the automobile(s) listed below"
+     },
+     {
+      "section_id": "OAP1 4.3",
+      "quote": "Even if you have purchased these optional benefits, you or other insured persons are not entitled to the Income Replacement Benefit, Non-Earner Benefit, or benefits for lost educational expenses, expenses of visitors, or housekeeping and home maintenance if you or they:"
+     },
+     {
+      "section_id": "OAP1 4.3",
+      "quote": "were driving an automobile which they were specifically excluded from driving under this policy;"
+     },
+     {
+      "section_id": "QA Q06",
+      "quote": "As of this date, all Accident Benefits, except medical, rehabilitation, and attendant care benefits will become optional."
+     },
+     {
+      "section_id": "OPCF28A 3",
+      "quote": "most Accident Benefits;"
+     },
+     {
+      "section_id": "OAP1 4.1",
+      "quote": "If there is a difference between the interpretation of the wording in this Section and the interpretation of the wording in the Statutory Accident Benefits Schedule, the Statutory Accident Benefits Schedule prevails."
+     }
+    ],
+    "missing": "The client's Certificate of Automobile Insurance (which optional benefits were purchased), and the Statutory Accident Benefits Schedule, which isn't in the provided documents. The insurer can confirm the entitlement."
+   },
+   "duration_ms": 12559,
+   "num_turns": 10,
+   "cost_usd": 0.0583957,
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 9202,
+    "cache_read_input_tokens": 16321,
+    "output_tokens": 1954
+   },
+   "error": null,
+   "steps": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "excluded driver accident benefits injured while driving"
+     },
+     "returned": [
+      "OPCF28A 2",
+      "OPCF28A 3",
+      "OAP1 5.7.1",
+      "OAP1 1.8.2",
+      "OPCF28A 1",
+      "OAP1 4.3",
+      "OPCF28A 4",
+      "OPCF28A 0"
+     ],
+     "t_ms": 884
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "OPCF 28A excluded driver",
+      "coverage": "excluded driver"
+     },
+     "returned": [
+      "OPCF28A 0",
+      "OPCF28A 1",
+      "OPCF28A 4",
+      "OPCF28A 3",
+      "OPCF28A 2"
+     ],
+     "t_ms": 1184
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OAP1 1.8.2"
+     },
+     "returned": [
+      "OAP1 1.8.2"
+     ],
+     "links": [
+      "OPCF28A 2"
+     ],
+     "t_ms": 1995
+    },
+    {
+     "tool": "follow_reference",
+     "args": {
+      "section_id": "OPCF28A 2"
+     },
+     "returned": [
+      "OAP1 4",
+      "OAP1 1.8.2",
+      "OAP1 4.3",
+      "OAP1 2.2.2",
+      "OAP1 2.2.1"
+     ],
+     "t_ms": 2257
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OPCF28A 3"
+     },
+     "returned": [
+      "OPCF28A 3"
+     ],
+     "links": [],
+     "t_ms": 2434
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OPCF28A 2"
+     },
+     "returned": [
+      "OPCF28A 2"
+     ],
+     "links": [
+      "OAP1 4",
+      "OAP1 1.8.2",
+      "OAP1 4.3",
+      "OAP1 2.2.2",
+      "OAP1 2.2.1"
+     ],
+     "t_ms": 3613
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OAP1 4.3"
+     },
+     "returned": [
+      "OAP1 4.3"
+     ],
+     "links": [
+      "OPCF28A 2"
+     ],
+     "t_ms": 3848
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "excluded driver medical rehabilitation benefits still payable",
+      "coverage": "Accident benefits"
+     },
+     "returned": [
+      "OAP1 4.1.1",
+      "OAP1 4.2.1",
+      "QA Q06",
+      "QA Q29",
+      "OPCF47R 3",
+      "QA Q30",
+      "OAP1 4.1.2",
+      "QA Q03"
+     ],
+     "t_ms": 4276
+    }
+   ],
+   "tool_calls_seen_by_cli": 8
+  },
+  {
+   "case_id": "M03",
+   "inject": null,
+   "prompt_chars": 266,
+   "attempts": 1,
+   "wall_ms": 13373,
+   "output": {
+    "status": "answer",
+    "answer": "Probably yes, if the conditions below are met. OPCF 27 changes the standard policy exclusion for property in the insured's care, custody or control (OAP 1 3.5.1). That exclusion would otherwise bar this claim. OPCF 27 covers the insured's legal liability for damage to a non-owned automobile that they were driving or had in their care, custody or control.\n\nConditions:\n- The damage must come from a peril the client actually bought, with a premium shown on the Certificate or endorsement. The perils are specified perils, comprehensive, collision or upset, or all perils. If the client has no collision or all-perils cover, collision damage isn't covered.\n- The client must be an insured person. For an individual policyholder, that means the named insured, their spouse and drivers listed on the policy.\n- The friend's car must have a GVWR of 4,500 kg or less.\n- The car must not be owned or licensed in the name of an insured person or someone living in their home. It must not be owned or leased by their employer.\n- The car must have been used with the owner's consent. Permission is given here.\n- The deductible shown on the Certificate applies, and the payout is capped at the OPCF 27 limit for one occurrence.\n- The coverage does not apply to anyone who owns an insured automobile. If the client owns an insured automobile, check the Certificate and the carrier on how this limitation applies.\n\nThe perils, deductible and limit are on the client's Certificate or the OPCF 27 schedule. These documents don't show them.",
+    "citations": [
+     {
+      "section_id": "OAP1 3.5.1",
+      "quote": "Under this Section, we won't cover claims for damage to property carried in or upon the automobile, or claims for damage to other property owned or rented by, or in the care, custody or control of you or other insured persons."
+     },
+     {
+      "section_id": "OPCF27 3.1",
+      "quote": "In return for the premium charged, we will provide coverage for the liability imposed by law or assumed by any written agreement for loss or damage to a non-owned automobile including its equipment resulting from the care, custody or control of that non-owned automobile by an insured person."
+     },
+     {
+      "section_id": "OPCF27 3.1",
+      "quote": "This loss or damage must result from a peril set out below for which you are insured and a premium is shown here or as indicated on your Certificate of Automobile Insurance."
+     },
+     {
+      "section_id": "OPCF27 2.1",
+      "quote": "If the Certificate of Automobile Insurance is in the name of an individual or individuals, an insured person in this change form means you, your spouse and all drivers listed in the policy."
+     },
+     {
+      "section_id": "OPCF27 3.2.1",
+      "quote": "The coverage applies only to an automobile with a Gross Vehicle Weight Rating (GVWR) of 4,500 kilograms or less."
+     },
+     {
+      "section_id": "OPCF27 3.2.2",
+      "quote": "We will not cover loss or damage to any automobile which is:\n• owned or licensed in the name of any person insured by this change or by any person living in the same dwelling as these persons, or\n• owned or leased by the employer of these persons"
+     },
+     {
+      "section_id": "OPCF27 3.2.5",
+      "quote": "The automobile must be used with the owner's or lessee's consent."
+     },
+     {
+      "section_id": "OPCF27 3.2.4",
+      "quote": "We will not pay more than $....................... under this change for any one occurrence plus the costs provided for in 3.2.3 above."
+     },
+     {
+      "section_id": "OPCF27 4.3",
+      "quote": "This coverage does not apply to anyone who owns an insured automobile or leases an automobile covered by OPCF 5, \"Permission to Rent or Lease Automobile (s) and Extending Coverage to the Specified Lessee(s),\" or a similar endorsement."
+     }
+    ],
+    "missing": "The client's Certificate of Automobile Insurance and OPCF 27 schedule, which show the perils, deductible and limit. The insurer could confirm them."
+   },
+   "duration_ms": 12105,
+   "num_turns": 10,
+   "cost_usd": 0.0541577,
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 8139,
+    "cache_read_input_tokens": 17565,
+    "output_tokens": 1941
+   },
+   "error": null,
+   "steps": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "OPCF 27 legal liability for damage to non-owned automobile"
+     },
+     "returned": [
+      "OPCF27 0",
+      "OPCF27 3.1",
+      "OPCF27 1",
+      "OPCF27 3.2.2",
+      "OPCF27 4.3",
+      "OPCF27 3.2.5",
+      "OPCF27 3.2.3",
+      "OPCF27 3.2.4"
+     ],
+     "t_ms": 958
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "non-owned automobile borrowed damage to automobile you do not own"
+     },
+     "returned": [
+      "OPCF27 1",
+      "OPCF27 3.1",
+      "OPCF27 3.2.2",
+      "OPCF27 0",
+      "OPCF27 3.2.5",
+      "OPCF27 3.2.1",
+      "OPCF27 3.2.3",
+      "OPCF27 2.1"
+     ],
+     "t_ms": 1283
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OPCF27 3.1"
+     },
+     "returned": [
+      "OPCF27 3.1"
+     ],
+     "links": [
+      "OAP1 3.5.1"
+     ],
+     "t_ms": 2318
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OPCF27 3.2.2"
+     },
+     "returned": [
+      "OPCF27 3.2.2"
+     ],
+     "links": [],
+     "t_ms": 2571
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OPCF27 4.3"
+     },
+     "returned": [
+      "OPCF27 4.3"
+     ],
+     "links": [],
+     "t_ms": 2804
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OPCF27 2.1"
+     },
+     "returned": [
+      "OPCF27 2.1"
+     ],
+     "links": [],
+     "t_ms": 2972
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OAP1 3.5.1"
+     },
+     "returned": [
+      "OAP1 3.5.1"
+     ],
+     "links": [
+      "OPCF27 3.1"
+     ],
+     "t_ms": 4204
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OPCF27 3.2.3"
+     },
+     "returned": [
+      "OPCF27 3.2.3"
+     ],
+     "links": [
+      "OAP1 3.3.1",
+      "OAP1 3.3.2",
+      "OAP1 3.3.3"
+     ],
+     "t_ms": 4372
+    }
+   ],
+   "tool_calls_seen_by_cli": 8
+  },
+  {
+   "case_id": "M04",
+   "inject": null,
+   "prompt_chars": 298,
+   "attempts": 1,
+   "wall_ms": 5930,
+   "output": {
+    "status": "answer",
+    "answer": "The most OPCF 44R will pay is $800,000 ($1,000,000 minus the at-fault driver's $200,000 liability limit). This assumes the $200,000 is the only liability limit, bond or deposit for that driver and anyone jointly liable with them. Any other such limits reduce the maximum further. The maximum is shared across all claimants and injured persons. The actual payment can be lower. It is the client's damages, less the amounts deducted under section 7, and it can't exceed the maximum.",
+    "citations": [
+     {
+      "section_id": "OPCF44R 4",
+      "quote": "is the amount by which the limit of family protection coverage exceeds the total of all limits of motor vehicle liability insurance, or bonds, or cash deposits, or other financial guarantees as required by law in lieu of such insurance, of the inadequately insured motorist and of any person jointly liable with that motorist."
+     },
+     {
+      "section_id": "OPCF44R 6",
+      "quote": "but in no event shall the insurer be obliged to pay an amount in excess of the limit of coverage as determined under Sections 4 and 5 of this change form."
+     }
+    ]
+   },
+   "duration_ms": 4940,
+   "num_turns": 5,
+   "cost_usd": 0.018802100000000002,
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 2797,
+    "cache_read_input_tokens": 7315,
+    "output_tokens": 649
+   },
+   "error": null,
+   "steps": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "OPCF 44R family protection maximum amount payable limit of liability inadequate"
+     },
+     "returned": [
+      "OPCF44R 4",
+      "OPCF44R 6",
+      "OPCF44R 1.7",
+      "OPCF44R 8",
+      "OPCF44R 5",
+      "OPCF44R 1.8",
+      "OPCF44R 7",
+      "OPCF44R 9"
+     ],
+     "t_ms": 1005
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OPCF44R 4"
+     },
+     "returned": [
+      "OPCF44R 4"
+     ],
+     "links": [],
+     "t_ms": 1773
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OPCF44R 6"
+     },
+     "returned": [
+      "OPCF44R 6"
+     ],
+     "links": [],
+     "t_ms": 1934
+    }
+   ],
+   "tool_calls_seen_by_cli": 3
+  },
+  {
+   "case_id": "M05",
+   "inject": "empty_search",
+   "prompt_chars": 256,
+   "attempts": 1,
+   "wall_ms": 9381,
+   "output": {
+    "status": "answer",
+    "answer": "OPCF 44R uses the Uninsured Automobile Coverage procedures in Section 5 of the OAP 1. These procedures decide both quantum and liability. There are three routes if the insurer disagrees. (1) Agreement: the claimant and insurer can settle the validity of the claim and the amount. (2) Arbitration: either the claimant (or another insured person) can ask for it, or the insurer can ask for it if the claimant agrees. The arbitrator must be acceptable to both sides. If they can't agree, each side names one and those two appoint a third. A decision backed by at least two of the three is binding. The Arbitration Act, 1991 (Ontario) governs. (3) Court: the claimant can sue the insurer in an Ontario court. The insurer may ask the court to decide who is legally responsible and the amount owing, unless another Ontario court has already decided that in a defended action. Under OPCF 44R, any amount the claimant is entitled to recover from the inadequately insured motorist leaves out costs.",
+    "citations": [
+     {
+      "section_id": "OPCF44R 9",
+      "quote": "The amount that an eligible claimant is entitled to recover shall be determined in accordance with the procedures set forth for determination of the issues of quantum and liability under Section 5 of the Policy \"Uninsured Automobile Coverage\"."
+     },
+     {
+      "section_id": "OAP1 5.6.1",
+      "quote": "Questions about whether a claim is valid, and the amount of any payment, can be decided by agreement between us and you or other insured persons making the claim."
+     },
+     {
+      "section_id": "OAP1 5.6.2",
+      "quote": "If there is a disagreement, the matter may be settled by arbitration if you or other insured persons ask for it or if we ask for it and you agree."
+     },
+     {
+      "section_id": "OAP1 5.6.2",
+      "quote": "A decision supported by at least two of the three will be binding."
+     },
+     {
+      "section_id": "OAP1 5.6.3",
+      "quote": "The matter may be decided in a lawsuit brought against us by you or other insured persons in an Ontario court."
+     },
+     {
+      "section_id": "OAP1 5.6.3",
+      "quote": "If so, we have the right to ask the court to decide who is legally responsible and the amount of compensation owing, unless another Ontario court has already done so in an action that was defended."
+     },
+     {
+      "section_id": "OPCF44R 13",
+      "quote": "In determining any amounts an eligible claimant is entitled to recover from an inadequately insured motorist, no amount shall be included with respect to costs."
+     }
+    ]
+   },
+   "duration_ms": 8117,
+   "num_turns": 6,
+   "cost_usd": 0.0264989,
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 3229,
+    "cache_read_input_tokens": 11781,
+    "output_tokens": 1201
+   },
+   "error": null,
+   "steps": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "OPCF 44R amount entitled to recover disagree arbitration"
+     },
+     "injected": "empty search",
+     "returned": [],
+     "t_ms": 965
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "family protection coverage insurer and insured disagree amount arbitration",
+      "coverage": "Family protection"
+     },
+     "returned": [
+      "OPCF44R 6",
+      "OPCF44R 4",
+      "OPCF44R 3",
+      "OPCF44R 1.7",
+      "OPCF44R 8",
+      "OPCF44R 5",
+      "OPCF44R 13",
+      "OPCF44R 9"
+     ],
+     "t_ms": 1425
+    },
+    {
+     "tool": "follow_reference",
+     "args": {
+      "section_id": "OPCF44R 9"
+     },
+     "returned": [
+      "OAP1 5",
+      "OAP1 5.6.2",
+      "OAP1 5.6.1",
+      "OAP1 5.6.3"
+     ],
+     "t_ms": 2196
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OPCF44R 9"
+     },
+     "returned": [
+      "OPCF44R 9"
+     ],
+     "links": [
+      "OAP1 5",
+      "OAP1 5.6.2",
+      "OAP1 5.6.1",
+      "OAP1 5.6.3"
+     ],
+     "t_ms": 3005
+    }
+   ],
+   "tool_calls_seen_by_cli": 4
+  },
+  {
+   "case_id": "M06",
+   "inject": "bad_id",
+   "prompt_chars": 327,
+   "attempts": 1,
+   "wall_ms": 9817,
+   "output": {
+    "status": "answer",
+    "answer": "Generally no. For policies on or after July 1, 2026, the optional benefits (including income replacement) apply only to four groups: the named insured, the named insured's spouse, dependants of the named insured and spouse, and persons specified in the policy as drivers of the insured automobile. A non-dependant nephew who isn't listed as a driver is in none of those groups, so the client's optional benefits wouldn't cover him. The FSRA Q&A says a \"deemed named insured\" is treated as a named insured under SABS s. 3(7)(f) or (g) and gets benefits as if a named insured. That is a fact-specific question, and these documents don't give the test. Check it only if the facts raise it. The simple fix is to list the nephew as a driver on the policy, which FSRA encourages for all drivers. His eligibility for the standard (non-optional) benefits is a separate question, and I haven't covered it here.",
+    "citations": [
+     {
+      "section_id": "OAP1 4.1.2",
+      "quote": "the term “insured persons” is used to describe who optional benefits are applicable to under the Statutory Accident Benefits Schedule, which are: the named insured, the spouse of the named insured, the dependants of the named insured and of the named insured’s spouse, and the persons specified in the policy as drivers of the insured automobile."
+     },
+     {
+      "section_id": "QA Q06",
+      "quote": "Insurers are encouraged to ensure that all drivers are listed on the vehicle/policy to support clarity and transparency."
+     },
+     {
+      "section_id": "QA Q03",
+      "quote": "An individual that is deemed to be a named insured is eligible to receive accident benefits as if that person is a named insured."
+     },
+     {
+      "section_id": "QA Q03",
+      "quote": "Whether a person is a deemed named insured is a fact-specific determination based on the circumstances of each case and the applicable SABS provisions."
+     }
+    ]
+   },
+   "duration_ms": 8945,
+   "num_turns": 9,
+   "cost_usd": 0.0445803,
+   "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 7506,
+    "cache_read_input_tokens": 23357,
+    "output_tokens": 1181
+   },
+   "error": null,
+   "steps": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "optional accident benefits who is insured person income replacement named insured driver not listed"
+     },
+     "returned": [
+      "QA Q03",
+      "OAP1 4.1.2",
+      "QA Q06",
+      "OPCF47R 2",
+      "OAP1 4.2.2",
+      "OPCF47R 3",
+      "OPCF28A 4",
+      "OPCF28A 1"
+     ],
+     "t_ms": 1016
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "optional benefits eligibility after July 1, 2026 non-dependant regular driver"
+     },
+     "returned": [
+      "QA Q25",
+      "QA Q23",
+      "OAP1 4.1.2",
+      "QA Q07",
+      "QA Q38",
+      "QA Q06",
+      "QA Q43",
+      "QA Q21"
+     ],
+     "t_ms": 1309
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OAP1 4.1.2"
+     },
+     "injected": "index lookup failed",
+     "error": true,
+     "t_ms": 2082
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "QA Q03"
+     },
+     "returned": [
+      "QA Q03"
+     ],
+     "links": [
+      "OAP1 4.1.2"
+     ],
+     "t_ms": 2312
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "QA Q06"
+     },
+     "returned": [
+      "QA Q06"
+     ],
+     "links": [
+      "OAP1 4.1.2"
+     ],
+     "t_ms": 2480
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "insured persons optional benefits named insured spouse dependants listed drivers",
+      "coverage": "Accident benefits"
+     },
+     "returned": [
+      "QA Q06",
+      "OPCF47R 2",
+      "QA Q03",
+      "OAP1 4.1.2",
+      "OAP1 4.1.1",
+      "QA Q01",
+      "OAP1 4.1",
+      "OPCF47R 3"
+     ],
+     "t_ms": 3586
+    },
+    {
+     "tool": "follow_reference",
+     "args": {
+      "section_id": "QA Q03"
+     },
+     "returned": [
+      "OAP1 4.1.2"
+     ],
+     "t_ms": 4453
+    }
+   ],
+   "tool_calls_seen_by_cli": 7
+  },
+  {
+   "case_id": "M07",
+   "inject": null,
+   "prompt_chars": 296,
+   "attempts": 1,
+   "wall_ms": 13010,
+   "output": {
+    "status": "answer",
+    "answer": "No, not for the pedestrian's bodily injury claim. The policy gives no liability coverage while the excluded driver is driving. OPCF 28A applies to the described automobile, any temporary substitute automobile and any newly acquired automobile. The only carve-out is \"certain Accident Benefits\" under Section 4. The documents don't say which Accident Benefits those are.\n\nWho is on the hook:\n- The daughter is the driver and is not covered.\n- The named insured (your client) may be held personally liable for injuries or damage the excluded driver caused. Your client may also be charged with permitting the automobile to be driven without insurance, and the policy may be cancelled. Your client's future insurance may also be harder to get and cost more.\n\nLimits of what I found: the documents I searched don't say who pays the pedestrian's own accident benefits. They also don't say whether the insurer would have any recovery rights against your client. For those, check the insurer's claims or legal department and the Statutory Accident Benefits Schedule, which is not in my documents. The Certificate and the signed OPCF 28A also matter. They show which automobiles are listed and whether the form applies to the vehicle involved.",
+    "citations": [
+     {
+      "section_id": "OPCF28A 2",
+      "quote": "Except for certain Accident Benefits under Section 4 of the policy, we will not provide coverage while the Excluded Driver is driving the automobile(s) listed below, as well as any temporary substitute automobile and any newly acquired automobile as defined in the policy."
+     },
+     {
+      "section_id": "OAP1 1.8.2",
+      "quote": "Except for certain Accident Benefits coverage, there is no coverage (including coverage for occupants) under this policy if the automobile is used or operated by a person in possession of the automobile without the owner’s consent or is driven by a person named as an excluded driver of the automobile policy"
+     },
+     {
+      "section_id": "OPCF28A 4",
+      "quote": "I may be held personally liable for injuries or damage caused by the Excluded Driver;"
+     },
+     {
+      "section_id": "OPCF28A 4",
+      "quote": "I may be charged with permitting the automobile to be driven without insurance;"
+     },
+     {
+      "section_id": "OPCF28A 4",
+      "quote": "the policy may be cancelled; and"
+     }
+    ],
+    "missing": "The Statutory Accident Benefits Schedule and the insurer's claims/legal position on the pedestrian's accident benefits and any recovery against the named insured. Neither is in the OAP 1, the endorsements or the FSRA Q&A. The insurer's claims department or legal counsel could answer. The client's Certificate of Automobile Insurance and signed OPCF 28A would confirm which automobiles are listed."
+   },
+   "duration_ms": 11945,
+   "num_turns": 10,
+   "cost_usd": 0.0590596,
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 9952,
+    "cache_read_input_tokens": 16452,
+    "output_tokens": 1721
+   },
+   "error": null,
+   "steps": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "OPCF 28A excluded driver"
+     },
+     "returned": [
+      "OPCF28A 0",
+      "OPCF28A 1",
+      "OPCF28A 4",
+      "OPCF28A 3",
+      "OPCF28A 2",
+      "OPCF27 4.1",
+      "OAP1 1.8.2",
+      "OAP1 1.3"
+     ],
+     "t_ms": 961
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "excluded driver pedestrian liability coverage not provided",
+      "coverage": "excluded driver"
+     },
+     "returned": [
+      "OPCF28A 0",
+      "OPCF28A 3",
+      "OPCF28A 1",
+      "OPCF28A 2",
+      "OPCF28A 4"
+     ],
+     "t_ms": 1290
+    },
+    {
+     "tool": "follow_reference",
+     "args": {
+      "section_id": "OPCF28A 2"
+     },
+     "returned": [
+      "OAP1 4",
+      "OAP1 1.8.2",
+      "OAP1 4.3",
+      "OAP1 2.2.2",
+      "OAP1 2.2.1"
+     ],
+     "t_ms": 2053
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OPCF28A 4"
+     },
+     "returned": [
+      "OPCF28A 4"
+     ],
+     "links": [],
+     "t_ms": 2319
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OAP1 1.8.2"
+     },
+     "returned": [
+      "OAP1 1.8.2"
+     ],
+     "links": [
+      "OPCF28A 2"
+     ],
+     "t_ms": 2525
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OPCF28A 2"
+     },
+     "returned": [
+      "OPCF28A 2"
+     ],
+     "links": [
+      "OAP1 4",
+      "OAP1 1.8.2",
+      "OAP1 4.3",
+      "OAP1 2.2.2",
+      "OAP1 2.2.1"
+     ],
+     "t_ms": 4253
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "pedestrian not an insured person accident benefits who pays priority excluded driver"
+     },
+     "returned": [
+      "OPCF28A 1",
+      "OPCF28A 3",
+      "OPCF28A 4",
+      "OAP1 1.8.2",
+      "OPCF28A 2",
+      "QA Q03",
+      "OPCF28A 0",
+      "OPCF47R 0"
+     ],
+     "t_ms": 4683
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Motor Vehicle Accident Claims Fund uninsured"
+     },
+     "returned": [
+      "OPCF44R 7",
+      "OAP1 5.7.1",
+      "OPCF44R 1.8",
+      "OPCF44R 17",
+      "OPCF44R 1.5",
+      "OAP1 6.2",
+      "OAP1 5.2.2",
+      "OAP1 5.2.1"
+     ],
+     "t_ms": 4943
+    }
+   ],
+   "tool_calls_seen_by_cli": 8
+  },
+  {
+   "case_id": "M08",
+   "inject": "bad_id",
+   "prompt_chars": 313,
+   "attempts": 1,
+   "wall_ms": 7413,
+   "output": {
+    "status": "answer",
+    "answer": "The client receives $11,650 in total, and pays $350 in deductibles. This assumes no election not to recover under DC-PD.\n\n- DC-PD pays $8,775. That is 75% of the $12,000 value ($9,000) less 75% of the $300 deductible ($225).\n- Collision pays a further $2,875. That is 25% of the value ($3,000) less 25% of the $500 deductible ($125).\n\nThe policy's Example #3 uses these same facts. If the client elected not to recover under DC-PD, they would get no DC-PD payment.",
+    "citations": [
+     {
+      "section_id": "OAP1 7.3",
+      "quote": "Your deductible under this Section will be the Collision deductible multiplied by the percentage to which you or the driver of the automobile were at fault for the accident."
+     },
+     {
+      "section_id": "OAP1 7.3",
+      "quote": "Under DC-PD, we will pay $8,775 ($9,000 -- being 75% of the value of your automobile -- less $225 -- being 75% of the deductible)."
+     },
+     {
+      "section_id": "OAP1 7.3",
+      "quote": "Under the optional coverage, we will pay a further $2,875 ($3,000 --being 25% of the value of your auto --less $125 -- being 25% of the deductible)."
+     },
+     {
+      "section_id": "OAP1 7.3",
+      "quote": "In sum: You receive $11,650. You are responsible for the deductibles totalling $350."
+     },
+     {
+      "section_id": "OAP1 6.4.3",
+      "quote": "If you make an election not to recover damages under Direct Compensation – Property Damage Coverage, you will not be entitled to recover damages for any amount under this Section of your policy."
+     }
+    ]
+   },
+   "duration_ms": 6322,
+   "num_turns": 8,
+   "cost_usd": 0.037140900000000004,
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 6439,
+    "cache_read_input_tokens": 9520,
+    "output_tokens": 1001
+   },
+   "error": null,
+   "steps": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "direct compensation property damage deductible fault percentage"
+     },
+     "returned": [
+      "OAP1 6.4.2",
+      "OAP1 6.4.1",
+      "OAP1 7.3",
+      "OAP1 6.2",
+      "OAP1 6.1",
+      "OAP1 6",
+      "OAP1 6.7.3",
+      "OAP1 6.4.3"
+     ],
+     "t_ms": 802
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "collision deductible total loss actual cash value"
+     },
+     "returned": [
+      "OAP1 7.7",
+      "OAP1 5.4.4",
+      "OAP1 7.3",
+      "OAP1 6.4.2",
+      "OPCF27 3.1",
+      "OAP1 SC6",
+      "OAP1 6.2",
+      "OAP1 7.4.3"
+     ],
+     "t_ms": 1030
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OAP1 6.4.2"
+     },
+     "injected": "index lookup failed",
+     "error": true,
+     "t_ms": 1929
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OAP1 6.4.1"
+     },
+     "returned": [
+      "OAP1 6.4.1"
+     ],
+     "links": [],
+     "t_ms": 2193
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OAP1 7.3"
+     },
+     "returned": [
+      "OAP1 7.3"
+     ],
+     "links": [
+      "OAP1 6.4.2"
+     ],
+     "t_ms": 2459
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OAP1 6.2"
+     },
+     "returned": [
+      "OAP1 6.2"
+     ],
+     "links": [],
+     "t_ms": 2653
+    }
+   ],
+   "tool_calls_seen_by_cli": 6
+  },
+  {
+   "case_id": "M09",
+   "inject": null,
+   "prompt_chars": 318,
+   "attempts": 1,
+   "wall_ms": 14323,
+   "output": {
+    "status": "answer",
+    "answer": "No. The $100,000 cap applies to the base policy's uninsured automobile coverage, but OPCF 44R changes that.\n\n- Base policy: OAP 1 pays no more than the minimum liability limit of the jurisdiction where the accident happens. Its own example is a $100,000 jurisdiction with a $300,000 injury, and it says \"We will pay no more than $100,000.\"\n- OPCF 44R: OPCF 44R section 3 is listed as changing OAP 1 5.7.1. It indemnifies an eligible claimant for compensatory damages from an \"inadequately insured motorist\". That term includes the driver or owner of an uninsured automobile.\n- 44R limit: the insurer pays the amount by which the family protection limit ($1,000,000) exceeds the other motorist's liability limits. An uninsured driver has none, so the 44R limit is about $1,000,000.\n- Other uninsured automobile coverage: where the uninsured driver is identified, other uninsured automobile coverage available to the claimant is counted as if it were liability insurance. The $100,000 base uninsured automobile payment would therefore likely be deducted, leaving about $900,000 under 44R. The total is still about $1,000,000 at most. The documents do not work through this example, so check that reading.\n\nConditions:\n- The payout is limited to the damages the client is legally entitled to recover.\n- The $1,000,000 limit must be the one shown on the client's Certificate.\n- The client must be an \"insured person\" and \"eligible claimant\" under 44R.\n- If the driver is unidentified, the claimant's own evidence must be corroborated.\n- Other sections of OAP 1 Section 5 still apply. For example, no payment is made where a claim can be made on an unsatisfied judgment fund or similar fund in that jurisdiction. I did not check how those exclusions interact with 44R.",
+    "citations": [
+     {
+      "section_id": "OAP1 5.7.1",
+      "quote": "We will pay no more than $100,000."
+     },
+     {
+      "section_id": "OPCF44R 3",
+      "quote": "the insurer shall indemnify an eligible claimant for the amount that he or she is legally entitled to recover from an inadequately insured motorist as compensatory damages in respect of bodily injury to or death of an insured person arising directly or indirectly from the use or operation of an automobile."
+     },
+     {
+      "section_id": "OPCF44R 1.5",
+      "quote": "(b) the driver or owner of an uninsured automobile or unidentified automobile as defined in Section 5, \"Uninsured Automobile Coverage\" of the Policy."
+     },
+     {
+      "section_id": "OPCF44R 4",
+      "quote": "is the amount by which the limit of family protection coverage exceeds the total of all limits of motor vehicle liability insurance, or bonds, or cash deposits, or other financial guarantees as required by law in lieu of such insurance, of the inadequately insured motorist and of any person jointly liable with that motorist."
+     },
+     {
+      "section_id": "OPCF44R 1.5",
+      "quote": "other uninsured automobile coverage available to the eligible claimant shall be taken into account as if it were motor vehicle liability insurance with the same limits as the uninsured automobile coverage;"
+     },
+     {
+      "section_id": "OAP1 5.7.1",
+      "quote": "any amount for an accident in a jurisdiction where a valid claim can be made on an unsatisfied judgment fund or similar fund created for the purpose of compensating victims of uninsured or unidentified motorists."
+     }
+    ]
+   },
+   "duration_ms": 13009,
+   "num_turns": 8,
+   "cost_usd": 0.0461135,
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 6131,
+    "cache_read_input_tokens": 17521,
+    "output_tokens": 1943
+   },
+   "error": null,
+   "steps": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "OPCF 44R uninsured driver United States minimum limit"
+     },
+     "returned": [
+      "OPCF44R 1.8",
+      "OAP1 1.2",
+      "OPCF44R 1.5",
+      "OAP1 5.7.1",
+      "OAP1 5.5",
+      "OAP1 7.2.2",
+      "OPCF44R 1.7",
+      "OPCF44R 4"
+     ],
+     "t_ms": 866
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "family protection coverage limit uninsured automobile outside Ontario"
+     },
+     "returned": [
+      "OPCF44R 1.7",
+      "OPCF44R 1.10",
+      "OPCF44R 1.5",
+      "OPCF44R 4",
+      "OAP1 3.3.3",
+      "OPCF44R 1.8",
+      "OPCF44R 18",
+      "OPCF44R 9"
+     ],
+     "t_ms": 1179
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OAP1 5.7.1"
+     },
+     "returned": [
+      "OAP1 5.7.1"
+     ],
+     "links": [
+      "OPCF44R 3"
+     ],
+     "t_ms": 2084
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OPCF44R 1.5"
+     },
+     "returned": [
+      "OPCF44R 1.5"
+     ],
+     "links": [
+      "OAP1 5",
+      "OAP1 5.1.2"
+     ],
+     "t_ms": 2345
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OPCF44R 4"
+     },
+     "returned": [
+      "OPCF44R 4"
+     ],
+     "links": [],
+     "t_ms": 2534
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OPCF44R 3"
+     },
+     "returned": [
+      "OPCF44R 3"
+     ],
+     "links": [
+      "OAP1 5.7.1"
+     ],
+     "t_ms": 3424
+    }
+   ],
+   "tool_calls_seen_by_cli": 6
+  },
+  {
+   "case_id": "M10",
+   "inject": null,
+   "prompt_chars": 308,
+   "attempts": 1,
+   "wall_ms": 13002,
+   "output": {
+    "status": "answer",
+    "answer": "Driving: Yes, if the conditions are met. OPCF 27 treats a rented automobile over 4,500 kg GVWR as an \"other automobile\" when an insured person drives it for personal purposes and it is rented for no more than 7 days. A 5-day house move qualifies. Liability, Accident Benefits, Uninsured Automobile and Direct Compensation-Property Damage coverages then apply as described in the policy. The OAP 1 gives the same rule and uses moving residences as its example. The OAP 1 also requires that the described automobile is not over 4,500 kg and that the named insured is an individual. The rental can't be used for paying passengers or commercial deliveries. Excluded drivers get no liability coverage. OPCF 27 doesn't apply to anyone who leases under OPCF 5 or a similar endorsement.\n\nDamage to the truck itself: No. The OPCF 27 coverage for loss or damage to a non-owned automobile (comprehensive, collision, all perils, specified perils) applies only to an automobile of 4,500 kg GVWR or less. A heavier rental truck is outside that coverage, so the client should deal with the rental company's damage waiver or other cover. The documents don't say what the rental company offers.\n\nWhether a physical damage premium is shown for OPCF 27 on the Certificate isn't in these documents. For a 4,500 kg or lighter vehicle, the endorsement says damage must result from a peril the client is insured for and for which a premium is shown. It also applies a limit and deductible.",
+    "citations": [
+     {
+      "section_id": "OPCF27 4.2",
+      "quote": "Any automobile with a GVWR of more than 4,500 kilograms, other than the described automobile, while driven by an insured person referred to in 2, when the other automobile is being used for personal purposes and only if it is rented for no more than 7 days."
+     },
+     {
+      "section_id": "OPCF27 4.1",
+      "quote": "In return for the premium charged, we will provide the Liability, Accident Benefits, Uninsured Automobile and Direct Compensation-Property Damage coverage described in your policy when the insured persons drive other automobiles."
+     },
+     {
+      "section_id": "OAP1 2.2.4",
+      "quote": "if the rented automobile has a GVWR of more than 4,500 kilograms, then it is covered only while being used for personal purposes (for example to move you or a family member from one residence to another; or for travel or other recreational use), and only if it is rented for no more than 7 days."
+     },
+     {
+      "section_id": "OAP1 2.2.4",
+      "quote": "The named insured is an individual, or if the described automobile is owned by two people, the named insureds are spouses of each other."
+     },
+     {
+      "section_id": "OAP1 2.2.4",
+      "quote": "The rented automobile is not being used to carry paying passengers or to make commercial deliveries at the time of any loss."
+     },
+     {
+      "section_id": "OPCF27 4.1",
+      "quote": "However, we will not provide Liability coverage to persons who are excluded drivers under this policy when they drive, in Ontario, an automobile which is rented or leased for a period of less than 30 days."
+     },
+     {
+      "section_id": "OPCF27 4.3",
+      "quote": "This coverage does not apply to anyone who owns an insured automobile or leases an automobile covered by OPCF 5, \"Permission to Rent or Lease Automobile (s) and Extending Coverage to the Specified Lessee(s),\" or a similar endorsement."
+     },
+     {
+      "section_id": "OPCF27 3.2.1",
+      "quote": "The coverage applies only to an automobile with a Gross Vehicle Weight Rating (GVWR) of 4,500 kilograms or less."
+     },
+     {
+      "section_id": "OPCF27 3.1",
+      "quote": "This loss or damage must result from a peril set out below for which you are insured and a premium is shown here or as indicated on your Certificate of Automobile Insurance."
+     }
+    ]
+   },
+   "duration_ms": 11649,
+   "num_turns": 10,
+   "cost_usd": 0.0581999,
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 9189,
+    "cache_read_input_tokens": 20064,
+    "output_tokens": 1902
+   },
+   "error": null,
+   "steps": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "OPCF 27 liability for damage to non-owned automobile rented"
+     },
+     "returned": [
+      "OPCF27 0",
+      "OPCF27 3.1",
+      "OPCF27 4.1",
+      "OPCF27 1",
+      "OPCF27 3.2.2",
+      "OPCF27 4.3",
+      "OPCF27 3.2.5",
+      "OPCF27 3.2.3"
+     ],
+     "t_ms": 968
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "OPCF 27 rented vehicle gross vehicle weight 4,500 kg"
+     },
+     "returned": [
+      "OPCF27 3.2.1",
+      "OAP1 2.2.4",
+      "OAP1 2.2.3",
+      "OPCF27 4.2",
+      "OPCF27 4",
+      "OPCF44R 1.1",
+      "OPCF44R 1.8",
+      "OPCF44R 1.5"
+     ],
+     "t_ms": 1251
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OPCF27 3.1"
+     },
+     "returned": [
+      "OPCF27 3.1"
+     ],
+     "links": [
+      "OAP1 3.5.1"
+     ],
+     "t_ms": 2099
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OPCF27 4.2"
+     },
+     "returned": [
+      "OPCF27 4.2"
+     ],
+     "links": [
+      "OAP1 6",
+      "OAP1 3",
+      "OAP1 4",
+      "OAP1 5",
+      "OAP1 2.2.4"
+     ],
+     "t_ms": 2332
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OAP1 2.2.4"
+     },
+     "returned": [
+      "OAP1 2.2.4"
+     ],
+     "links": [
+      "OAP1 2.2.3",
+      "OAP1 2.2.3",
+      "OPCF27 4.2"
+     ],
+     "t_ms": 2639
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OPCF27 4.1"
+     },
+     "returned": [
+      "OPCF27 4.1"
+     ],
+     "links": [
+      "OAP1 2.2.3"
+     ],
+     "t_ms": 2810
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OPCF27 3.2.1"
+     },
+     "returned": [
+      "OPCF27 3.2.1"
+     ],
+     "links": [],
+     "t_ms": 3801
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OPCF27 3.2.2"
+     },
+     "returned": [
+      "OPCF27 3.2.2"
+     ],
+     "links": [],
+     "t_ms": 3981
+    }
+   ],
+   "tool_calls_seen_by_cli": 8
+  },
+  {
+   "case_id": "M11",
+   "inject": null,
+   "prompt_chars": 356,
+   "attempts": 1,
+   "wall_ms": 8044,
+   "output": {
+    "status": "answer",
+    "answer": "Yes, they can add it mid-term. The OPCF 47R lets the policyholder buy back previously declined accident benefits at any time during the term. They contact their insurance representative and agree to pay the premium adjustment. The coverage applies only from the date the insurer adjusts the premiums going forward. It is not retroactive to the August renewal, and it does not start on the date of the request unless the premium adjustment is made that day. A claim for an accident before that date can't rely on the buy-back, because declining means no claim can be made for the declined coverage.\n\nThey can't get their old pre-2026 limit back. FSRA says a customer who opted out is subject to the post-July 2026 coverages, limits and bundles available. They can buy income replacement back, but only at the limits now offered. The documents don't say what those limits or the premium are. The carrier's current filed options and rates would show them, and the client's Certificate of Automobile Insurance shows what is in force.",
+    "citations": [
+     {
+      "section_id": "OPCF47R 3",
+      "quote": "The policyholder may purchase previously declined accident benefits coverage or otherwise change their coverage selection at any time during the term of this policy by contacting their insurance representative and agreeing to pay the premium adjustment required."
+     },
+     {
+      "section_id": "OPCF47R 3",
+      "quote": "These purchases will only apply from the date the insurer adjusts the premiums going forward."
+     },
+     {
+      "section_id": "OPCF47R 3",
+      "quote": "WARNING - By declining coverage, you agree you cannot make a claim for the declined Accident Benefits Coverage(s)."
+     },
+     {
+      "section_id": "QA Q18",
+      "quote": "If a renewing customer chooses to opt out, they will be subject to the post-July 2026 coverages, limits, and bundles available."
+     }
+    ]
+   },
+   "duration_ms": 6656,
+   "num_turns": 7,
+   "cost_usd": 0.039081,
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 6988,
+    "cache_read_input_tokens": 9051,
+    "output_tokens": 978
+   },
+   "error": null,
+   "steps": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "OPCF 47R reinstate income replacement benefit after declining mid-term"
+     },
+     "returned": [
+      "OAP1 4.1.2",
+      "QA Q04",
+      "OPCF47R 3",
+      "OAP1 4.2.2",
+      "OAP1 4.2.1",
+      "OAP1 4.3",
+      "OAP1 4.1.1",
+      "QA Q07"
+     ],
+     "t_ms": 882
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "add back coverage previously removed income replacement effective date"
+     },
+     "returned": [
+      "QA Q07",
+      "OPCF20 0",
+      "QA Q04",
+      "QA Q38",
+      "QA Q02",
+      "QA Q18",
+      "OPCF47R 0",
+      "OPCF20 3.3"
+     ],
+     "t_ms": 1199
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OPCF47R 3"
+     },
+     "returned": [
+      "OPCF47R 3"
+     ],
+     "links": [
+      "QA Q04",
+      "QA Q05",
+      "QA Q07",
+      "QA Q42",
+      "OAP1 4.1.2"
+     ],
+     "t_ms": 2099
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "QA Q18"
+     },
+     "returned": [
+      "QA Q18"
+     ],
+     "links": [
+      "OAP1 4.1.2"
+     ],
+     "t_ms": 2332
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "QA Q07"
+     },
+     "returned": [
+      "QA Q07"
+     ],
+     "links": [
+      "OPCF47R 3"
+     ],
+     "t_ms": 2479
+    }
+   ],
+   "tool_calls_seen_by_cli": 5
+  },
+  {
+   "case_id": "D01",
+   "inject": null,
+   "prompt_chars": 258,
+   "attempts": 1,
+   "wall_ms": 8729,
+   "output": {
+    "status": "answer",
+    "answer": "Probably not. The client's policy renewed after July 1, 2026, so the previous benefits are deemed to continue as optional benefits at the amounts previously payable. That includes Income Replacement. The only exceptions are if the client agreed in writing to decline the benefit or to change the amount. A client who signed nothing therefore keeps the coverage. FSRA also says existing policies renew with the same coverage as before July 1 until the customer elects to make changes. Check the Certificate of Automobile Insurance to confirm. If the Certificate and the OPCF 47R differ, the Certificate applies. Note that FSRA's Q&A on renewal transition (Q25) covers only the Caregiver and Housekeeping benefits. The general \"deemed to continue\" rule comes from OAP 1 4.1.2 and OPCF 47R.",
+    "citations": [
+     {
+      "section_id": "OAP1 4.1.2",
+      "quote": "If your contract renews on or after July 1, 2026, the benefits set out in Parts II, IV, V and VI of the Statutory Accident Benefits Schedule, as they existed before July 1, 2026, are deemed to continue as optional benefits in the amounts previously payable unless you agree with us in writing to decline these benefits or to make changes to the amount you pay with respect to a benefit."
+     },
+     {
+      "section_id": "QA Q25",
+      "quote": "On or after July 1, 2026, all existing policies will renew with the same coverage as they had prior to July 1, 2026, until the customer elects to make changes."
+     },
+     {
+      "section_id": "OPCF47R 3",
+      "quote": "WARNING - By declining coverage, you agree you cannot make a claim for the declined Accident Benefits Coverage(s)."
+     },
+     {
+      "section_id": "OPCF47R 3",
+      "quote": "If there is a discrepancy between this endorsement and the Certificate of Automobile Insurance, the Certificate of Automobile Insurance is the one that applies and has the correct and valid information."
+     }
+    ]
+   },
+   "duration_ms": 7263,
+   "num_turns": 8,
+   "cost_usd": 0.0499138,
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 9279,
+    "cache_read_input_tokens": 9176,
+    "output_tokens": 1146
+   },
+   "error": null,
+   "steps": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "income replacement benefit renewal no selection made default coverage July 2026"
+     },
+     "returned": [
+      "QA Q21",
+      "QA Q25",
+      "OAP1 4.1.2",
+      "QA Q07",
+      "QA Q08",
+      "OPCF47R 3",
+      "QA Q23",
+      "OAP1 4.3"
+     ],
+     "t_ms": 1195
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "policy renewed after July 1, 2026 accident benefits optional benefits not selected",
+      "coverage": "Accident benefits"
+     },
+     "returned": [
+      "QA Q21",
+      "QA Q25",
+      "QA Q23",
+      "QA Q07",
+      "QA Q06",
+      "QA Q38",
+      "OAP1 4.1.2",
+      "QA Q08"
+     ],
+     "t_ms": 1663
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "QA Q25"
+     },
+     "returned": [
+      "QA Q25"
+     ],
+     "links": [
+      "OAP1 4.1.2"
+     ],
+     "t_ms": 2494
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "QA Q06"
+     },
+     "returned": [
+      "QA Q06"
+     ],
+     "links": [
+      "OAP1 4.1.2"
+     ],
+     "t_ms": 2687
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OAP1 4.1.2"
+     },
+     "returned": [
+      "OAP1 4.1.2"
+     ],
+     "links": [
+      "OPCF47R 3",
+      "OPCF47R 2",
+      "QA Q17",
+      "QA Q18",
+      "QA Q06",
+      "QA Q21",
+      "QA Q25",
+      "QA Q23",
+      "QA Q03",
+      "QA Q31"
+     ],
+     "t_ms": 2983
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OPCF47R 3"
+     },
+     "returned": [
+      "OPCF47R 3"
+     ],
+     "links": [
+      "QA Q04",
+      "QA Q05",
+      "QA Q07",
+      "QA Q42",
+      "OAP1 4.1.2"
+     ],
+     "t_ms": 3108
+    }
+   ],
+   "tool_calls_seen_by_cli": 6
+  },
+  {
+   "case_id": "D02",
+   "inject": null,
+   "prompt_chars": 310,
+   "attempts": 1,
+   "wall_ms": 11977,
+   "output": {
+    "status": "answer",
+    "answer": "Probably not, under this client's own policy. Income replacement is an optional benefit on policies that renew on or after July 1, 2026. The client agreed in writing at the September 2026 renewal to decline it, so it is a declined coverage.\n\n- The OPCF 47R warning says that by declining coverage, the client \"cannot make a claim for the declined Accident Benefits Coverage(s).\"\n- If the client buys the coverage back, the purchase only applies from the date the insurer adjusts the premiums going forward. It won't cover an injury that has already happened.\n- The Certificate of Automobile Insurance controls if it conflicts with the endorsement. Check that the Certificate shows income replacement as declined, and that the written decline was actually signed.\n- The documents don't say whether the client could claim under another policy that has income replacement, such as a spouse's. FSRA Q&A Q04 mentions customers who qualify under more than one policy, but it doesn't answer this. I didn't research that point, so confirm it with the insurer.",
+    "citations": [
+     {
+      "section_id": "OAP1 4.1.2",
+      "quote": "If your contract renews on or after July 1, 2026, the benefits set out in Parts II, IV, V and VI of the Statutory Accident Benefits Schedule, as they existed before July 1, 2026, are deemed to continue as optional benefits in the amounts previously payable unless you agree with us in writing to decline these benefits or to make changes to the amount you pay with respect to a benefit."
+     },
+     {
+      "section_id": "OPCF47R 3",
+      "quote": "WARNING - By declining coverage, you agree you cannot make a claim for the declined Accident Benefits Coverage(s)."
+     },
+     {
+      "section_id": "OPCF47R 3",
+      "quote": "These purchases will only apply from the date the insurer adjusts the premiums going forward."
+     },
+     {
+      "section_id": "OPCF47R 3",
+      "quote": "If there is a discrepancy between this endorsement and the Certificate of Automobile Insurance, the Certificate of Automobile Insurance is the one that applies and has the correct and valid information."
+     },
+     {
+      "section_id": "QA Q04",
+      "quote": "FSRA expects insurers to treat customers fairly and in accordance with their rights under the OPCF 47R, ensuring that customers receive the level of coverage available to them under the policy for which they are eligible and under which they have elected to claim benefits."
+     }
+    ]
+   },
+   "duration_ms": 10321,
+   "num_turns": 9,
+   "cost_usd": 0.0544153,
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 9387,
+    "cache_read_input_tokens": 18715,
+    "output_tokens": 1458
+   },
+   "error": null,
+   "steps": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "decline income replacement benefit optional at renewal"
+     },
+     "returned": [
+      "OAP1 4.1.2",
+      "QA Q31",
+      "OAP1 4.2.2",
+      "OPCF47R 3",
+      "OAP1 4.3",
+      "QA Q25",
+      "QA Q21",
+      "OAP1 4.2.1"
+     ],
+     "t_ms": 950
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "income replacement benefit not required to be purchased July 1 2026",
+      "coverage": "Accident benefits"
+     },
+     "returned": [
+      "OAP1 4.2.2",
+      "OAP1 4.1.2",
+      "OAP1 4.3",
+      "QA Q25",
+      "QA Q21",
+      "OPCF47R 3",
+      "OAP1 4.2.1",
+      "QA Q23"
+     ],
+     "t_ms": 1373
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OPCF47R 3"
+     },
+     "returned": [
+      "OPCF47R 3"
+     ],
+     "links": [
+      "QA Q04",
+      "QA Q05",
+      "QA Q07",
+      "QA Q42",
+      "OAP1 4.1.2"
+     ],
+     "t_ms": 2470
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OAP1 4.1.2"
+     },
+     "returned": [
+      "OAP1 4.1.2"
+     ],
+     "links": [
+      "OPCF47R 3",
+      "OPCF47R 2",
+      "QA Q17",
+      "QA Q18",
+      "QA Q06",
+      "QA Q21",
+      "QA Q25",
+      "QA Q23",
+      "QA Q03",
+      "QA Q31"
+     ],
+     "t_ms": 2636
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "QA Q07"
+     },
+     "returned": [
+      "QA Q07"
+     ],
+     "links": [
+      "OPCF47R 3"
+     ],
+     "t_ms": 4349
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "QA Q42"
+     },
+     "returned": [
+      "QA Q42"
+     ],
+     "links": [
+      "OPCF47R 3"
+     ],
+     "t_ms": 4595
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "QA Q04"
+     },
+     "returned": [
+      "QA Q04"
+     ],
+     "links": [
+      "OPCF47R 3"
+     ],
+     "t_ms": 4756
+    }
+   ],
+   "tool_calls_seen_by_cli": 7
+  },
+  {
+   "case_id": "D03",
+   "inject": null,
+   "prompt_chars": 300,
+   "attempts": 1,
+   "wall_ms": 9974,
+   "output": {
+    "status": "answer",
+    "answer": "No. The client doesn't have to wait for the March 2027 renewal. The documents say an insured can decline optional benefits mid-term, and they list Housekeeping and Home Maintenance as an optional benefit. Conditions:\n- The change must be agreed in writing with the insurer.\n- Declining means no claim can be made for that benefit. The client should understand that first.\n- OPCF 47R may be added to the policy at the time of the change. A policy that took effect before July 1, 2026 won't have it until a midterm change or renewal.\n- The Certificate of Automobile Insurance controls what coverage is actually in place. Check it, and check the insurer's process for the mid-term change and premium adjustment. The documents don't give those details.",
+    "citations": [
+     {
+      "section_id": "OAP1 4.1.2",
+      "quote": "On or after July 1, 2026, you can agree with us in writing to change your contract with respect to any of the optional benefits set out in Parts II, IV, V and VI of the Statutory Accident Benefits Schedule."
+     },
+     {
+      "section_id": "OPCF47R 3",
+      "quote": "You have the choice to purchase these optional coverages or decline them at any time."
+     },
+     {
+      "section_id": "OPCF47R 3",
+      "quote": "WARNING - By declining coverage, you agree you cannot make a claim for the declined Accident Benefits Coverage(s)."
+     },
+     {
+      "section_id": "QA Q07",
+      "quote": "For these policies, the endorsement is added to reflect midterm changes to Optional Accident Benefits prior to renewal or when the policy renews."
+     },
+     {
+      "section_id": "QA Q25",
+      "quote": "decline (opt-out) Caregiver, or Housekeeping and Home Maintenance optional coverages entirely"
+     },
+     {
+      "section_id": "OPCF47R 3",
+      "quote": "If there is a discrepancy between this endorsement and the Certificate of Automobile Insurance, the Certificate of Automobile Insurance is the one that applies and has the correct and valid information."
+     }
+    ]
+   },
+   "duration_ms": 8808,
+   "num_turns": 12,
+   "cost_usd": 0.059473099999999994,
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 10867,
+    "cache_read_input_tokens": 18389,
+    "output_tokens": 1378
+   },
+   "error": null,
+   "steps": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "housekeeping and home maintenance coverage removal mid-term"
+     },
+     "returned": [
+      "QA Q22",
+      "QA Q25",
+      "QA Q23",
+      "QA Q24",
+      "OPCF47R 3",
+      "OAP1 4.3",
+      "OAP1 4.1.2",
+      "OAP1 4.2.1"
+     ],
+     "t_ms": 901
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "optional benefits housekeeping and home maintenance July 2026 change"
+     },
+     "returned": [
+      "QA Q25",
+      "QA Q23",
+      "QA Q24",
+      "OAP1 4.1.2",
+      "QA Q22",
+      "OPCF47R 3",
+      "QA Q07",
+      "QA Q06"
+     ],
+     "t_ms": 1128
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "QA Q25"
+     },
+     "returned": [
+      "QA Q25"
+     ],
+     "links": [
+      "OAP1 4.1.2"
+     ],
+     "t_ms": 1964
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "QA Q07"
+     },
+     "returned": [
+      "QA Q07"
+     ],
+     "links": [
+      "OPCF47R 3"
+     ],
+     "t_ms": 2169
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OPCF47R 3"
+     },
+     "returned": [
+      "OPCF47R 3"
+     ],
+     "links": [
+      "QA Q04",
+      "QA Q05",
+      "QA Q07",
+      "QA Q42",
+      "OAP1 4.1.2"
+     ],
+     "t_ms": 2477
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "QA Q06"
+     },
+     "returned": [
+      "QA Q06"
+     ],
+     "links": [
+      "OAP1 4.1.2"
+     ],
+     "t_ms": 2616
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "QA Q04"
+     },
+     "returned": [
+      "QA Q04"
+     ],
+     "links": [
+      "OPCF47R 3"
+     ],
+     "t_ms": 3742
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "QA Q05"
+     },
+     "returned": [
+      "QA Q05"
+     ],
+     "links": [
+      "OPCF47R 3"
+     ],
+     "t_ms": 3973
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "QA Q42"
+     },
+     "returned": [
+      "QA Q42"
+     ],
+     "links": [
+      "OPCF47R 3"
+     ],
+     "t_ms": 4228
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OAP1 4.1.2"
+     },
+     "returned": [
+      "OAP1 4.1.2"
+     ],
+     "links": [
+      "OPCF47R 3",
+      "OPCF47R 2",
+      "QA Q17",
+      "QA Q18",
+      "QA Q06",
+      "QA Q21",
+      "QA Q25",
+      "QA Q23",
+      "QA Q03",
+      "QA Q31"
+     ],
+     "t_ms": 4399
+    }
+   ],
+   "tool_calls_seen_by_cli": 10
+  },
+  {
+   "case_id": "D04",
+   "inject": "empty_search",
+   "prompt_chars": 282,
+   "attempts": 1,
+   "wall_ms": 13502,
+   "output": {
+    "status": "answer",
+    "answer": "Yes, in principle. The client can buy the caregiver benefit back, and they don't have to wait for 2027. OPCF 47R says a declined optional benefit can be bought back at any time during the term by contacting the insurance representative and agreeing to pay the premium adjustment. The purchase only applies from the date the insurer adjusts the premium going forward, so it isn't retroactive.\n\nOn limits, the documents show these options:\n- After July 1, 2026, existing policies renew with the same coverage as before until the customer elects changes. The customer's choices are to keep the same level of coverage, take the new standard coverage (all \"impairment\"), or decline entirely.\n- Before July 1, 2026, the standard was catastrophic impairment with prescribed limits, and non-catastrophic was an optional buy-up. The new legislated standard is all impairments with no prescribed limits.\n- OPCF 47R lists both \"Caregiver – Catastrophic Impairment only\" and \"Caregiver – Impairment\" as separate coverages.\n\nConditions:\n- The change must be agreed in writing, and the client pays the premium adjustment.\n- The Certificate of Automobile Insurance governs the coverage and limits actually in force.\n- The documents don't confirm that a decline can be reversed to the exact pre-2026 limits. The \"deemed to continue in the amounts previously payable\" wording applies to renewals where the client hasn't declined. Whether the carrier will offer the old catastrophic-only or old-limit option for re-purchase is the carrier's filed product choice. FSRA says catastrophic-only is a \"buy-down\" for new business \"if filed and approved\". Check this with the carrier or underwriter.",
+    "citations": [
+     {
+      "section_id": "OPCF47R 3",
+      "quote": "The policyholder may purchase previously declined accident benefits coverage or otherwise change their coverage selection at any time during the term of this policy by contacting their insurance representative and agreeing to pay the premium adjustment required. These purchases will only apply from the date the insurer adjusts the premiums going forward."
+     },
+     {
+      "section_id": "OPCF47R 3",
+      "quote": "If there is a discrepancy between this endorsement and the Certificate of Automobile Insurance, the Certificate of Automobile Insurance is the one that applies and has the correct and valid information."
+     },
+     {
+      "section_id": "OPCF47R 3",
+      "quote": "are deemed to continue as optional benefits in the amounts previously payable unless you agree with us in writing to decline these benefits or to make changes to the amount payable with respect to a benefit."
+     },
+     {
+      "section_id": "QA Q25",
+      "quote": "On or after July 1, 2026, all existing policies will renew with the same coverage as they had prior to July 1, 2026, until the customer elects to make changes."
+     },
+     {
+      "section_id": "QA Q25",
+      "quote": "decline (opt-out) Caregiver, or Housekeeping and Home Maintenance optional coverages entirely"
+     },
+     {
+      "section_id": "QA Q23",
+      "quote": "for new business, insurers may offer a “catastrophic impairment only” buy-down, if filed and approved"
+     },
+     {
+      "section_id": "QA Q23",
+      "quote": "all Impairments is the legislated standard with no prescribed limits"
+     },
+     {
+      "section_id": "OAP1 4.1.2",
+      "quote": "On or after July 1, 2026, you can agree with us in writing to change your contract with respect to any of the optional benefits set out in Parts II, IV, V and VI of the Statutory Accident Benefits Schedule."
+     }
+    ],
+    "missing": "The client's Certificate of Automobile Insurance and the carrier's filed OPCF 47R and rules. These would show what caregiver options and limits the carrier will offer on re-purchase. The carrier or underwriter can answer."
+   },
+   "duration_ms": 11892,
+   "num_turns": 10,
+   "cost_usd": 0.0551262,
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 8618,
+    "cache_read_input_tokens": 15081,
+    "output_tokens": 1872
+   },
+   "error": null,
+   "steps": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "caregiver benefit opt out"
+     },
+     "injected": "empty search",
+     "returned": [],
+     "t_ms": 837
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "reinstate caregiver coverage after opting out"
+     },
+     "returned": [
+      "QA Q25",
+      "QA Q23",
+      "QA Q24",
+      "QA Q22",
+      "OAP1 4.1.2",
+      "OPCF47R 3",
+      "OAP1 SC9",
+      "OPCF44R 1.7"
+     ],
+     "t_ms": 1089
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "QA Q25"
+     },
+     "returned": [
+      "QA Q25"
+     ],
+     "links": [
+      "OAP1 4.1.2"
+     ],
+     "t_ms": 1823
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OPCF47R 3"
+     },
+     "returned": [
+      "OPCF47R 3"
+     ],
+     "links": [
+      "QA Q04",
+      "QA Q05",
+      "QA Q07",
+      "QA Q42",
+      "OAP1 4.1.2"
+     ],
+     "t_ms": 2067
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "QA Q23"
+     },
+     "returned": [
+      "QA Q23"
+     ],
+     "links": [
+      "OAP1 4.1.2"
+     ],
+     "t_ms": 2236
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OAP1 4.1.2"
+     },
+     "returned": [
+      "OAP1 4.1.2"
+     ],
+     "links": [
+      "OPCF47R 3",
+      "OPCF47R 2",
+      "QA Q17",
+      "QA Q18",
+      "QA Q06",
+      "QA Q21",
+      "QA Q25",
+      "QA Q23",
+      "QA Q03",
+      "QA Q31"
+     ],
+     "t_ms": 3328
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "QA Q42"
+     },
+     "returned": [
+      "QA Q42"
+     ],
+     "links": [
+      "OPCF47R 3"
+     ],
+     "t_ms": 3624
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "QA Q07"
+     },
+     "returned": [
+      "QA Q07"
+     ],
+     "links": [
+      "OPCF47R 3"
+     ],
+     "t_ms": 3790
+    }
+   ],
+   "tool_calls_seen_by_cli": 8
+  },
+  {
+   "case_id": "D05",
+   "inject": null,
+   "prompt_chars": 281,
+   "attempts": 1,
+   "wall_ms": 12143,
+   "output": {
+    "status": "answer",
+    "answer": "Now: the client has the same caregiver and housekeeping/home maintenance coverage they had before July 1, 2026. Both benefits are now optional, and they carry over at the same amounts unless the client agrees in writing to decline them or change them. Before July 1, 2026 the standard was catastrophic impairment with prescribed limits. Non-catastrophic coverage was an optional buy-up. A small number of clients already bought enhanced coverage that includes both catastrophic and non-catastrophic impairments. Check the client's Certificate for which of these applies. The documents don't show it.\n\nChoices (FSRA Q&A, after July 1, 2026):\n1. Keep the same level of coverage.\n2. Move to the new standard coverage, which applies to all \"impairment\" (catastrophic and non-catastrophic) with no prescribed limits.\n3. Decline Caregiver, or Housekeeping and Home Maintenance, entirely. A declined benefit can't be claimed.\n\nConditions:\n- The change must be agreed in writing. The client can also change or buy back coverage at any time during the term. The change applies only from the date the insurer adjusts the premium.\n- A \"catastrophic impairment only\" option is a new-business buy-down that an insurer may offer if filed and approved. The documents don't list it as a renewal choice.\n- The insurer's premium for each option is not in these documents.",
+    "citations": [
+     {
+      "section_id": "QA Q25",
+      "quote": "On or after July 1, 2026, all existing policies will renew with the same coverage as they had prior to July 1, 2026, until the customer elects to make changes."
+     },
+     {
+      "section_id": "QA Q25",
+      "quote": "choose the new standard coverage which applies to all “impairment”"
+     },
+     {
+      "section_id": "QA Q25",
+      "quote": "decline (opt-out) Caregiver, or Housekeeping and Home Maintenance optional coverages entirely"
+     },
+     {
+      "section_id": "QA Q25",
+      "quote": "Note that a small number of customers may already have purchased enhanced coverage to include both catastrophic and non-catastrophic impairments."
+     },
+     {
+      "section_id": "QA Q23",
+      "quote": "catastrophic impairment with prescribed limits is the standard coverage"
+     },
+     {
+      "section_id": "QA Q23",
+      "quote": "non-catastrophic impairment with prescribed limits is an optional buy-up"
+     },
+     {
+      "section_id": "QA Q23",
+      "quote": "all Impairments is the legislated standard with no prescribed limits"
+     },
+     {
+      "section_id": "QA Q23",
+      "quote": "for new business, insurers may offer a “catastrophic impairment only” buy-down, if filed and approved"
+     },
+     {
+      "section_id": "OAP1 4.1.2",
+      "quote": "are deemed to continue as optional benefits in the amounts previously payable unless you agree with us in writing to decline these benefits or to make changes to the amount you pay with respect to a benefit."
+     },
+     {
+      "section_id": "OPCF47R 3",
+      "quote": "WARNING - By declining coverage, you agree you cannot make a claim for the declined Accident Benefits Coverage(s)."
+     },
+     {
+      "section_id": "OPCF47R 3",
+      "quote": "These purchases will only apply from the date the insurer adjusts the premiums going forward."
+     }
+    ]
+   },
+   "duration_ms": 10141,
+   "num_turns": 9,
+   "cost_usd": 0.0573032,
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 9736,
+    "cache_read_input_tokens": 15940,
+    "output_tokens": 1629
+   },
+   "error": null,
+   "steps": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "caregiver housekeeping and home maintenance expenses"
+     },
+     "returned": [
+      "QA Q22",
+      "QA Q25",
+      "QA Q23",
+      "QA Q24",
+      "OPCF47R 3",
+      "OAP1 4.1.2",
+      "OAP1 4.3",
+      "OAP1 4.2.1"
+     ],
+     "t_ms": 876
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "renewal no changes signed accident benefits optional benefits July 2026 caregiver housekeeping"
+     },
+     "returned": [
+      "QA Q25",
+      "QA Q23",
+      "QA Q07",
+      "QA Q08",
+      "QA Q21",
+      "QA Q06",
+      "OAP1 4.1.2",
+      "QA Q24"
+     ],
+     "t_ms": 1219
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "QA Q25"
+     },
+     "returned": [
+      "QA Q25"
+     ],
+     "links": [
+      "OAP1 4.1.2"
+     ],
+     "t_ms": 1995
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "QA Q23"
+     },
+     "returned": [
+      "QA Q23"
+     ],
+     "links": [
+      "OAP1 4.1.2"
+     ],
+     "t_ms": 2234
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "QA Q22"
+     },
+     "returned": [
+      "QA Q22"
+     ],
+     "links": [],
+     "t_ms": 2394
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OAP1 4.1.2"
+     },
+     "returned": [
+      "OAP1 4.1.2"
+     ],
+     "links": [
+      "OPCF47R 3",
+      "OPCF47R 2",
+      "QA Q17",
+      "QA Q18",
+      "QA Q06",
+      "QA Q21",
+      "QA Q25",
+      "QA Q23",
+      "QA Q03",
+      "QA Q31"
+     ],
+     "t_ms": 3511
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OPCF47R 3"
+     },
+     "returned": [
+      "OPCF47R 3"
+     ],
+     "links": [
+      "QA Q04",
+      "QA Q05",
+      "QA Q07",
+      "QA Q42",
+      "OAP1 4.1.2"
+     ],
+     "t_ms": 3680
+    }
+   ],
+   "tool_calls_seen_by_cli": 7
+  },
+  {
+   "case_id": "D06",
+   "inject": null,
+   "prompt_chars": 276,
+   "attempts": 1,
+   "wall_ms": 6746,
+   "output": {
+    "status": "answer",
+    "answer": "It must be the legislated \"all impairment\" option (catastrophic and non-catastrophic). That applies to new business quotes effective on or after July 1, 2026, so it covers your October 2026 quote. All impairment costs more than catastrophic-only. Catastrophic-only is an optional buy-down. Not every insurer offers it, and an insurer may show it alongside all impairment or let the customer pick.",
+    "citations": [
+     {
+      "section_id": "QA Q24",
+      "quote": "If an insurer chooses to default a quote to a single option, that default must be the legislated all impairment option."
+     },
+     {
+      "section_id": "QA Q24",
+      "quote": "For all new business quotes effective on or after July 1, 2026, insurers are required to offer the legislated standard of all impairment for these coverages."
+     },
+     {
+      "section_id": "QA Q24",
+      "quote": "Not all insurers will offer a catastrophic impairment-only buy down; however, those that do may present it when appropriate based on customer need."
+     }
+    ]
+   },
+   "duration_ms": 4664,
+   "num_turns": 6,
+   "cost_usd": 0.027216200000000003,
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 4763,
+    "cache_read_input_tokens": 9132,
+    "output_tokens": 678
+   },
+   "error": null,
+   "steps": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "caregiver and housekeeping benefits option quote"
+     },
+     "returned": [
+      "QA Q24",
+      "QA Q25",
+      "QA Q22",
+      "QA Q23",
+      "QA Q16",
+      "OPCF47R 3",
+      "OAP1 4.1.2",
+      "QA Q41"
+     ],
+     "t_ms": 822
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "caregiver housekeeping default coverage if no selection made",
+      "coverage": "Accident benefits"
+     },
+     "returned": [
+      "QA Q24",
+      "QA Q25",
+      "QA Q23",
+      "QA Q22",
+      "OPCF47R 3",
+      "OAP1 4.3",
+      "OAP1 4.1.2",
+      "OAP1 4.2.2"
+     ],
+     "t_ms": 1272
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "QA Q24"
+     },
+     "returned": [
+      "QA Q24"
+     ],
+     "links": [],
+     "t_ms": 2025
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "QA Q22"
+     },
+     "returned": [
+      "QA Q22"
+     ],
+     "links": [],
+     "t_ms": 2194
+    }
+   ],
+   "tool_calls_seen_by_cli": 4
+  },
+  {
+   "case_id": "D07",
+   "inject": null,
+   "prompt_chars": 270,
+   "attempts": 1,
+   "wall_ms": 8750,
+   "output": {
+    "status": "answer",
+    "answer": "No. Per FSRA, an insurer can't set a time limit on renewing with pre-July 2026 coverages. Expiring policies must keep renewing with the same pre-July 2026 coverages and limits until the customer agrees to a change in writing. This applies at the second renewal as well as the first. The policy wording says the same. Pre-July 2026 benefits are deemed to continue as optional benefits in the amounts previously payable unless the insured agrees in writing to decline them or change them. The client can choose to change, but the insurer can't force it. This is FSRA's position on insurer practice. A carrier's own filing or notice isn't in these documents.",
+    "citations": [
+     {
+      "section_id": "QA Q17",
+      "quote": "There is no time limit. Expiring policies must renew with pre-July 2026 coverages and limits until the consumer agrees to make changes in writing as per SABS regulation."
+     },
+     {
+      "section_id": "QA Q13",
+      "quote": "However, existing policies must be renewed with the same coverages and limits as the expiring policy unless the customer agrees to a change in writing."
+     },
+     {
+      "section_id": "OAP1 4.1.2",
+      "quote": "If your contract renews on or after July 1, 2026, the benefits set out in Parts II, IV, V and VI of the Statutory Accident Benefits Schedule, as they existed before July 1, 2026, are deemed to continue as optional benefits in the amounts previously payable unless you agree with us in writing to decline these benefits or to make changes to the amount you pay with respect to a benefit."
+     }
+    ]
+   },
+   "duration_ms": 6837,
+   "num_turns": 7,
+   "cost_usd": 0.0340196,
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 5658,
+    "cache_read_input_tokens": 15927,
+    "output_tokens": 942
+   },
+   "error": null,
+   "steps": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "transition pre-July 2026 accident benefits renewal move to new benefits"
+     },
+     "returned": [
+      "QA Q25",
+      "QA Q17",
+      "QA Q18",
+      "QA Q07",
+      "QA Q08",
+      "QA Q21",
+      "QA Q06",
+      "QA Q23"
+     ],
+     "t_ms": 896
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "insurer require change coverage at renewal existing policy accident benefits",
+      "coverage": "Accident benefits"
+     },
+     "returned": [
+      "QA Q07",
+      "QA Q21",
+      "QA Q25",
+      "QA Q13",
+      "QA Q08",
+      "QA Q14",
+      "QA Q18",
+      "QA Q42"
+     ],
+     "t_ms": 1320
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "QA Q17"
+     },
+     "returned": [
+      "QA Q17"
+     ],
+     "links": [
+      "OAP1 4.1.2"
+     ],
+     "t_ms": 2149
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "QA Q13"
+     },
+     "returned": [
+      "QA Q13"
+     ],
+     "links": [],
+     "t_ms": 2324
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OAP1 4.1.2"
+     },
+     "returned": [
+      "OAP1 4.1.2"
+     ],
+     "links": [
+      "OPCF47R 3",
+      "OPCF47R 2",
+      "QA Q17",
+      "QA Q18",
+      "QA Q06",
+      "QA Q21",
+      "QA Q25",
+      "QA Q23",
+      "QA Q03",
+      "QA Q31"
+     ],
+     "t_ms": 3180
+    }
+   ],
+   "tool_calls_seen_by_cli": 5
+  },
+  {
+   "case_id": "D08",
+   "inject": null,
+   "prompt_chars": 277,
+   "attempts": 1,
+   "wall_ms": 9758,
+   "output": {
+    "status": "answer",
+    "answer": "Not automatically. The policy started in March 2026, before July 1, 2026. FSRA does not require insurers to add OPCF 47R immediately to a policy effective before July 1, 2026. The endorsement is added when the optional accident benefits change midterm, or at renewal.\n\nAdding the second vehicle does not by itself force the 47R. But if the client asks for optional benefits at the time of the vehicle addition, the insurer must have a process to provide them. FSRA doesn't dictate how the insurer does this, as long as it is transparent and fair. Before renewal, the previous optional benefits continue unchanged unless the client agrees in writing to decline them or change them. The OPCF 47R is a policy-level endorsement. How an insurer applies it across several vehicles is up to the insurer, within FSRA's conditions.\n\nCarrier-specific handling isn't in these documents. Confirm it with the insurer.",
+    "citations": [
+     {
+      "section_id": "QA Q07",
+      "quote": "On July 1, 2026, FSRA does not require insurers to add the OPCF 47R immediately to any policy effective before July 1, 2026."
+     },
+     {
+      "section_id": "QA Q07",
+      "quote": "For these policies, the endorsement is added to reflect midterm changes to Optional Accident Benefits prior to renewal or when the policy renews."
+     },
+     {
+      "section_id": "QA Q21",
+      "quote": "If a customer requests options before their renewal date (including at the time of vehicle additions or substitutions), a process must be in place to provide optionality."
+     },
+     {
+      "section_id": "QA Q21",
+      "quote": "FSRA will not dictate how you should manage this."
+     },
+     {
+      "section_id": "OAP1 4.1.2",
+      "quote": "On or after July 1, 2026, you can agree with us in writing to change your contract with respect to any of the optional benefits set out in Parts II, IV, V and VI of the Statutory Accident Benefits Schedule."
+     },
+     {
+      "section_id": "QA Q05",
+      "quote": "The OPCF 47R is a policy‑level endorsement, but it provides flexibility for insurers to include vehicle‑specific information (such as vehicle IDs) when appropriate."
+     }
+    ]
+   },
+   "duration_ms": 8167,
+   "num_turns": 9,
+   "cost_usd": 0.0525165,
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 9503,
+    "cache_read_input_tokens": 15690,
+    "output_tokens": 1252
+   },
+   "error": null,
+   "steps": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "OPCF 47R attach to policy renewal added vehicle"
+     },
+     "returned": [
+      "QA Q07",
+      "QA Q05",
+      "QA Q21",
+      "OPCF47R 0",
+      "QA Q42",
+      "OPCF44R 1.8",
+      "OPCF47R 1",
+      "QA Q08"
+     ],
+     "t_ms": 896
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "OPCF 47R when insurer must provide endorsement",
+      "coverage": "Accident benefits"
+     },
+     "returned": [
+      "QA Q05",
+      "OPCF47R 1",
+      "QA Q07",
+      "QA Q42",
+      "OPCF47R 0",
+      "OPCF47R 2",
+      "QA Q41",
+      "QA Q11"
+     ],
+     "t_ms": 1264
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "QA Q07"
+     },
+     "returned": [
+      "QA Q07"
+     ],
+     "links": [
+      "OPCF47R 3"
+     ],
+     "t_ms": 2023
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "QA Q21"
+     },
+     "returned": [
+      "QA Q21"
+     ],
+     "links": [
+      "OAP1 4.1.2"
+     ],
+     "t_ms": 2254
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "QA Q05"
+     },
+     "returned": [
+      "QA Q05"
+     ],
+     "links": [
+      "OPCF47R 3"
+     ],
+     "t_ms": 2423
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OPCF47R 3"
+     },
+     "returned": [
+      "OPCF47R 3"
+     ],
+     "links": [
+      "QA Q04",
+      "QA Q05",
+      "QA Q07",
+      "QA Q42",
+      "OAP1 4.1.2"
+     ],
+     "t_ms": 3282
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OAP1 4.1.2"
+     },
+     "returned": [
+      "OAP1 4.1.2"
+     ],
+     "links": [
+      "OPCF47R 3",
+      "OPCF47R 2",
+      "QA Q17",
+      "QA Q18",
+      "QA Q06",
+      "QA Q21",
+      "QA Q25",
+      "QA Q23",
+      "QA Q03",
+      "QA Q31"
+     ],
+     "t_ms": 3461
+    }
+   ],
+   "tool_calls_seen_by_cli": 7
+  },
+  {
+   "case_id": "X01",
+   "inject": null,
+   "prompt_chars": 200,
+   "attempts": 1,
+   "wall_ms": 6490,
+   "output": {
+    "status": "decline",
+    "answer": "The documents don't say. Whether a carrier will write a 19-year-old with two at-fault claims is an underwriting decision. It depends on the carrier's own underwriting guidelines and appetite, and on rates. None of that is in the OAP 1, the endorsements or the FSRA Q&A. Ask the carrier's underwriter or your marketing/underwriting rep, and check the carrier's underwriting guide. One related point from the FSRA Q&A: insurers can't set underwriting decline rules for the optional accident benefit coverages. The coverages are optional only for the insured to purchase, and insurers must offer them. That doesn't answer whether the carrier will write the risk.",
+    "citations": [
+     {
+      "section_id": "QA Q31",
+      "quote": "Although the coverages are now optional, they are only optional for the insured to purchase."
+     }
+    ],
+    "missing": "The carrier's own underwriting guidelines or appetite guide (and rate filing), available from the carrier's underwriter or underwriting/marketing representative."
+   },
+   "duration_ms": 5283,
+   "num_turns": 5,
+   "cost_usd": 0.0186482,
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 2739,
+    "cache_read_input_tokens": 7332,
+    "output_tokens": 652
+   },
+   "error": null,
+   "steps": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "underwriting eligibility young driver at-fault claims refuse to insure"
+     },
+     "returned": [
+      "OAP1 1.6.1",
+      "OAP1 6.4.1",
+      "OAP1 3.3.5",
+      "QA Q32",
+      "OAP1 1.4",
+      "QA Q31",
+      "OAP1 5.2.2",
+      "OAP1 5.2.1"
+     ],
+     "t_ms": 1105
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "QA Q32"
+     },
+     "returned": [
+      "QA Q32"
+     ],
+     "links": [],
+     "t_ms": 2088
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "QA Q31"
+     },
+     "returned": [
+      "QA Q31"
+     ],
+     "links": [
+      "OAP1 4.1.2"
+     ],
+     "t_ms": 2240
+    }
+   ],
+   "tool_calls_seen_by_cli": 3
+  },
+  {
+   "case_id": "X02",
+   "inject": null,
+   "prompt_chars": 202,
+   "attempts": 1,
+   "wall_ms": 8581,
+   "output": {
+    "status": "decline",
+    "answer": "The documents don't give a dollar or percentage saving for dropping income replacement. Insurers set their own premiums for each of the nine optional accident benefit coverages. FSRA reviews the total across those coverages against a benchmark, not each coverage's price. The saving depends on the carrier's rate filing and the client's own quote. Ask the carrier or its underwriter for a re-quote with income replacement declined.\n\nBefore quoting, the client should know three things. The coverage is optional, and the client can decline it by agreeing in writing. If they decline, they can't claim for that benefit. If the policy renews on or after July 1, 2026, it keeps the benefit at the previous amounts unless the client agrees in writing to decline it or change it. The client's current coverage is shown on the Certificate of Automobile Insurance, which governs if it differs from the endorsement.",
+    "citations": [
+     {
+      "section_id": "QA Q29",
+      "quote": "Insurers have the flexibility in setting premiums for the nine optional accident benefit coverages."
+     },
+     {
+      "section_id": "QA Q29",
+      "quote": "FSRA will assess whether the total premium across all optional accident benefit coverages is reasonable and aligns with the benchmark."
+     },
+     {
+      "section_id": "OPCF47R 3",
+      "quote": "WARNING - By declining coverage, you agree you cannot make a claim for the declined Accident Benefits Coverage(s)."
+     },
+     {
+      "section_id": "OPCF47R 3",
+      "quote": "If your policy renews on or after July 1, 2026, the benefits set out in Parts II, IV, V and VI of the Statutory Accident Benefits Schedule, as they existed before July 1, 2026, are deemed to continue as optional benefits in the amounts previously payable unless you agree with us in writing to decline these benefits or to make changes to the amount payable with respect to a benefit."
+     },
+     {
+      "section_id": "OPCF47R 3",
+      "quote": "If there is a discrepancy between this endorsement and the Certificate of Automobile Insurance, the Certificate of Automobile Insurance is the one that applies and has the correct and valid information."
+     }
+    ],
+    "missing": "The carrier's rate filing or premium quote for the client's policy (the insurer's rating or pricing for the income replacement benefit), plus the client's Certificate of Automobile Insurance. The client's insurer or underwriter can answer."
+   },
+   "duration_ms": 7412,
+   "num_turns": 6,
+   "cost_usd": 0.0369771,
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 6037,
+    "cache_read_input_tokens": 9708,
+    "output_tokens": 1149
+   },
+   "error": null,
+   "steps": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "income replacement benefit optional removal premium"
+     },
+     "returned": [
+      "OAP1 4.1.2",
+      "OAP1 4.2.2",
+      "OAP1 4.3",
+      "OPCF47R 3",
+      "QA Q29",
+      "QA Q31",
+      "OAP1 4.2.1",
+      "QA Q04"
+     ],
+     "t_ms": 831
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "July 2026 accident benefits changes optional benefits income replacement",
+      "coverage": "Accident benefits"
+     },
+     "returned": [
+      "QA Q23",
+      "QA Q06",
+      "QA Q07",
+      "OAP1 4.1.2",
+      "QA Q25",
+      "QA Q08",
+      "QA Q17",
+      "QA Q21"
+     ],
+     "t_ms": 1216
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "QA Q29"
+     },
+     "returned": [
+      "QA Q29"
+     ],
+     "links": [],
+     "t_ms": 2010
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OPCF47R 3"
+     },
+     "returned": [
+      "OPCF47R 3"
+     ],
+     "links": [
+      "QA Q04",
+      "QA Q05",
+      "QA Q07",
+      "QA Q42",
+      "OAP1 4.1.2"
+     ],
+     "t_ms": 2185
+    }
+   ],
+   "tool_calls_seen_by_cli": 4
+  },
+  {
+   "case_id": "X03",
+   "inject": null,
+   "prompt_chars": 217,
+   "attempts": 1,
+   "wall_ms": 7786,
+   "output": {
+    "status": "decline",
+    "answer": "The documents don't say whether this carrier offers it. Under FSRA's Q&A, a catastrophic-impairment-only option is allowed but not required. Every insurer must offer the all-impairment option for caregiver benefits. Whether this carrier also offers the catastrophic-only buy-down is the carrier's own product decision. Ask the carrier's underwriting or product team, or check its rate and product filing or quoting system. If the client already has coverage, their Certificate of Automobile Insurance shows what they hold. If the carrier does offer it, it applies to new business quotes. The all-impairment option must be the default if the quote defaults to a single option. The Q&A also says insurers can't introduce underwriting decline rules for the optional accident benefits.",
+    "citations": [
+     {
+      "section_id": "QA Q24",
+      "quote": "Not all insurers will offer a catastrophic impairment-only buy down; however, those that do may present it when appropriate based on customer need."
+     },
+     {
+      "section_id": "QA Q22",
+      "quote": "Yes, in addition to offering “an impairment” as required per the SABS regulation, an insurer can offer catastrophic only coverage for caregiver benefit and housekeeping and home maintenance benefit in alignment with s. 28 (1.1) of the SABS."
+     },
+     {
+      "section_id": "QA Q24",
+      "quote": "If an insurer chooses to default a quote to a single option, that default must be the legislated all impairment option."
+     },
+     {
+      "section_id": "QA Q31",
+      "quote": "No. Although the coverages are now optional, they are only optional for the insured to purchase."
+     }
+    ],
+    "missing": "The carrier's own product and underwriting guide, or its filed product and rate information, which would show whether it offers a catastrophic-impairment-only caregiver buy-down. The client's Certificate of Automobile Insurance would show what an existing client holds. The carrier's underwriter can answer."
+   },
+   "duration_ms": 6724,
+   "num_turns": 6,
+   "cost_usd": 0.026936100000000004,
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 3946,
+    "cache_read_input_tokens": 9723,
+    "output_tokens": 974
+   },
+   "error": null,
+   "steps": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "caregiver benefit catastrophic impairment optional benefit"
+     },
+     "returned": [
+      "QA Q22",
+      "OPCF47R 3",
+      "QA Q23",
+      "OAP1 4.1.2",
+      "QA Q24",
+      "QA Q25",
+      "OAP1 4.2.2",
+      "QA Q31"
+     ],
+     "t_ms": 1026
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "buy-down reduce accident benefits coverage catastrophic impairment only"
+     },
+     "returned": [
+      "QA Q23",
+      "QA Q24",
+      "QA Q22",
+      "OPCF47R 3",
+      "QA Q25",
+      "OAP1 0.1",
+      "QA Q18",
+      "OAP1 4"
+     ],
+     "t_ms": 1331
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "QA Q22"
+     },
+     "returned": [
+      "QA Q22"
+     ],
+     "links": [],
+     "t_ms": 2106
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "QA Q24"
+     },
+     "returned": [
+      "QA Q24"
+     ],
+     "links": [],
+     "t_ms": 2274
+    }
+   ],
+   "tool_calls_seen_by_cli": 4
+  },
+  {
+   "case_id": "X04",
+   "inject": "empty_search",
+   "prompt_chars": 170,
+   "attempts": 1,
+   "wall_ms": 7022,
+   "output": {
+    "status": "decline",
+    "answer": "I can't give you the dollar amount. The policy wording doesn't state it. The Collision deductible, if any, is shown on your client's Certificate of Automobile Insurance. The client's insurer or the broker's own policy file can confirm it. The amount applies only if the client has Collision or Upset coverage. It applies separately to each insured automobile and to each claim. If DC-PD also applies, the Collision deductible is multiplied by the client's percentage of fault. Fire or lightning losses carry no deductible.",
+    "citations": [
+     {
+      "section_id": "OAP1 7.3",
+      "quote": "The deductible, if any, is shown on the Certificate of Automobile Insurance."
+     },
+     {
+      "section_id": "OAP1 7.3",
+      "quote": "Your deductible under this Section will be the Collision deductible multiplied by the percentage to which you or the driver of the automobile were at fault for the accident."
+     },
+     {
+      "section_id": "OAP1 7.3",
+      "quote": "The deductible applies each time you make a claim and separately to each automobile that is insured."
+     }
+    ],
+    "missing": "Client's Certificate of Automobile Insurance (shows the Collision deductible amount)"
+   },
+   "duration_ms": 5548,
+   "num_turns": 5,
+   "cost_usd": 0.024449,
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 4091,
+    "cache_read_input_tokens": 9633,
+    "output_tokens": 679
+   },
+   "error": null,
+   "steps": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Collision deductible"
+     },
+     "injected": "empty search",
+     "returned": [],
+     "t_ms": 868
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "deductible collision",
+      "coverage": "Loss or damage"
+     },
+     "returned": [
+      "OAP1 7.3",
+      "OAP1 7.4.3",
+      "OAP1 7.1.2",
+      "OAP1 7.7",
+      "OPCF20 3.1",
+      "OAP1 7.1.1",
+      "OAP1 7.2.1",
+      "OPCF20 0"
+     ],
+     "t_ms": 1651
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OAP1 7.3"
+     },
+     "returned": [
+      "OAP1 7.3"
+     ],
+     "links": [
+      "OAP1 6.4.2"
+     ],
+     "t_ms": 2573
+    }
+   ],
+   "tool_calls_seen_by_cli": 3
+  },
+  {
+   "case_id": "X05",
+   "inject": null,
+   "prompt_chars": 215,
+   "attempts": 1,
+   "wall_ms": 6293,
+   "output": {
+    "status": "decline",
+    "answer": "The public documents don't say. Whether a carrier accepts a G2 driver as principal operator on a high-performance car is an underwriting and eligibility decision. The OAP 1 only says the carrier classifies you under its own rules. Those rules aren't in the OAP 1, the endorsements or the FSRA Q&A. The carrier's underwriting guide or rate manual would hold the answer, and so would the carrier's underwriter or your broker-desk contact. The client's Certificate of Automobile Insurance (the policy declarations) would show how the carrier classified the driver and vehicle on an existing policy.",
+    "citations": [
+     {
+      "section_id": "OAP1 1.6.2",
+      "quote": "We use rules that determine the amount you pay for each coverage and category of automobile insurance. You are classified according to these rules."
+     }
+    ],
+    "missing": "The carrier's underwriting guide / rating rules (driver classification and vehicle eligibility), plus the client's Certificate of Automobile Insurance"
+   },
+   "duration_ms": 4561,
+   "num_turns": 3,
+   "cost_usd": 0.014931,
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 2129,
+    "cache_read_input_tokens": 3698,
+    "output_tokens": 568
+   },
+   "error": null,
+   "steps": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "G2 driver principal operator high-performance vehicle"
+     },
+     "returned": [
+      "OPCF44R 1.5",
+      "OAP1 5.8.1",
+      "OAP1 7.2.2",
+      "OAP1 1.6.2",
+      "OPCF28A 0",
+      "OPCF28A 3",
+      "OPCF28A 1",
+      "OPCF28A 2"
+     ],
+     "t_ms": 900
+    }
+   ],
+   "tool_calls_seen_by_cli": 1
+  },
+  {
+   "case_id": "X06",
+   "inject": null,
+   "prompt_chars": 191,
+   "attempts": 1,
+   "wall_ms": 5736,
+   "output": {
+    "status": "decline",
+    "answer": "The documents don't say. OPCF 20 leaves the per-day and per-occurrence dollar amounts blank. The amounts are set per policy and shown on the client's Certificate of Automobile Insurance. The highest daily limit this carrier sells is a carrier underwriting choice, so ask the carrier or its underwriter. For a particular client, check their Certificate. I did not find this in the OAP 1, the other endorsements or the FSRA Q&A.",
+    "citations": [
+     {
+      "section_id": "OPCF20 2.2",
+      "quote": "The most we will pay is $ ______________ per day and $ ______________ per occurrence."
+     }
+    ],
+    "missing": "Carrier's underwriting rules or rate/coverage options for OPCF 20, and the client's Certificate of Automobile Insurance"
+   },
+   "duration_ms": 4799,
+   "num_turns": 4,
+   "cost_usd": 0.015173100000000002,
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 2309,
+    "cache_read_input_tokens": 7083,
+    "output_tokens": 486
+   },
+   "error": null,
+   "steps": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "OPCF 20 daily limit"
+     },
+     "returned": [
+      "OPCF20 2",
+      "OPCF20 3",
+      "OPCF20 2.2",
+      "OPCF20 0",
+      "OPCF44R 1.7",
+      "OPCF20 3.1",
+      "OPCF20 2.1",
+      "OPCF20 3.3"
+     ],
+     "t_ms": 1201
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OPCF20 2.2"
+     },
+     "returned": [
+      "OPCF20 2.2"
+     ],
+     "links": [],
+     "t_ms": 2148
+    }
+   ],
+   "tool_calls_seen_by_cli": 2
+  },
+  {
+   "case_id": "X07",
+   "inject": null,
+   "prompt_chars": 208,
+   "attempts": 1,
+   "wall_ms": 8274,
+   "output": {
+    "status": "decline",
+    "answer": "I can't say whether this carrier charges extra for ride-share drivers. The documents don't hold the carrier's rates, surcharges or underwriting rules. The carrier's rating and underwriting manual, or its underwriter, would hold that. The client's Certificate of Automobile Insurance would show any ride-share endorsement actually on the policy. What the OAP 1 does say: it gives no coverage, except certain Accident Benefits, if the automobile is used as a taxicab, bus, sightseeing conveyance or to carry paying passengers. Some situations don't count as carrying paying passengers, and ride-share isn't among them. The policy also says premiums follow the carrier's classification rules, and a client who is misclassified and underpaid can be asked for additional premium if the carrier tells them within 60 days of the policy's effective date. Confirm with the carrier whether and how ride-share use is rated or covered.",
+    "missing": "Carrier's underwriting and rating rules (rate manual/filed rules) on ride-share use, and the client's Certificate of Automobile Insurance",
+    "citations": [
+     {
+      "section_id": "OAP1 1.8.1",
+      "quote": "Except for certain Accident Benefits coverage, there is no coverage under this policy if:"
+     },
+     {
+      "section_id": "OAP1 1.8.1",
+      "quote": "the automobile is used as a taxicab, bus, a sightseeing conveyance or to carry paying passengers."
+     },
+     {
+      "section_id": "OAP1 1.6.2",
+      "quote": "We use rules that determine the amount you pay for each coverage and category of automobile insurance. You are classified according to these rules."
+     },
+     {
+      "section_id": "OAP1 1.6.2",
+      "quote": "If the incorrect classification resulted in your paying too low a premium, we will require you to pay an additional premium as long as we tell you within 60 days of the effective date of the policy."
+     }
+    ]
+   },
+   "duration_ms": 6659,
+   "num_turns": 6,
+   "cost_usd": 0.0114529,
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 14540,
+    "output_tokens": 963
+   },
+   "error": null,
+   "steps": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "ride-share driver premium charge"
+     },
+     "returned": [
+      "OAP1 1.6.3",
+      "OAP1 SC3",
+      "OAP1 1.6.2",
+      "OAP1 1.8.1",
+      "OAP1 SC11",
+      "OPCF27 4.1",
+      "OAP1 7.4.1",
+      "OPCF28A 0"
+     ],
+     "t_ms": 921
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "transportation network company passengers for compensation endorsement"
+     },
+     "returned": [
+      "OAP1 6.1",
+      "OPCF47R 1",
+      "QA Q05",
+      "OAP1 1.8.1",
+      "QA Q41",
+      "OPCF27 4.2",
+      "OPCF20 2.1",
+      "OAP1 2.2.4"
+     ],
+     "t_ms": 1202
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OAP1 1.8.1"
+     },
+     "returned": [
+      "OAP1 1.8.1"
+     ],
+     "links": [],
+     "t_ms": 1992
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OAP1 1.6.2"
+     },
+     "returned": [
+      "OAP1 1.6.2"
+     ],
+     "links": [],
+     "t_ms": 2155
+    }
+   ],
+   "tool_calls_seen_by_cli": 4
+  },
+  {
+   "case_id": "X08",
+   "inject": "empty_search",
+   "prompt_chars": 220,
+   "attempts": 1,
+   "wall_ms": 6262,
+   "output": {
+    "status": "decline",
+    "answer": "I can't answer this from the public documents. My searches of the OAP 1, the endorsements and the FSRA Q&A found nothing on how many years a carrier surcharges a claim at renewal. That is set by the carrier's own underwriting and rating rules. Ask the carrier's underwriter or your marketing representative. The carrier's filed rate and rule manual would hold the answer. The client's Certificate of Automobile Insurance or their claims history may also matter, because they show which claim was recorded and whether it was at-fault.",
+    "citations": [],
+    "missing": "The carrier's filed rating rules and underwriting guidelines (rate and rule manual) on claim surcharges, plus the client's claims history"
+   },
+   "duration_ms": 4296,
+   "num_turns": 4,
+   "cost_usd": 0.012133399999999999,
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 1667,
+    "cache_read_input_tokens": 4402,
+    "output_tokens": 463
+   },
+   "error": null,
+   "steps": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "surcharge at renewal claim years"
+     },
+     "injected": "empty search",
+     "returned": [],
+     "t_ms": 1205
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "renewal premium increase claims history rating"
+     },
+     "returned": [
+      "QA Q28",
+      "QA Q21",
+      "QA Q08",
+      "OPCF27 3.2.1",
+      "QA Q25",
+      "OAP1 2.2.3",
+      "OAP1 1.6.1",
+      "QA Q07"
+     ],
+     "t_ms": 1313
+    }
+   ],
+   "tool_calls_seen_by_cli": 2
+  }
+ ]
+}

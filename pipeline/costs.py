@@ -3,7 +3,7 @@
 Cost is the CLI's own total_cost_usd per call (list price for the tokens it reports, including prompt
 caching). Latency is the CLI's duration_ms (model time for the whole answer, all tool turns included).
 """
-import json, statistics
+import json, re, statistics
 from collections import defaultdict
 from pathlib import Path
 
@@ -12,7 +12,7 @@ results = json.load(open(DATA / "results.json", encoding="utf-8"))
 groups = defaultdict(list)
 for t in sorted((DATA / "traces").glob("*.json")):
     d = json.load(open(t, encoding="utf-8"))
-    g = f"{'opus' if 'opus' in d['model'] else 'sonnet'}-{d['design']}"
+    g = re.sub(r"-r\d+$", "", d["label"])
     outcomes = {c["case_id"]: c["outcome"] for c in results[d["label"]]["cases"]}
     for r in d["cases"]:
         groups[g].append({"label": d["label"], "run": d["run"], "cost": r.get("cost_usd") or 0, "ms": r.get("duration_ms") or 0,
