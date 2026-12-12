@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env*
+_review_screenshots/
+raw/
+__pycache__/
+*.pyc
+.vercel/
+BRIEF.md
+data/index_raw.json
