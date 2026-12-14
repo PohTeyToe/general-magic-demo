@@ -22,7 +22,6 @@ export function Stage({ data, sel, setSel }: { data: Loaded; sel: Sel; setSel: (
 
   useEffect(() => {
     const same = lastQ.current === q
-    setDraft(null)
     lastQ.current = q
     setSameQ(same)
     const touring = playing && sel.kind === 'case' && !!sel.tour
@@ -54,6 +53,9 @@ export function Stage({ data, sel, setSel }: { data: Loaded; sel: Sel; setSel: (
     return () => stop.forEach((f) => f())
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selKey, playing])
+
+  // a new question replaces the visitor's draft; pausing (which reruns the effect above) must not
+  useEffect(() => setDraft(null), [selKey])
 
   // anything not started by the tour (a trap picked further down, a link) pauses it
   useEffect(() => { if (!(sel.kind === 'case' && sel.tour)) setPlaying(false) }, [sel])
@@ -95,7 +97,8 @@ export function Stage({ data, sel, setSel }: { data: Loaded; sel: Sel; setSel: (
         <form className={`ask-line phase-${phase}`} onSubmit={(e) => { e.preventDefault(); submit(draft ?? q) }}>
           <label htmlFor="own-q" className="who">{sel.kind === 'own' ? 'You asked' : 'Ask your own'}</label>
           <textarea id="own-q" rows={2} maxLength={240} spellCheck={false} value={draft ?? q.slice(0, typed)}
-            onFocus={(e) => { if (draft === null) { setPlaying(false); setDraft(q); const t = e.currentTarget; requestAnimationFrame(() => t.select()) } }}
+            placeholder="Type a question about an Ontario auto form"
+            onFocus={() => { if (draft === null) { setPlaying(false); setDraft('') } }}
             onChange={(e) => setDraft(e.target.value)}
             onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); submit(e.currentTarget.value) } }} />
           <div className="ask-foot">
