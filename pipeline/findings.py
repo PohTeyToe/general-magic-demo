@@ -75,7 +75,7 @@ a_dec = H["sonnet-A"]["declined"]["runs"]
 nm = {g: H[g]["by_type"]["nearmiss"] for g in ("sonnet-A", "sonnet-B", "opus-B")}
 ncar = H["sonnet-A"]["by_type"]["decline"]["n"]
 JF = json.load(open(DATA / "judge.json", encoding="utf-8"))
-REJUDGE_FLIPS = 5  # counted when the round 1 judge pass was compared with round 0 (see CHANGES.md); all on runs of the change, all right to wrong
+REJUDGE_FLIPS = 5  # counted when the 2026-12-12 judge pass was compared with the first one; all on runs of the change, all right to wrong
 
 out = {
     "written": "2026-12-12. Words written with Claude after reading the runs, revised after review round 1; numbers filled in by pipeline/findings.py.",

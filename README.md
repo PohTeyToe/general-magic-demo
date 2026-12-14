@@ -51,8 +51,7 @@ change 37, 37, 38. The change failed the regression gate, so it was not adopted.
 all 8 made-up carrier questions in every run, which is why the traps exist.
 
 This is not General Magic's system, data or carriers, and they did not ask for it. Nothing here is
-coverage advice. `CHANGES.md` lists what review round 1 changed in the 41-question eval, with the
-numbers before and after.
+coverage advice.
 
 ## Run it
 

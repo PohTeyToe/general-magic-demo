@@ -1,4 +1,4 @@
-"""Regression tests for the review findings of round 1 (see CHANGES.md).
+"""Regression tests for the fixes made on 2026-12-12.
 
   python -I pipeline/test_pipeline.py
 """
