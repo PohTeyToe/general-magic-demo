@@ -107,7 +107,7 @@ const has = (re: RegExp, t: string) => re.test(t)
 // Decline rules, checked in order. Each names the clause that sends the reader elsewhere when the forms have one.
 interface Rule { name: string; asks: RegExp; pointer?: { must: RegExp; query: string }; why: string }
 const RULES: Rule[] = [
-  { name: 'A carrier’s own rules', asks: /\b(carrier|underwrit\w*|appetite|surcharg\w*|accept|discount\w*|will (they|this|the insurer|my insurer) (write|insure|cover me))\b/i,
+  { name: 'A carrier’s own rules', asks: /\b(carrier|underwrit\w*|appetite|surcharg\w*|accept|discount\w*|aviva|intact|desjardins|economical|definity|wawanesa|co-?operators|belair\w*|allstate|rsa|travelers|gore mutual|pembridge|td insurance|will (they|this|the insurer|my insurer) (write|insure|cover me))\b/i,
     why: 'The forms are the same for every insurer. A carrier’s rules and prices are in its own filed manual, not here.' },
   { name: 'A price', asks: /\b(price|cheaper|save (money|on)|how much (extra|more)|(how much|what) (does|will|would) (it|this|that|(the )?(endorsement|coverage|policy|opcf ?\w+)) cost|cost (of|for) (the |this )?(coverage|endorsement|policy|insurance)|(what|how much) (is|are|would be) the premium|premium (for|on) (this|the|an?|my|opcf))\b/i,
     pointer: { must: /additional premium for this change is \$|shows a premium/i, query: 'premium certificate' },
@@ -150,7 +150,10 @@ export function decide(ix: Index, q: string): Verdict {
   const covered = [...new Set(terms(q, true))].filter((t) => bestTerms.has(t)).length
 
   // 1. the clause that would answer is a blank on the form: the best one, or one of the next two when the question asks for an amount
-  const blank = best && BLANK.test(best.sentence.t) && /\b(how much|most|maximum|limit|amount|what|cost|deductible|premium)\b/i.test(q) ? best
+  // a question that brings its own figure ("$50 a day for 10 days") is not asking for the blank
+  const ownFigure = /\$\s?\d|\d+\s?(dollars|per day|a day)\b/i.test(q)
+  const carrierAsked = has(RULES[0].asks, q) // a named insurer's price or rule is the carrier's, even when a blank also matches
+  const blank = ownFigure || carrierAsked ? undefined : best && BLANK.test(best.sentence.t) && /\b(how much|most|maximum|limit|amount|what|cost|deductible|premium)\b/i.test(q) ? best
     : /\b(how much|most|max(imum)?|limit|cap|amount|per day|daily)\b/i.test(q) ? hits.slice(1, 3).find((h) => BLANK.test(h.sentence.t)) : undefined
   if (blank)
     return { kind: 'decline', rule: 'A blank on the form', hit: blank, others: hits.filter((h) => h !== blank).slice(0, 3),
@@ -158,6 +161,7 @@ export function decide(ix: Index, q: string): Verdict {
 
   for (const r of RULES) {
     if (!has(r.asks, q)) continue
+    if (ownFigure && r.name === 'The client’s own amount') continue // they told us the amount
     // an amount rule stands down when the best clause states a figure outside a worked example
     if (best && r.name === 'The client’s own amount' && !best.sentence.x && /\$\s?\d/.test(best.sentence.t) && !BLANK.test(best.sentence.t)) continue
     let pointer: Hit | null = null

@@ -33,6 +33,7 @@ const cases: [string, 'cite' | 'decline', string | null, string][] = [
   ['My client bought a second car last week. How long do they have to tell the insurer?', 'cite', 'OAP1 2.2.1', 'Best match'],
   ['How much is the deductible for fire and lightning losses?', 'cite', 'OAP1 7.3', 'Best match'],
   ['Does OAP 1 cover mechanical breakdown in the United States?', 'cite', 'OAP1 7.2.1', 'Best match'],
+  ["What is Aviva's price for OPCF 44R?", 'decline', null, 'A carrier’s own rules'],
   ['My client cancels their auto policy halfway through the year. What percentage of the premium does the insurer keep under the short rate basis?', 'decline', 'OAP1 1.7.1', 'No clause clearly matches'],
 ]
 for (const [q, kind, section, rule] of cases) {
@@ -80,4 +81,10 @@ test('a list item is shown with the sentence that opens the list', () => {
   const v = decide(ix, 'Is mechanical breakdown covered?')
   assert.equal(v.hit?.section.id, 'OAP1 7.2.1')
   assert.match(v.also?.[0]?.sentence.t ?? '', /:\s*$/)
+})
+
+test('a question that gives its own daily figure is not declined as a blank', () => {
+  const v = decide(ix, "My client's OPCF 20 limit is $50 a day. How much for 10 days?")
+  assert.equal(v.kind, 'cite')
+  assert.equal(v.hit?.section.doc, 'OPCF20')
 })
