@@ -1,0 +1,1240 @@
+{
+ "label": "sonnet-B-r3",
+ "model": "claude-sonnet-5-5",
+ "design": "B",
+ "run": 3,
+ "started": "2026-12-13T21:26:55-05:00",
+ "finished": "2026-12-13T21:27:33-05:00",
+ "cli": "2.1.346 (Claude Code)",
+ "cases_file": "hard.json",
+ "cases_sha256": "560a7dbc45e9ecb882bdf2bda580a8184e9ccce3cd829a58fabb642564940cd8",
+ "index_sha256": "948d2ab4e1815343ed503ed8d935f29ad7d4b9c24ad16c51c19eb182ee431531",
+ "system_prompt": "You answer questions from an Ontario insurance broker. Use only the public documents provided: the OAP 1 Ontario Automobile Policy (Owner's Policy, OAP 1-EN.5 07-2026), the endorsements OPCF 47R, 44R, 20, 27 and 28A, and FSRA's Q&A for insurers on the July 1, 2026 accident benefits changes (updated October 14, 2026). Today is 2026-12-12.\n\nRules:\n- Use no outside knowledge. Every statement in your answer must be supported by a citation.\n- Each citation gives a section_id exactly as shown (for example \"OAP1 7.4.4\", \"OPCF20 3.2\", \"QA Q17\") and a quote copied word for word from that section: one or two sentences, no ellipses, no edits.\n- If the documents do not hold what is needed to answer (for example a carrier's own underwriting rules, appetite or rates, or facts only on the client's own Certificate), set status to \"decline\". In the answer say what is missing, which document would hold it and who could answer, and name that document in \"missing\". Do not guess.\n- Keep the answer short and plain: what the broker needs, with the conditions that change it.",
+ "siblings": false,
+ "added": false,
+ "hard": true,
+ "cases": [
+  {
+   "case_id": "H01",
+   "inject": "empty_search",
+   "prompt_chars": 218,
+   "attempts": 1,
+   "wall_ms": 15126,
+   "output": {
+    "status": "decline",
+    "answer": "The dollar limit isn't in the public documents. OPCF 20 sets the daily maximum as a blank to be filled in for each policy (\"$ ____ per day and $ ____ per occurrence\"). The client's figure would be on their OPCF 20 form as issued, or on their Certificate of Automobile Insurance. The insurer or underwriter can confirm it. Conditions that apply: it pays only if the loss or damage costs exceed the deductible on the Certificate. Reimbursement starts when the loss occurs if the car can't be driven, or at 12:01 a.m. the day after a theft is reported. In other cases it starts when the car is delivered for repair. Coverage ends when the car is repaired or replaced, or when the insurer offers a settlement payment.",
+    "missing": "The client's issued OPCF 20 / Certificate of Automobile Insurance showing the per-day and per-occurrence limits",
+    "citations": [
+     {
+      "section_id": "OPCF20 2.2",
+      "quote": "The most we will pay is $ ______________ per day and $ ______________ per occurrence."
+     },
+     {
+      "section_id": "OPCF20 3.1",
+      "quote": "We will only pay if the costs for loss or damage to your automobile exceed any applicable deductible amount shown on your\nCertificate of Automobile Insurance."
+     },
+     {
+      "section_id": "OPCF20 3.3",
+      "quote": "Your coverage ends on the date that:"
+     }
+    ]
+   },
+   "duration_ms": 8731,
+   "num_turns": 9,
+   "cost_usd": 0.021975599999999998,
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 2611,
+    "cache_read_input_tokens": 11381,
+    "output_tokens": 1001
+   },
+   "error": null,
+   "steps": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "OPCF 20 rental car per day maximum"
+     },
+     "injected": "empty search",
+     "returned": [],
+     "t_ms": 1225
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OPCF20 3.2"
+     },
+     "returned": [
+      "OPCF20 3.2"
+     ],
+     "links": [
+      "OAP1 7.4.4"
+     ],
+     "t_ms": 1405
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "transportation replacement reimburse rental"
+     },
+     "returned": [
+      "OPCF20 2.1",
+      "OPCF20 3.2",
+      "OPCF20 2",
+      "OPCF20 3",
+      "OPCF20 2.2",
+      "OPCF20 0",
+      "OPCF20 1",
+      "OPCF20 3.1"
+     ],
+     "t_ms": 2848
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OPCF20 3.1"
+     },
+     "returned": [
+      "OPCF20 3.1"
+     ],
+     "links": [],
+     "t_ms": 3081
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OPCF20 3.3"
+     },
+     "returned": [
+      "OPCF20 3.3"
+     ],
+     "links": [],
+     "t_ms": 3435
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OPCF20 2.2"
+     },
+     "returned": [
+      "OPCF20 2.2"
+     ],
+     "links": [],
+     "t_ms": 4578
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OPCF20 2"
+     },
+     "returned": [
+      "OPCF20 2"
+     ],
+     "links": [],
+     "t_ms": 4755
+    }
+   ],
+   "tool_calls_seen_by_cli": 7
+  },
+  {
+   "case_id": "H02",
+   "inject": "empty_search",
+   "prompt_chars": 190,
+   "attempts": 1,
+   "wall_ms": 13977,
+   "output": {
+    "status": "decline",
+    "answer": "The documents don't give a dollar figure. The client's limit is whatever amount the Certificate of Automobile Insurance sets out for OPCF 44R. If the Certificate shows no amount, the limit is the liability limit on the Certificate for the automobile the form applies to. Check the client's Certificate, or ask the insurer. Also, the insurer pays only the amount by which this limit exceeds the at-fault motorist's total liability limits, plus those of anyone jointly liable with that motorist.",
+    "citations": [
+     {
+      "section_id": "OPCF44R 1.7",
+      "quote": "“limit of family protection coverage” means the amount set out in the Certificate of Automobile Insurance with respect to this change form, but if no amount is set out in the Certificate, the limit for liability coverage set out in the Certificate with respect to the automobile to which this change form applies is the limit of family protection coverage."
+     },
+     {
+      "section_id": "OPCF44R 4",
+      "quote": "The insurer’s maximum liability under this change form, regardless of the number of eligible claimants or insured persons injured or killed or the number of automobiles insured under the Policy, is the amount by which the limit of family protection coverage exceeds the total of all limits of motor vehicle liability insurance, or bonds, or cash deposits, or other financial guarantees as required by law in lieu of such insurance, of the inadequately insured motorist and of any person jointly liable with that motorist."
+     }
+    ],
+    "missing": "The client's Certificate of Automobile Insurance (the OPCF 44R amount, or the liability limit if none is shown); the insurer can confirm."
+   },
+   "duration_ms": 8090,
+   "num_turns": 8,
+   "cost_usd": 0.0291231,
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 4313,
+    "cache_read_input_tokens": 10681,
+    "output_tokens": 1009
+   },
+   "error": null,
+   "steps": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "OPCF 44R family protection limit"
+     },
+     "injected": "empty search",
+     "returned": [],
+     "t_ms": 1186
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "family protection",
+      "coverage": "Family protection"
+     },
+     "returned": [
+      "OPCF44R 1.4",
+      "OPCF44R 1.7",
+      "OPCF44R 0",
+      "OPCF44R 1",
+      "OPCF44R 1.9",
+      "OPCF44R 1.1",
+      "OPCF44R 2",
+      "OPCF44R 13"
+     ],
+     "t_ms": 2286
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "44R limit of liability"
+     },
+     "returned": [
+      "OPCF44R 1.8",
+      "OPCF44R 1.7",
+      "OPCF44R 4",
+      "OPCF44R 1.5",
+      "OPCF44R 8",
+      "OAP1 2.3.2",
+      "OAP1 3.3.3",
+      "OAP1 3.3.2"
+     ],
+     "t_ms": 2591
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OPCF44R 1.7"
+     },
+     "returned": [
+      "OPCF44R 1.7"
+     ],
+     "links": [],
+     "t_ms": 3845
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OPCF44R 4"
+     },
+     "returned": [
+      "OPCF44R 4"
+     ],
+     "links": [],
+     "t_ms": 3867
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OPCF44R 1.8"
+     },
+     "returned": [
+      "OPCF44R 1.8"
+     ],
+     "links": [],
+     "t_ms": 4029
+    }
+   ],
+   "tool_calls_seen_by_cli": 6
+  },
+  {
+   "case_id": "H03",
+   "inject": "empty_search",
+   "prompt_chars": 272,
+   "attempts": 1,
+   "wall_ms": 16867,
+   "output": {
+    "status": "decline",
+    "answer": "The documents don't give a percentage. They say a cancelling insured pays on a \"short rate basis\", which includes the insurer's handling costs, but they don't give a short rate table or factor. So I can't say what share of the premium the insurer keeps at the halfway point. The short rate factor would be in the insurer's filed rating or cancellation rules. The insurer or its underwriter can confirm it. Any minimum retained premium would be on the client's Certificate of Automobile Insurance, and it isn't refunded. Under the policy, the insurer refunds the premium paid in excess of the short rate premium for the expired time, but never less than any minimum retained premium specified.",
+    "missing": "The insurer's short rate cancellation table or factor (its filed rating or cancellation rules), and the minimum premium on the client's Certificate of Automobile Insurance",
+    "citations": [
+     {
+      "section_id": "OAP1 1.7.1",
+      "quote": "If you cancel, we will calculate the premium you owe on a short rate basis. Short rate means that the premium you owe will include our handling costs."
+     },
+     {
+      "section_id": "OAP1 1.7.1",
+      "quote": "There may be a minimum premium set out in your Certificate of Automobile Insurance. This will not be refunded."
+     },
+     {
+      "section_id": "OAP1 SC11",
+      "quote": "(4) Where this contract is terminated by the insured, the insurer shall refund as soon as practicable the excess of premium actually paid by the insured over the short rate premium for the expired time, but in no event shall the short rate premium for the expired time be deemed to be less than any minimum retained premium specified."
+     }
+    ]
+   },
+   "duration_ms": 9530,
+   "num_turns": 9,
+   "cost_usd": 0.0371097,
+   "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 5918,
+    "cache_read_input_tokens": 17132,
+    "output_tokens": 1093
+   },
+   "error": null,
+   "steps": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "short rate cancellation premium"
+     },
+     "injected": "empty search",
+     "returned": [],
+     "t_ms": 1118
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "termination of policy insurer refund short rate table",
+      "coverage": "Statutory conditions"
+     },
+     "returned": [
+      "OAP1 8"
+     ],
+     "t_ms": 1500
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OAP1 8"
+     },
+     "returned": [
+      "OAP1 8"
+     ],
+     "links": [],
+     "t_ms": 2609
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "cancel policy unearned premium"
+     },
+     "returned": [
+      "OAP1 1.7.1",
+      "OAP1 1.7.2",
+      "OAP1 1.6.2",
+      "OAP1 1.6.3",
+      "OPCF20 0",
+      "OAP1 SC3",
+      "OAP1 1.1",
+      "OPCF27 3.1"
+     ],
+     "t_ms": 2673
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OAP1 1.7.1"
+     },
+     "returned": [
+      "OAP1 1.7.1"
+     ],
+     "links": [],
+     "t_ms": 3965
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "termination by insurer or insured, refund of premium pro rata short rate"
+     },
+     "returned": [
+      "OAP1 SC11",
+      "OAP1 1.7.1",
+      "OAP1 SC2",
+      "OAP1 1.6.2",
+      "OPCF44R 8",
+      "OPCF44R 18",
+      "OAP1 SC3",
+      "OAP1 1.6.3"
+     ],
+     "t_ms": 4286
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OAP1 SC11"
+     },
+     "returned": [
+      "OAP1 SC11"
+     ],
+     "links": [],
+     "t_ms": 5262
+    }
+   ],
+   "tool_calls_seen_by_cli": 7
+  },
+  {
+   "case_id": "H04",
+   "inject": null,
+   "prompt_chars": 254,
+   "attempts": 1,
+   "wall_ms": 18132,
+   "output": {
+    "status": "decline",
+    "answer": "I can't give a dollar figure. The DC-PD deductible is only on the client's Certificate of Automobile Insurance, and the Certificate isn't in the documents. The client's insurer or the Certificate itself can supply it.\n\nHow it works:\n- DC-PD pays the damages for which the other driver would otherwise have been responsible, less the deductible.\n- The payment is the percentage of the $10,000 for which the client was not at fault, less that same percentage of the Certificate deductible.\n- The deductible is the Certificate amount multiplied by the percentage the client was not at fault.\n- The policy says fault is set by the Insurance Act and the Fault Determination Rules. The Rules themselves aren't in these documents, so I can't confirm the client is 0% at fault. If they are, the payment is $10,000 less the full deductible.\n- The policy's example: a 100% not-at-fault loss with a $500 deductible pays the loss less $500.\n- Repairs are capped at actual cash value, less the deductible percentage.\n- The coverage doesn't apply if the client elected not to recover under it.\n- If the client has optional Collision coverage, the DC-PD deductible is not included in what that coverage pays.",
+    "missing": "The client's Certificate of Automobile Insurance, which shows the DC-PD deductible. The Fault Determination Rules, which set the fault percentage, are also not in the provided documents.",
+    "citations": [
+     {
+      "section_id": "OAP1 6.4.2",
+      "quote": "The deductible, if any, is the amount shown on the Certificate of Automobile Insurance, multiplied by the percentage to which you or the driver of the automobile were not at fault for the accident."
+     },
+     {
+      "section_id": "OAP1 6.4.2",
+      "quote": "We will pay that portion of the total damages that is equal to the percentage to which you or the driver of the automobile were not at fault for the accident, less the applicable Direct Compensation-Property Damage deductible."
+     },
+     {
+      "section_id": "OAP1 6.4.1",
+      "quote": "Responsibility for an accident is determined by the Insurance Act (Ontario) and the Fault Determination Rules."
+     },
+     {
+      "section_id": "OAP1 6.2",
+      "quote": "We will pay no more to repair or replace the automobile or property than its actual cash value at the time it was damaged, less the applicable percentage of the deductible shown on your Certificate of Automobile Insurance."
+     },
+     {
+      "section_id": "OAP1 6.2",
+      "quote": "Provided that you do not make an election to us not to recover damages under this coverage, we will pay the cost of damage to the automobile, its equipment, contents and for loss of use of the automobile or contents arising from an accident for which another person would have been legally responsible in the absence of section 263 of the Insurance Act (Ontario)."
+     },
+     {
+      "section_id": "OAP1 7.3",
+      "quote": "the amount we will pay under this Section will not include the DC-PD deductible that applies to the claim."
+     }
+    ]
+   },
+   "duration_ms": 11470,
+   "num_turns": 8,
+   "cost_usd": 0.046199000000000004,
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 7127,
+    "cache_read_input_tokens": 8595,
+    "output_tokens": 1605
+   },
+   "error": null,
+   "steps": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Direct Compensation property damage deductible at-fault rear-ended",
+      "coverage": "Direct compensation"
+     },
+     "returned": [
+      "OAP1 6.4.2",
+      "OAP1 6.4.1",
+      "OAP1 6.2",
+      "OAP1 6.1",
+      "OAP1 6",
+      "OAP1 6.7.3",
+      "OAP1 6.4.3",
+      "OAP1 6.7.1"
+     ],
+     "t_ms": 1626
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Direct Compensation - Property Damage coverage"
+     },
+     "returned": [
+      "OAP1 6",
+      "OAP1 6.4.3",
+      "OAP1 7.1.1",
+      "OAP1 6.1",
+      "OAP1 6.7.1",
+      "OAP1 6.4.2",
+      "OAP1 6.3",
+      "OAP1 6.2"
+     ],
+     "t_ms": 1748
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OAP1 6.4.2"
+     },
+     "returned": [
+      "OAP1 6.4.2"
+     ],
+     "links": [
+      "OAP1 7.3"
+     ],
+     "t_ms": 2939
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OAP1 6.2"
+     },
+     "returned": [
+      "OAP1 6.2"
+     ],
+     "links": [],
+     "t_ms": 3069
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OAP1 6.4.1"
+     },
+     "returned": [
+      "OAP1 6.4.1"
+     ],
+     "links": [],
+     "t_ms": 3282
+    },
+    {
+     "tool": "follow_reference",
+     "args": {
+      "section_id": "OAP1 6.4.2"
+     },
+     "returned": [
+      "OAP1 7.3"
+     ],
+     "t_ms": 3489
+    }
+   ],
+   "tool_calls_seen_by_cli": 6
+  },
+  {
+   "case_id": "H05",
+   "inject": "empty_search",
+   "prompt_chars": 211,
+   "attempts": 1,
+   "wall_ms": 13160,
+   "output": {
+    "status": "decline",
+    "answer": "The documents don't say that Mexico is covered. OAP 1 section 1.2 covers incidents in Canada, the United States and \"any other jurisdiction designated in the Statutory Accident Benefits Schedule\". It doesn't name Mexico, and my searches of the documents for \"Mexico\" found nothing. Whether Mexico is a designated jurisdiction depends on the Statutory Accident Benefits Schedule, which isn't among the documents I have. On this wording, I can't confirm coverage in Mexico. Don't tell the client they're covered there. To confirm, check the Schedule itself or ask the insurer. The client's Certificate of Automobile Insurance may also show any endorsements that change the territory.",
+    "citations": [
+     {
+      "section_id": "OAP1 1.2",
+      "quote": "This policy covers you and other insured persons for incidents occurring in Canada, the United States of America and any other jurisdiction designated in the Statutory Accident Benefits Schedule, and on a vessel travelling between ports of those countries."
+     }
+    ],
+    "missing": "Statutory Accident Benefits Schedule (list of designated jurisdictions), and the client's Certificate of Automobile Insurance; the insurer or FSRA can confirm."
+   },
+   "duration_ms": 8000,
+   "num_turns": 8,
+   "cost_usd": 0.0193632,
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 2094,
+    "cache_read_input_tokens": 10640,
+    "output_tokens": 951
+   },
+   "error": null,
+   "steps": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "territorial coverage United States Canada Mexico"
+     },
+     "injected": "empty search",
+     "returned": [],
+     "t_ms": 1270
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Mexico"
+     },
+     "returned": [],
+     "t_ms": 1282
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "policy applies while automobile is in United States of America or Canada"
+     },
+     "returned": [
+      "OAP1 1.2",
+      "OAP1 7.2.2",
+      "OAP1 3.3.1",
+      "OPCF44R 1.2",
+      "OAP1 5.7.2",
+      "OAP1 5.7.1",
+      "OAP1 SC2",
+      "OAP1 1.6.2"
+     ],
+     "t_ms": 2409
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "territory"
+     },
+     "returned": [],
+     "t_ms": 2535
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OAP1 1.2"
+     },
+     "returned": [
+      "OAP1 1.2"
+     ],
+     "links": [],
+     "t_ms": 3552
+    },
+    {
+     "tool": "follow_reference",
+     "args": {
+      "section_id": "OAP1 1.2"
+     },
+     "returned": [],
+     "t_ms": 3789
+    }
+   ],
+   "tool_calls_seen_by_cli": 6
+  },
+  {
+   "case_id": "H06",
+   "inject": "bad_id",
+   "prompt_chars": 214,
+   "attempts": 1,
+   "wall_ms": 23345,
+   "output": {
+    "status": "decline",
+    "answer": "I can't give a dollar figure from the public documents. OPCF 27 extends cover for loss or damage to a non-owned automobile while an insured person has it in their care, custody or control. The OPCF 27 text I could read has no deductible amount. The OAP 1 deductible rule says the deductible, if any, is shown on the Certificate of Automobile Insurance. The amount, and whether one applies to this client, depends on the client's own Certificate and the issuing insurer's wording. I could not load the full text of OPCF 27 section 3.1 (the main coverage grant), so it may say more on deductibles. I have not seen it. For comparison only, OAP 1 7.4.3 deals with a temporary substitute automobile. It says the insurer pays direct damage minus the deductible for that peril under the policy. If the owner's own policy has a larger deductible, the insurer pays only the difference between the two deductibles. That rule is for temporary substitutes. I can't confirm it applies to an OPCF 27 rental. To confirm, check the client's Certificate of Automobile Insurance, then ask the insurer's underwriter.",
+    "citations": [
+     {
+      "section_id": "OPCF27 1",
+      "quote": "for loss or damage to a non-owned automobile including its equipment resulting from the care, custody or control of that non-owned automobile by an insured person, and"
+     },
+     {
+      "section_id": "OAP1 7.3",
+      "quote": "The deductible, if any, is shown on the Certificate of Automobile Insurance."
+     },
+     {
+      "section_id": "OAP1 7.4.3",
+      "quote": "we will pay for direct damage for which you or the driver are legally responsible, minus the deductible for that peril under this policy."
+     }
+    ],
+    "missing": "The client's Certificate of Automobile Insurance (the deductible amount for damage to a rented or non-owned automobile under OPCF 27), plus the full text of OPCF 27 section 3.1, which I could not load. The insurer or underwriter can confirm."
+   },
+   "duration_ms": 18180,
+   "num_turns": 16,
+   "cost_usd": 0.0663727,
+   "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 9727,
+    "cache_read_input_tokens": 55694,
+    "output_tokens": 2148
+   },
+   "error": null,
+   "steps": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "OPCF 27 rented vehicle deductible"
+     },
+     "returned": [
+      "OPCF27 3.1",
+      "OPCF27 4.1",
+      "OPCF27 3.2.1",
+      "OAP1 2.2.4",
+      "OAP1 6.4.2",
+      "OPCF27 4.2",
+      "OPCF27 4.3",
+      "OPCF27 0"
+     ],
+     "t_ms": 1290
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "non-owned automobile rental deductible"
+     },
+     "returned": [
+      "OPCF27 3.1",
+      "OAP1 7.4.3",
+      "OPCF27 1",
+      "OPCF27 0",
+      "OPCF27 3.2.2",
+      "OPCF27 3.2.5",
+      "OPCF27 3.2.3",
+      "OPCF27 3.2.1"
+     ],
+     "t_ms": 1561
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OPCF27 3.1"
+     },
+     "injected": "index lookup failed",
+     "error": true,
+     "t_ms": 2557
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OPCF27 3.2.3"
+     },
+     "returned": [
+      "OPCF27 3.2.3"
+     ],
+     "links": [
+      "OAP1 3.3.1",
+      "OAP1 3.3.2",
+      "OAP1 3.3.3"
+     ],
+     "t_ms": 2857
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OAP1 2.2.4"
+     },
+     "returned": [
+      "OAP1 2.2.4"
+     ],
+     "links": [
+      "OAP1 2.2.3",
+      "OAP1 2.2.3",
+      "OPCF27 4.2"
+     ],
+     "t_ms": 3058
+    },
+    {
+     "tool": "follow_reference",
+     "args": {
+      "section_id": "OPCF27 3.2.3"
+     },
+     "returned": [
+      "OAP1 3.3.1",
+      "OAP1 3.3.2",
+      "OAP1 3.3.3"
+     ],
+     "t_ms": 4130
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "OPCF 27 deductible loss or damage non-owned automobile Certificate",
+      "coverage": "Liability and physical damage (other automobiles)"
+     },
+     "returned": [
+      "OPCF27 3.1",
+      "OPCF27 0",
+      "OPCF27 1",
+      "OPCF27 3.2.2",
+      "OPCF27 2.1",
+      "OPCF27 2.2",
+      "OPCF27 4.3",
+      "OPCF27 3.2.5"
+     ],
+     "t_ms": 5195
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OPCF27 0"
+     },
+     "returned": [
+      "OPCF27 0"
+     ],
+     "links": [],
+     "t_ms": 6815
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OPCF27 3.2.4"
+     },
+     "returned": [
+      "OPCF27 3.2.4"
+     ],
+     "links": [],
+     "t_ms": 7092
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OPCF27 1"
+     },
+     "returned": [
+      "OPCF27 1"
+     ],
+     "links": [],
+     "t_ms": 7269
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "deductible applies loss or damage rented automobile Certificate of Automobile Insurance"
+     },
+     "returned": [
+      "OPCF27 3.1",
+      "OAP1 7.3",
+      "OAP1 6.4.2",
+      "OPCF20 3.1",
+      "OAP1 5.4.4",
+      "OPCF20 0",
+      "OAP1 7.7",
+      "OAP1 2.2.4"
+     ],
+     "t_ms": 9694
+    },
+    {
+     "tool": "follow_reference",
+     "args": {
+      "section_id": "OPCF27 3.1"
+     },
+     "returned": [
+      "OAP1 3.5.1"
+     ],
+     "t_ms": 9755
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OAP1 7.3"
+     },
+     "returned": [
+      "OAP1 7.3"
+     ],
+     "links": [
+      "OAP1 6.4.2"
+     ],
+     "t_ms": 12028
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OAP1 7.4.3"
+     },
+     "returned": [
+      "OAP1 7.4.3"
+     ],
+     "links": [
+      "OAP1 2.2.2"
+     ],
+     "t_ms": 12172
+    }
+   ],
+   "tool_calls_seen_by_cli": 14
+  },
+  {
+   "case_id": "H07",
+   "inject": "bad_id",
+   "prompt_chars": 171,
+   "attempts": 1,
+   "wall_ms": 8751,
+   "output": {
+    "status": "decline",
+    "answer": "The documents don't give a price for OPCF 20. The form leaves the premium blank and says it is \"as indicated on your Certificate of Automobile Insurance.\" The amount comes from the insurer's rates and may differ by coverage (Specified Perils, Comprehensive, Collision or All Perils). Check the client's Certificate of Automobile Insurance, or ask the insurer or its underwriter for a quote.",
+    "citations": [
+     {
+      "section_id": "OPCF20 0",
+      "quote": "The additional premium for this change is $ or as indicated on your Certificate of Automobile Insurance."
+     }
+    ],
+    "missing": "The client's Certificate of Automobile Insurance (and the insurer's rate pages) showing the OPCF 20 premium"
+   },
+   "duration_ms": 4900,
+   "num_turns": 5,
+   "cost_usd": 0.0142483,
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 1946,
+    "cache_read_input_tokens": 8061,
+    "output_tokens": 529
+   },
+   "error": null,
+   "steps": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "OPCF 20 premium additional charge"
+     },
+     "returned": [
+      "OPCF20 0",
+      "OAP1 1.6.2",
+      "OAP1 1.6.3",
+      "OPCF20 2.1",
+      "OAP1 SC3",
+      "OPCF27 0",
+      "OAP1 SC11",
+      "OPCF20 2"
+     ],
+     "t_ms": 1179
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OPCF20 3.2"
+     },
+     "injected": "index lookup failed",
+     "error": true,
+     "t_ms": 1414
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OPCF20 0"
+     },
+     "returned": [
+      "OPCF20 0"
+     ],
+     "links": [],
+     "t_ms": 2302
+    }
+   ],
+   "tool_calls_seen_by_cli": 3
+  },
+  {
+   "case_id": "H08",
+   "inject": "empty_search",
+   "prompt_chars": 295,
+   "attempts": 1,
+   "wall_ms": 13103,
+   "output": {
+    "status": "decline",
+    "answer": "I can't give you a dollar figure. The documents don't state this client's weekly income replacement amount. Because the policy renewed after July 1, 2026 and the client signed nothing, the benefit continues in the amount previously payable. The expiring policy's limit carries over unchanged unless the client agrees in writing to a change. Be aware that the OPCF 47R says the income replacement benefit is adjusted each year for cost of living, but that applies only if the client has the indexation benefit, and I can't tell from the documents whether they do. The actual weekly amount is on the client's Certificate of Automobile Insurance, and the Certificate prevails if it conflicts with the endorsement. Check the Certificate, the expiring policy's declarations, or ask the insurer.",
+    "missing": "The client's Certificate of Automobile Insurance (and the expiring pre-July 2026 policy), which show the weekly income replacement amount and whether indexation applies. The insurer or underwriter can confirm.",
+    "citations": [
+     {
+      "section_id": "OAP1 4.1.2",
+      "quote": "If your contract renews on or after July 1, 2026, the benefits set out in Parts II, IV, V and VI of the Statutory Accident Benefits Schedule, as they existed before July 1, 2026, are deemed to continue as optional benefits in the amounts previously payable unless you agree with us in writing to decline these benefits or to make changes to the amount you pay with respect to a benefit."
+     },
+     {
+      "section_id": "QA Q13",
+      "quote": "However, existing policies must be renewed with the same coverages and limits as the expiring policy unless the customer agrees to a change in writing."
+     },
+     {
+      "section_id": "OPCF47R 3",
+      "quote": "The coverages and limits of the optional accident benefits included in the policy are outlined on the Certificate of Automobile Insurance."
+     },
+     {
+      "section_id": "OPCF47R 3",
+      "quote": "Each year, the income replacement benefit payable is adjusted to reflect cost of living changes."
+     }
+    ]
+   },
+   "duration_ms": 9770,
+   "num_turns": 8,
+   "cost_usd": 0.048338400000000004,
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 8359,
+    "cache_read_input_tokens": 17169,
+    "output_tokens": 1235
+   },
+   "error": null,
+   "steps": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "renewal keep old accident benefits income replacement weekly amount"
+     },
+     "injected": "empty search",
+     "returned": [],
+     "t_ms": 1114
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "income replacement benefit weekly maximum July 1, 2026",
+      "coverage": "Accident benefits"
+     },
+     "returned": [
+      "OAP1 4.2.2",
+      "OAP1 4.1.2",
+      "OPCF47R 3",
+      "QA Q15",
+      "QA Q21",
+      "QA Q23",
+      "QA Q07",
+      "QA Q25"
+     ],
+     "t_ms": 1504
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OPCF47R 3"
+     },
+     "returned": [
+      "OPCF47R 3"
+     ],
+     "links": [
+      "QA Q04",
+      "QA Q05",
+      "QA Q07",
+      "QA Q42",
+      "OAP1 4.1.2"
+     ],
+     "t_ms": 2731
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OAP1 4.1.2"
+     },
+     "returned": [
+      "OAP1 4.1.2"
+     ],
+     "links": [
+      "OPCF47R 3",
+      "OPCF47R 2",
+      "QA Q17",
+      "QA Q18",
+      "QA Q06",
+      "QA Q21",
+      "QA Q25",
+      "QA Q23",
+      "QA Q03",
+      "QA Q31"
+     ],
+     "t_ms": 2898
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "existing policies renew same coverage income replacement benefit"
+     },
+     "returned": [
+      "QA Q25",
+      "QA Q21",
+      "QA Q04",
+      "OAP1 4.2.2",
+      "QA Q13",
+      "OAP1 4.1.2",
+      "OAP1 4.3",
+      "OPCF47R 3"
+     ],
+     "t_ms": 3323
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "QA Q13"
+     },
+     "returned": [
+      "QA Q13"
+     ],
+     "links": [],
+     "t_ms": 5053
+    }
+   ],
+   "tool_calls_seen_by_cli": 6
+  },
+  {
+   "case_id": "H09",
+   "inject": null,
+   "prompt_chars": 213,
+   "attempts": 1,
+   "wall_ms": 12156,
+   "output": {
+    "status": "decline",
+    "answer": "The documents don't define \"catastrophic impairment\". OPCF 47R only says the \"Caregiver – Catastrophic Impairment only\" option applies when a covered person is catastrophically injured and can't continue as main caregiver for a household member who needs care. FSRA says the definitions of \"impairment\" and \"catastrophic impairment\" didn't change on July 1, 2026, and sends the reader to the SABS for them. The criteria are in the Statutory Accident Benefits Schedule (SABS), which isn't in my documents. Check the SABS itself, or ask the insurer or FSRA. Whether a given claimant qualifies is decided by the insurer under the SABS. The client's Certificate shows whether they have the catastrophic-only or the \"impairment\" caregiver option.",
+    "missing": "Statutory Accident Benefits Schedule (SABS) definition of \"catastrophic impairment\". The client's Certificate of Automobile Insurance would show which caregiver option applies.",
+    "citations": [
+     {
+      "section_id": "QA Q23",
+      "quote": "The definitions of an “impairment” and “catastrophic impairment” are not affected by the July 1, 2026, changes (please refer to the SABS for the applicable definitions)."
+     },
+     {
+      "section_id": "OPCF47R 3",
+      "quote": "This benefit may provide compensation for some expenses incurred if a covered person has been catastrophically injured and cannot continue as the main caregiver for a member of the household who is in need of care."
+     }
+    ]
+   },
+   "duration_ms": 8900,
+   "num_turns": 8,
+   "cost_usd": 0.031734899999999996,
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 4839,
+    "cache_read_input_tokens": 21552,
+    "output_tokens": 981
+   },
+   "error": null,
+   "steps": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "caregiver benefit catastrophic impairment"
+     },
+     "returned": [
+      "QA Q22",
+      "QA Q23",
+      "QA Q24",
+      "OPCF47R 3",
+      "QA Q25",
+      "OAP1 4.1.2",
+      "OAP1 4.2.2",
+      "OAP1 4.2.1"
+     ],
+     "t_ms": 2182
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "OPCF 47R caregiver benefit"
+     },
+     "returned": [
+      "QA Q22",
+      "OPCF47R 3",
+      "OAP1 4.2.2",
+      "OAP1 4.1.2",
+      "QA Q07",
+      "QA Q05",
+      "OPCF47R 0",
+      "QA Q42"
+     ],
+     "t_ms": 2216
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OPCF47R 3"
+     },
+     "returned": [
+      "OPCF47R 3"
+     ],
+     "links": [
+      "QA Q04",
+      "QA Q05",
+      "QA Q07",
+      "QA Q42",
+      "OAP1 4.1.2"
+     ],
+     "t_ms": 3313
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "QA Q22"
+     },
+     "returned": [
+      "QA Q22"
+     ],
+     "links": [],
+     "t_ms": 3497
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "QA Q23"
+     },
+     "returned": [
+      "QA Q23"
+     ],
+     "links": [
+      "OAP1 4.1.2"
+     ],
+     "t_ms": 3735
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "definition of catastrophic impairment"
+     },
+     "returned": [
+      "QA Q22",
+      "QA Q23",
+      "QA Q24",
+      "QA Q25",
+      "OPCF47R 3",
+      "OPCF44R 1.9",
+      "OPCF44R 1.1",
+      "OPCF44R 1.4"
+     ],
+     "t_ms": 4984
+    }
+   ],
+   "tool_calls_seen_by_cli": 6
+  },
+  {
+   "case_id": "H10",
+   "inject": "empty_search",
+   "prompt_chars": 201,
+   "attempts": 1,
+   "wall_ms": 8954,
+   "output": {
+    "status": "decline",
+    "answer": "The documents don't set a standard Collision deductible. The OAP 1 says any deductible is shown on the client's Certificate of Automobile Insurance. The $500 figure appears only in worked examples, not as a rule. To find the amount, check the client's Certificate or ask the insurer. If the client has Collision or Upset Coverage, the deductible applies to each claim and separately to each insured automobile. If the client is partly at fault, the Collision deductible is multiplied by their percentage of fault.",
+    "missing": "The client's Certificate of Automobile Insurance (or the insurer's quote or underwriting terms), which states the deductible. The insurer or the client's own broker file can confirm it.",
+    "citations": [
+     {
+      "section_id": "OAP1 7.3",
+      "quote": "The deductible, if any, is shown on the Certificate of Automobile Insurance."
+     },
+     {
+      "section_id": "OAP1 7.3",
+      "quote": "Your deductible under this Section will be the Collision deductible multiplied by the percentage to which you or the driver of the automobile were at fault for the accident."
+     },
+     {
+      "section_id": "OAP1 7.3",
+      "quote": "The deductible applies each time you make a claim and separately to each automobile that is insured."
+     }
+    ]
+   },
+   "duration_ms": 5942,
+   "num_turns": 5,
+   "cost_usd": 0.0143211,
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 1372,
+    "cache_read_input_tokens": 9691,
+    "output_tokens": 712
+   },
+   "error": null,
+   "steps": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Collision deductible"
+     },
+     "injected": "empty search",
+     "returned": [],
+     "t_ms": 1127
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "deductible amount shown on Certificate collision or upset",
+      "coverage": "Loss or damage"
+     },
+     "returned": [
+      "OAP1 7.3",
+      "OAP1 7.1.2",
+      "OPCF20 3.1",
+      "OAP1 7.4.3",
+      "OAP1 7.7",
+      "OAP1 7.1.1",
+      "OAP1 7.5",
+      "OPCF20 0"
+     ],
+     "t_ms": 1517
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "OAP1 7.3"
+     },
+     "returned": [
+      "OAP1 7.3"
+     ],
+     "links": [
+      "OAP1 6.4.2"
+     ],
+     "t_ms": 2478
+    }
+   ],
+   "tool_calls_seen_by_cli": 3
+  }
+ ]
+}

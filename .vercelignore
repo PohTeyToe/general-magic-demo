@@ -9,3 +9,6 @@ data/index_raw.json
 .run_*.log
 .dev.log
 __pycache__
+PRODUCT.md
+REVIEW.md
+ISSUE_DRAFT.md

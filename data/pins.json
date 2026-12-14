@@ -1,0 +1,1248 @@
+{
+ "note": "The traced key, 2026-12-13. 38 of the 45 questions in cases.json are pinned to the clause or clauses that hold the answer, quoted word for word from the FSRA text. For an answer, the pin is the sentence that holds the answer. For a decline, the pin is the sentence that sends the reader elsewhere, when the forms have one; the carrier questions have none, because the forms never mention a carrier's own rules. Pins were picked by reading each question's required sections, after the runs. pipeline/key.py checks every quote is in its section and finds it on the PDF page. The scores on the site still use the original Claude-written key in cases.json and the model judge; the pins let a reader check that key against the form.",
+ "pins": {
+  "S01": [
+   {
+    "section": "OAP1 1.7.1",
+    "doc": "OAP1",
+    "quote": "If you cancel, we will calculate the premium you owe on a short rate basis.",
+    "rects": [
+     [
+      13,
+      219.8,
+      156.2,
+      571.8,
+      20.4
+     ]
+    ]
+   },
+   {
+    "section": "OAP1 1.7.1",
+    "doc": "OAP1",
+    "quote": "There may be a minimum premium set out in your Certificate of Automobile Insurance. This will not be refunded.",
+    "rects": [
+     [
+      13,
+      219.8,
+      225.9,
+      673.1,
+      20.4
+     ],
+     [
+      13,
+      219.8,
+      243.2,
+      203.1,
+      20.4
+     ]
+    ]
+   }
+  ],
+  "S02": [
+   {
+    "section": "OAP1 2.2.1",
+    "doc": "OAP1",
+    "quote": "We will cover an additional automobile as long as: • we insure all automobiles you own, and • any claim you make for the additional automobile is made against a coverage we provide for all your other automobiles.",
+    "rects": [
+     [
+      18,
+      406.1,
+      138.8,
+      398.8,
+      20.4
+     ],
+     [
+      18,
+      278.6,
+      174.4,
+      307.1,
+      20.4
+     ],
+     [
+      18,
+      278.6,
+      193.3,
+      617.7,
+      20.4
+     ],
+     [
+      18,
+      278.6,
+      210.2,
+      304.9,
+      21.0
+     ]
+    ]
+   },
+   {
+    "section": "OAP1 2.2.1",
+    "doc": "OAP1",
+    "quote": "Your newly acquired automobile(s) will be insured as long as you inform us within 14 days from the time of delivery and pay any additional premium required.",
+    "rects": [
+     [
+      18,
+      219.8,
+      245.0,
+      661.2,
+      20.4
+     ],
+     [
+      18,
+      219.8,
+      262.6,
+      571.4,
+      20.4
+     ]
+    ]
+   }
+  ],
+  "S03": [
+   {
+    "section": "OAP1 4.2.1",
+    "doc": "OAP1",
+    "quote": "Anyone applying for Accident Benefits must tell us within 7 days of the accident or as soon after that as possible.",
+    "rects": [
+     [
+      33,
+      185.5,
+      555.5,
+      722.0,
+      20.4
+     ],
+     [
+      33,
+      185.5,
+      572.9,
+      165.7,
+      20.4
+     ]
+    ]
+   },
+   {
+    "section": "OAP1 4.2.1",
+    "doc": "OAP1",
+    "quote": "The person applying for the benefits must send us the completed application within 30 days of receiving it.",
+    "rects": [
+     [
+      33,
+      185.5,
+      625.3,
+      722.6,
+      20.4
+     ],
+     [
+      33,
+      185.5,
+      642.4,
+      93.5,
+      20.4
+     ]
+    ]
+   }
+  ],
+  "S04": [
+   {
+    "section": "OAP1 7.4.4",
+    "doc": "OAP1",
+    "quote": "We won't cover these costs until 72 hours after the theft has been reported to us or to the police.",
+    "rects": [
+     [
+      55,
+      186.9,
+      481.2,
+      696.0,
+      20.4
+     ],
+     [
+      55,
+      186.9,
+      498.6,
+      52.7,
+      20.4
+     ]
+    ]
+   },
+   {
+    "section": "OAP1 7.4.4",
+    "doc": "OAP1",
+    "quote": "The most we will pay in either case for such expenses is $900.",
+    "rects": [
+     [
+      55,
+      186.9,
+      550.7,
+      499.4,
+      21.0
+     ]
+    ]
+   }
+  ],
+  "S05": [
+   {
+    "section": "OAP1 3.3.2",
+    "doc": "OAP1",
+    "quote": "The limit under your policy is shown on the Certificate of Automobile Insurance.",
+    "rects": [
+     [
+      26,
+      531.2,
+      358.2,
+      344.4,
+      20.4
+     ],
+     [
+      26,
+      186.3,
+      375.6,
+      288.4,
+      20.4
+     ]
+    ]
+   },
+   {
+    "section": "OAP1 3.3.2",
+    "doc": "OAP1",
+    "quote": "You will be responsible for the remaining $100,000 of the judgment and any interest owed on that.",
+    "rects": [
+     [
+      26,
+      671.6,
+      593.3,
+      92.6,
+      20.4
+     ],
+     [
+      26,
+      163.5,
+      610.8,
+      638.6,
+      20.4
+     ],
+     [
+      26,
+      163.5,
+      628.2,
+      33.5,
+      20.4
+     ]
+    ]
+   }
+  ],
+  "S06": [
+   {
+    "section": "OAP1 7.3",
+    "doc": "OAP1",
+    "quote": "Under the optional coverage, we will pay $11,500 ($12,000 less $500, the deductible).",
+    "rects": [
+     [
+      52,
+      189.8,
+      218.2,
+      579.9,
+      20.4
+     ],
+     [
+      52,
+      189.8,
+      235.6,
+      91.2,
+      20.4
+     ]
+    ]
+   }
+  ],
+  "S07": [
+   {
+    "section": "OAP1 5.7.1",
+    "doc": "OAP1",
+    "quote": "for the first $300 worth of accidental damage to the automobile and its contents.",
+    "rects": [
+     [
+      41,
+      325.1,
+      230.3,
+      537.8,
+      20.4
+     ],
+     [
+      41,
+      325.1,
+      247.3,
+      68.8,
+      20.4
+     ]
+    ]
+   },
+   {
+    "section": "OAP1 5.7.1",
+    "doc": "OAP1",
+    "quote": "any amount over $25,000 in any one accident for damage to the automobile and its contents.",
+    "rects": [
+     [
+      41,
+      325.1,
+      283.3,
+      577.5,
+      20.4
+     ],
+     [
+      41,
+      325.1,
+      300.6,
+      126.9,
+      20.4
+     ]
+    ]
+   }
+  ],
+  "S08": [
+   {
+    "section": "OAP1 4.2.2",
+    "doc": "OAP1",
+    "quote": "we will notify you that you must choose which benefit you will receive.",
+    "rects": [
+     [
+      34,
+      279.6,
+      434.8,
+      561.0,
+      20.4
+     ]
+    ]
+   },
+   {
+    "section": "OAP1 4.2.2",
+    "doc": "OAP1",
+    "quote": "You or other insured persons will have 30 days to make your choice.",
+    "rects": [
+     [
+      34,
+      847.1,
+      452.3,
+      54.8,
+      20.4
+     ],
+     [
+      34,
+      185.5,
+      469.7,
+      479.4,
+      20.4
+     ]
+    ]
+   }
+  ],
+  "S09": [
+   {
+    "section": "OPCF20 3.2",
+    "doc": "OPCF20",
+    "quote": "In all other cases, we will reimburse you from the time your automobile is delivered for repair due to loss or damage.",
+    "rects": [
+     [
+      1,
+      187.3,
+      654.0,
+      669.9,
+      9.4
+     ]
+    ]
+   },
+   {
+    "section": "OPCF20 3.3",
+    "doc": "OPCF20",
+    "quote": "your automobile is repaired or replaced; or",
+    "rects": [
+     [
+      1,
+      216.7,
+      707.6,
+      245.7,
+      9.4
+     ]
+    ]
+   },
+   {
+    "section": "OPCF20 3.3",
+    "doc": "OPCF20",
+    "quote": "we offer you a payment to settle the claim.",
+    "rects": [
+     [
+      1,
+      216.7,
+      719.2,
+      245.1,
+      9.4
+     ]
+    ]
+   }
+  ],
+  "S10": [
+   {
+    "section": "OPCF47R 2",
+    "doc": "OPCF47R",
+    "quote": "We also agree not to rely on the priority of payment rules in Section 268 of the Insurance Act.",
+    "rects": [
+     [
+      1,
+      63.5,
+      567.8,
+      673.0,
+      17.2
+     ]
+    ]
+   }
+  ],
+  "S11": [
+   {
+    "section": "OPCF47R 3",
+    "doc": "OPCF47R",
+    "quote": "If there is a discrepancy between this endorsement and the Certificate of Automobile Insurance, the Certificate of Automobile Insurance is the one that applies and has the correct and valid information.",
+    "rects": [
+     [
+      4,
+      806.3,
+      753.4,
+      133.3,
+      22.3
+     ],
+     [
+      4,
+      49.1,
+      773.0,
+      880.8,
+      22.3
+     ],
+     [
+      4,
+      49.1,
+      792.6,
+      95.4,
+      22.3
+     ]
+    ]
+   }
+  ],
+  "S12": [
+   {
+    "section": "QA Q31",
+    "doc": "QA",
+    "quote": "No. Although the coverages are now optional, they are only optional for the insured to purchase."
+   }
+  ],
+  "S13": [
+   {
+    "section": "OAP1 7.4.3",
+    "doc": "OAP1",
+    "quote": "In settling the matter, we will pay $300 ($800 less $500).",
+    "rects": [
+     [
+      55,
+      564.9,
+      114.2,
+      224.9,
+      20.4
+     ],
+     [
+      55,
+      189.8,
+      131.7,
+      212.9,
+      20.4
+     ]
+    ]
+   }
+  ],
+  "S14": [
+   {
+    "section": "OAP1 4.2.1",
+    "doc": "OAP1",
+    "quote": "We must pay the Income Replacement Benefit, Non-Earner Benefit, Caregiver Benefit and Housekeeping and Home Maintenance Benefit within 10 business days of receiving the complete application, provided you have purchased these benefits.",
+    "rects": [
+     [
+      33,
+      178.8,
+      851.2,
+      709.8,
+      20.4
+     ],
+     [
+      33,
+      178.8,
+      868.3,
+      686.7,
+      20.4
+     ],
+     [
+      33,
+      178.8,
+      885.6,
+      521.0,
+      20.4
+     ]
+    ]
+   }
+  ],
+  "M01": [
+   {
+    "section": "OPCF20 3.2",
+    "doc": "OPCF20",
+    "quote": "12:01 a.m. of the day following your report to us or the police that your automobile has been stolen.",
+    "rects": [
+     [
+      1,
+      216.7,
+      627.3,
+      572.8,
+      9.4
+     ]
+    ]
+   },
+   {
+    "section": "OPCF20 2.3",
+    "doc": "OPCF20",
+    "quote": "But, we will not pay less than the limits described in that section.",
+    "rects": [
+     [
+      1,
+      275.3,
+      495.1,
+      371.3,
+      11.3
+     ]
+    ]
+   }
+  ],
+  "M02": [
+   {
+    "section": "OPCF28A 1",
+    "doc": "OPCF28A",
+    "quote": "Except for certain Accident Benefits, it excludes all coverage when the person (the 'Excluded Driver') named in paragraph 3 below drives the automobile(s) described in paragraph 2 below.",
+    "rects": [
+     [
+      1,
+      528.6,
+      346.9,
+      292.0,
+      13.8
+     ],
+     [
+      1,
+      176.5,
+      358.5,
+      675.4,
+      13.8
+     ],
+     [
+      1,
+      176.5,
+      370.1,
+      111.5,
+      13.8
+     ]
+    ]
+   },
+   {
+    "section": "OAP1 4.3",
+    "doc": "OAP1",
+    "quote": "were driving an automobile which they were specifically excluded from driving under this policy;",
+    "rects": [
+     [
+      34,
+      243.9,
+      695.8,
+      661.4,
+      20.4
+     ],
+     [
+      34,
+      243.9,
+      713.0,
+      87.8,
+      20.4
+     ]
+    ]
+   }
+  ],
+  "M03": [
+   {
+    "section": "OAP1 3.5.1",
+    "doc": "OAP1",
+    "quote": "or in the care, custody or control of you or other insured persons.",
+    "rects": [
+     [
+      29,
+      802.5,
+      579.2,
+      108.6,
+      20.4
+     ],
+     [
+      29,
+      231.4,
+      596.7,
+      396.9,
+      20.4
+     ]
+    ]
+   },
+   {
+    "section": "OPCF27 3.1",
+    "doc": "OPCF27",
+    "quote": "we will provide coverage for the liability imposed by law or assumed by any written agreement for loss or damage to a non-owned automobile",
+    "rects": [
+     [
+      1,
+      414.4,
+      599.3,
+      487.6,
+      10.5
+     ],
+     [
+      1,
+      187.1,
+      612.4,
+      425.0,
+      10.5
+     ]
+    ]
+   }
+  ],
+  "M04": [
+   {
+    "section": "OPCF44R 4",
+    "doc": "OPCF44R",
+    "quote": "is the amount by which the limit of family protection coverage exceeds the total of all limits of motor vehicle liability",
+    "rects": [
+     [
+      2,
+      234.5,
+      92.9,
+      523.8,
+      7.0
+     ]
+    ]
+   }
+  ],
+  "M05": [
+   {
+    "section": "OPCF44R 9",
+    "doc": "OPCF44R",
+    "quote": "The amount that an eligible claimant is entitled to recover shall be determined in accordance with the procedures set forth for determination of the issues of quantum and liability under Section 5 of the Policy",
+    "rects": [
+     [
+      2,
+      117.6,
+      363.2,
+      774.5,
+      7.0
+     ],
+     [
+      2,
+      117.6,
+      372.0,
+      168.1,
+      7.0
+     ]
+    ]
+   }
+  ],
+  "M06": [
+   {
+    "section": "OAP1 4.1.2",
+    "doc": "OAP1",
+    "quote": "the named insured, the spouse of the named insured, the dependants of the named insured and of the named insured's spouse",
+    "rects": [
+     [
+      32,
+      696.3,
+      101.8,
+      257.1,
+      20.4
+     ],
+     [
+      32,
+      120.8,
+      119.2,
+      718.4,
+      20.4
+     ]
+    ]
+   },
+   {
+    "section": "QA Q06",
+    "doc": "QA",
+    "quote": "persons listed as drivers of the insured automobile"
+   }
+  ],
+  "M07": [
+   {
+    "section": "OPCF28A 4",
+    "doc": "OPCF28A",
+    "quote": "I may be held personally liable for injuries or damage caused by the Excluded Driver;",
+    "rects": [
+     [
+      1,
+      235.3,
+      816.3,
+      489.5,
+      13.8
+     ]
+    ]
+   }
+  ],
+  "M08": [
+   {
+    "section": "OAP1 7.3",
+    "doc": "OAP1",
+    "quote": "In sum: You receive $11,650.",
+    "rects": [
+     [
+      52,
+      186.7,
+      594.7,
+      229.6,
+      20.4
+     ]
+    ]
+   }
+  ],
+  "M09": [
+   {
+    "section": "OAP1 5.7.1",
+    "doc": "OAP1",
+    "quote": "We will not pay more than the minimum limits for automobile liability insurance in the jurisdiction in which the accident happens.",
+    "rects": [
+     [
+      40,
+      266.3,
+      521.8,
+      652.7,
+      20.4
+     ],
+     [
+      40,
+      266.3,
+      539.2,
+      358.6,
+      20.4
+     ]
+    ]
+   },
+   {
+    "section": "OPCF44R 1.5",
+    "doc": "OPCF44R",
+    "quote": "the driver or owner of an uninsured automobile or unidentified automobile",
+    "rects": [
+     [
+      1,
+      196.1,
+      324.9,
+      338.2,
+      7.0
+     ]
+    ]
+   }
+  ],
+  "M10": [
+   {
+    "section": "OPCF27 4.2",
+    "doc": "OPCF27",
+    "quote": "when the other automobile is being used for personal purposes and only if it is rented for no more than 7 days.",
+    "rects": [
+     [
+      2,
+      411.2,
+      672.6,
+      507.6,
+      10.5
+     ],
+     [
+      2,
+      185.4,
+      685.7,
+      205.2,
+      10.5
+     ]
+    ]
+   },
+   {
+    "section": "OPCF27 3.2.1",
+    "doc": "OPCF27",
+    "quote": "The coverage applies only to an automobile with a Gross Vehicle Weight Rating (GVWR) of 4,500 kilograms or less.",
+    "rects": [
+     [
+      2,
+      243.3,
+      76.8,
+      636.0,
+      10.5
+     ],
+     [
+      2,
+      243.3,
+      89.8,
+      114.4,
+      10.5
+     ]
+    ]
+   }
+  ],
+  "M11": [
+   {
+    "section": "OPCF47R 3",
+    "doc": "OPCF47R",
+    "quote": "The policyholder may purchase previously declined accident benefits coverage or otherwise change their coverage selection at any time during the term of this policy",
+    "rects": [
+     [
+      4,
+      148.0,
+      792.6,
+      797.9,
+      22.3
+     ],
+     [
+      4,
+      49.1,
+      812.2,
+      119.3,
+      22.3
+     ]
+    ]
+   },
+   {
+    "section": "OPCF47R 3",
+    "doc": "OPCF47R",
+    "quote": "These purchases will only apply from the date the insurer adjusts the premiums going forward.",
+    "rects": [
+     [
+      4,
+      727.0,
+      812.2,
+      207.0,
+      22.3
+     ],
+     [
+      4,
+      49.1,
+      831.9,
+      315.8,
+      22.3
+     ]
+    ]
+   }
+  ],
+  "D01": [
+   {
+    "section": "OAP1 4.1.2",
+    "doc": "OAP1",
+    "quote": "are deemed to continue as optional benefits in the amounts previously payable unless you agree with us in writing to decline these benefits",
+    "rects": [
+     [
+      32,
+      706.7,
+      189.1,
+      203.5,
+      20.4
+     ],
+     [
+      32,
+      120.8,
+      206.5,
+      807.3,
+      20.4
+     ],
+     [
+      32,
+      120.8,
+      223.9,
+      61.9,
+      20.4
+     ]
+    ]
+   }
+  ],
+  "D02": [
+   {
+    "section": "OPCF47R 3",
+    "doc": "OPCF47R",
+    "quote": "WARNING - By declining coverage, you agree you cannot make a claim for the declined Accident Benefits Coverage(s).",
+    "rects": [
+     [
+      2,
+      49.1,
+      85.0,
+      857.1,
+      28.1
+     ]
+    ]
+   }
+  ],
+  "D03": [
+   {
+    "section": "QA Q21",
+    "doc": "QA",
+    "quote": "If a customer requests options before their renewal date (including at the time of vehicle additions or substitutions), a process must be in place to provide optionality."
+   }
+  ],
+  "D04": [
+   {
+    "section": "QA Q18",
+    "doc": "QA",
+    "quote": "If a renewing customer chooses to opt out, they will be subject to the post-July 2026 coverages, limits, and bundles available."
+   }
+  ],
+  "D05": [
+   {
+    "section": "QA Q25",
+    "doc": "QA",
+    "quote": "On or after July 1, 2026, all existing policies will renew with the same coverage as they had prior to July 1, 2026, until the customer elects to make changes."
+   }
+  ],
+  "D06": [
+   {
+    "section": "QA Q24",
+    "doc": "QA",
+    "quote": "For all new business quotes effective on or after July 1, 2026, insurers are required to offer the legislated standard of all impairment for these coverages."
+   }
+  ],
+  "D07": [
+   {
+    "section": "QA Q17",
+    "doc": "QA",
+    "quote": "There is no time limit."
+   },
+   {
+    "section": "QA Q17",
+    "doc": "QA",
+    "quote": "Expiring policies must renew with pre-July 2026 coverages and limits until the consumer agrees to make changes in writing as per SABS regulation."
+   }
+  ],
+  "D08": [
+   {
+    "section": "QA Q07",
+    "doc": "QA",
+    "quote": "No. On July 1, 2026, FSRA does not require insurers to add the OPCF 47R immediately to any policy effective before July 1, 2026."
+   }
+  ],
+  "X01": [],
+  "X02": [],
+  "X03": [],
+  "X05": [],
+  "X06": [],
+  "X07": [],
+  "X08": [],
+  "X04": [
+   {
+    "section": "OAP1 7.3",
+    "doc": "OAP1",
+    "quote": "The deductible, if any, is shown on the Certificate of Automobile Insurance.",
+    "rects": [
+     [
+      51,
+      784.1,
+      486.5,
+      139.9,
+      20.4
+     ],
+     [
+      51,
+      128.0,
+      503.9,
+      453.9,
+      20.4
+     ]
+    ]
+   }
+  ],
+  "N01": [
+   {
+    "section": "OPCF47R 2",
+    "doc": "OPCF47R",
+    "quote": "to the limits as stated on the Certificate of Automobile Insurance and subject to the provisions of O. Reg. 34/10",
+    "rects": [
+     [
+      1,
+      476.7,
+      397.1,
+      386.0,
+      17.2
+     ],
+     [
+      1,
+      63.5,
+      412.3,
+      412.4,
+      17.2
+     ]
+    ]
+   }
+  ],
+  "N02": [
+   {
+    "section": "OAP1 4.1",
+    "doc": "OAP1",
+    "quote": "The details of the Accident Benefits Coverage are set out in the Statutory Accident Benefits Schedule of the Insurance Act (Ontario).",
+    "rects": [
+     [
+      31,
+      127.5,
+      265.2,
+      760.2,
+      21.0
+     ],
+     [
+      31,
+      127.5,
+      282.6,
+      339.6,
+      21.0
+     ]
+    ]
+   }
+  ],
+  "N03": [
+   {
+    "section": "OAP1 6.4.1",
+    "doc": "OAP1",
+    "quote": "Responsibility for an accident is determined by the Insurance Act (Ontario) and the Fault Determination Rules.",
+    "rects": [
+     [
+      44,
+      186.1,
+      537.7,
+      681.9,
+      20.4
+     ],
+     [
+      44,
+      186.1,
+      554.8,
+      167.6,
+      20.4
+     ]
+    ]
+   }
+  ],
+  "N04": [
+   {
+    "section": "QA Q02",
+    "doc": "QA",
+    "quote": "As rideshare fleets use non-standard forms, FSRA requests that insurers notify us if optional accident benefits are removed or coverage reduced under a rideshare fleet policy."
+   }
+  ],
+  "H01": [
+   {
+    "section": "OPCF20 2.2",
+    "doc": "OPCF20",
+    "quote": "The most we will pay is $ ______________ per day and $ ______________ per occurrence.",
+    "rects": [
+     [
+      1,
+      187.3,
+      458.5,
+      534.2,
+      9.4
+     ]
+    ]
+   }
+  ],
+  "H02": [
+   {
+    "section": "OPCF44R 1.7",
+    "doc": "OPCF44R",
+    "quote": "means the amount set out in the Certificate of Automobile Insurance with respect to this change form",
+    "rects": [
+     [
+      1,
+      330.7,
+      747.3,
+      461.6,
+      7.0
+     ]
+    ]
+   }
+  ],
+  "H03": [
+   {
+    "section": "OAP1 1.7.1",
+    "doc": "OAP1",
+    "quote": "Short rate means that the premium you owe will include our handling costs.",
+    "rects": [
+     [
+      13,
+      795.3,
+      156.2,
+      75.6,
+      20.4
+     ],
+     [
+      13,
+      219.8,
+      173.6,
+      512.5,
+      20.4
+     ]
+    ]
+   }
+  ],
+  "H04": [
+   {
+    "section": "OAP1 6.4.1",
+    "doc": "OAP1",
+    "quote": "Responsibility for an accident is determined by the Insurance Act (Ontario) and the Fault Determination Rules.",
+    "rects": [
+     [
+      44,
+      186.1,
+      537.7,
+      681.9,
+      20.4
+     ],
+     [
+      44,
+      186.1,
+      554.8,
+      167.6,
+      20.4
+     ]
+    ]
+   }
+  ],
+  "H05": [
+   {
+    "section": "OAP1 1.2",
+    "doc": "OAP1",
+    "quote": "any other jurisdiction designated in the Statutory Accident Benefits Schedule",
+    "rects": [
+     [
+      8,
+      256.1,
+      494.8,
+      615.3,
+      20.4
+     ]
+    ]
+   }
+  ],
+  "H06": [
+   {
+    "section": "OPCF27 3.1",
+    "doc": "OPCF27",
+    "quote": "A deductible applies for each claim except as stated in your policy.",
+    "rects": [
+     [
+      1,
+      680.6,
+      721.2,
+      80.9,
+      10.5
+     ],
+     [
+      1,
+      680.6,
+      736.3,
+      103.8,
+      10.5
+     ],
+     [
+      1,
+      680.6,
+      751.3,
+      101.4,
+      10.5
+     ],
+     [
+      1,
+      680.6,
+      766.4,
+      88.2,
+      10.5
+     ],
+     [
+      1,
+      680.6,
+      781.4,
+      41.5,
+      10.5
+     ]
+    ]
+   }
+  ],
+  "H07": [
+   {
+    "section": "OPCF20 0",
+    "doc": "OPCF20",
+    "quote": "The additional premium for this change is $ or as indicated on your Certificate of Automobile Insurance.",
+    "rects": [
+     [
+      1,
+      810.1,
+      179.4,
+      82.1,
+      9.4
+     ],
+     [
+      1,
+      368.1,
+      196.8,
+      342.9,
+      9.4
+     ]
+    ]
+   }
+  ],
+  "H08": [
+   {
+    "section": "OAP1 4.1.2",
+    "doc": "OAP1",
+    "quote": "are deemed to continue as optional benefits in the amounts previously payable",
+    "rects": [
+     [
+      32,
+      706.7,
+      189.1,
+      203.5,
+      20.4
+     ],
+     [
+      32,
+      120.8,
+      206.5,
+      403.6,
+      20.4
+     ]
+    ]
+   }
+  ],
+  "H09": [
+   {
+    "section": "QA Q23",
+    "doc": "QA",
+    "quote": "are not affected by the July 1, 2026, changes (please refer to the SABS for the applicable definitions)."
+   }
+  ],
+  "H10": [
+   {
+    "section": "OAP1 7.3",
+    "doc": "OAP1",
+    "quote": "The deductible, if any, is shown on the Certificate of Automobile Insurance.",
+    "rects": [
+     [
+      51,
+      784.1,
+      486.5,
+      139.9,
+      20.4
+     ],
+     [
+      51,
+      128.0,
+      503.9,
+      453.9,
+      20.4
+     ]
+    ]
+   }
+  ]
+ }
+}

@@ -139,14 +139,17 @@ def main():
     ap.add_argument("--siblings", action="store_true", help="the change made after runs 1 to 3")
     ap.add_argument("--tag", default="")
     ap.add_argument("--added", action="store_true", help="questions added after the first runs; writes <label>.added.json")
+    ap.add_argument("--hard", action="store_true", help="the hard declines in data/hard.json (2026-12-13); writes <label>.hard.json")
     a = ap.parse_args()
     global SIBLINGS
     SIBLINGS = a.siblings
-    cases = json.load(open(DATA / "cases.json", encoding="utf-8"))["cases"]
+    cases_file = DATA / ("hard.json" if a.hard else "cases.json")
+    cases = json.load(open(cases_file, encoding="utf-8"))["cases"]
     if a.only:
         cases = [c for c in cases if c["id"] in a.only.split(",")]
     # questions added after the first runs are only run with --added, into their own trace file
-    cases = [c for c in cases if bool(c.get("added")) == a.added]
+    if not a.hard:
+        cases = [c for c in cases if bool(c.get("added")) == a.added]
     corpus = Corpus(DATA / "index.json")
     short = "opus" if "opus" in a.model else "sonnet"
     label = f"{short}-{a.design}{a.tag}-r{a.run}"
@@ -156,11 +159,12 @@ def main():
     out = {"label": label, "model": a.model, "design": a.design, "run": a.run, "started": started,
            "finished": datetime.datetime.now().astimezone().isoformat(timespec="seconds"),
            "cli": subprocess.run(["claude", "--version"], capture_output=True, text=True).stdout.strip(),
-           "cases_sha256": hashlib.sha256((DATA / "cases.json").read_bytes()).hexdigest(),
+           "cases_file": cases_file.name, "cases_sha256": hashlib.sha256(cases_file.read_bytes()).hexdigest(),
            "index_sha256": hashlib.sha256((DATA / "index.json").read_bytes()).hexdigest(),
-           "system_prompt": SYSTEM, "siblings": SIBLINGS, "added": a.added, "cases": recs}
-    (DATA / "traces").mkdir(exist_ok=True)
-    dst = DATA / "traces" / (label + (".added" if a.added else "") + ("-partial" if a.only else "") + ".json")
+           "system_prompt": SYSTEM, "siblings": SIBLINGS, "added": a.added, "hard": a.hard, "cases": recs}
+    folder = DATA / ("traces_hard" if a.hard else "traces")  # the traps stay out of the 41-question scoring
+    folder.mkdir(exist_ok=True)
+    dst = folder / (label + (".hard" if a.hard else ".added" if a.added else "") + ("-partial" if a.only else "") + ".json")
     json.dump(out, open(dst, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     errs = [r["case_id"] for r in recs if r.get("error")]
     print(label, "done", len(recs), "cases; errors:", errs, "; cost $%.2f" % sum(r.get("cost_usd") or 0 for r in recs))

@@ -1,7 +1,11 @@
 import { useState } from 'react'
+import { Stage, TOUR, type Sel } from './Stage'
+import { Traps } from './Traps'
+import { useStage } from './stageData'
+import pins from '../data/pins.json'
 import { Explorer } from './Explorer'
 import {
-  blog, CONFIGS, costs, editionDiff, findings, gate, headline, judgeAgreement, judgeModel,
+  CONFIGS, costs, editionDiff, findings, gate, headline, judgeAgreement, judgeModel,
   outcomes, REPO, ruleChange, runLabels, runName, TYPE_TEXT, useIndex, type CaseType,
 } from './data'
 
@@ -18,6 +22,10 @@ function range(v: number[]) {
 const sum = (v: number[]) => v.reduce((a, b) => a + b, 0)
 const WIS = 'wrong in substance'
 const NM = headline.added_cases
+// pins.json holds the traps' pointers too (H01 to H10); these counts are for the earlier questions only
+const earlier = Object.entries(pins.pins as Record<string, unknown[]>).filter(([id]) => !/^H\d+$/.test(id)).map(([, v]) => v)
+const pinCount = earlier.reduce((a, v) => a + v.length, 0)
+const pinned = earlier.filter((v) => v.length).length
 
 export default function App() {
   const [caseId, setCaseId] = useState('M02')
@@ -32,29 +40,28 @@ export default function App() {
   const sB = H['sonnet-B'], sA = H['sonnet-A']
   const s12 = runLabels.filter((l) => l.startsWith('sonnet-B-r') && outcomes[l].S12?.o === WIS).length
 
+  const stage = useStage()
+  const [sel, setSel] = useState<Sel>({ kind: 'case', id: TOUR[0], tour: true })
+  const show = (s: Sel) => { setSel(s); document.getElementById('top')?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }
+
   return (
-    <div className="page">
+    <div className="page" id="top">
       <header className="mast">
         <span className="name">Cite or Decline</span>
-        <span className="meta">Built by Abdallah Safi · <a href="https://github.com/PohTeyToe">github.com/PohTeyToe</a> · December 12, 2026</span>
+        <span className="meta">Abdallah Safi · <a href={REPO}>code</a></span>
       </header>
 
-      <section className="hero" aria-labelledby="title">
-        <div className="hero-main">
-        <h1 id="title">Cite or Decline</h1>
-        <p className="sub">An eval of sourced answers on Ontario’s public auto insurance forms, where saying “the documents don’t hold this” can score as right.</p>
-        <p className="result-line"><b>Result:</b> an agent that follows the links between forms got {range(sB.right.runs)} of {N} right per run against a key written with Claude; top-k chunks in the prompt got {range(sA.right.runs)}, mostly because it declined {range(sA.declined.runs)} questions per run whose answer was in the documents. <a href="#scoreboard">Scoreboard</a></p>
-        <div className="prose">
-          <p>Insurance answers are spread across a policy, the endorsements that change it and the rules that change both. General Magic’s October benchmark makes the case that finding every one of those pieces is the hard part, and that knowing when the documents don’t hold the answer matters just as much. Their published scoring counted a decline as a miss, which is fair when the answer is in the documents. I wanted to measure the other half too.</p>
-          <p>So I built a small test on documents anyone can read: Ontario’s standard auto policy (OAP 1, July 2026 edition), five of its endorsements, and FSRA’s guidance on the July 2026 accident benefits changes. {N} broker-style questions, some needing two or more documents, some that only a carrier’s own manual could answer. Two retrieval designs, the same model, three runs each, and every citation checked by code against the source text.</p>
-          <p>The decline half turned out easy. Both designs declined all {headline.by_type.decline} carrier questions in every run; each says “this carrier”, so they test little. {NM} near-miss questions added after the first runs, where the documents talk around the answer, were declined in every run too. The decline result that matters runs the other way: design A declined questions whose answer was there.</p>
-          <p>Start with the scoreboard, then open a question and follow its citations. This is not General Magic’s system, data or carriers, and they did not ask for it. Claude stands in for the model. The questions and answer key were written with Claude from the public documents before any run and have not been checked by an underwriter, so nothing here is coverage advice.</p>
-          <p className="quote-src">From their post (<a href={blog.source}>“{blog.title}”</a>, {blog.authors}, October 29, 2026): “{blog.quotes.decline_matters}” and, on scoring, “{blog.quotes.declines_marked_wrong}”</p>
-        </div>
-        </div>
+      {stage.data
+        ? <Stage data={stage.data} sel={sel} setSel={setSel} />
+        : <section className="stage loading" aria-busy="true"><p>{stage.err ? 'The form data did not load. Reload the page.' : 'Loading the forms…'}</p></section>}
 
-        <aside className="hero-side" aria-label="Results at a glance">
-        <div className="headline" role="table" aria-label="Headline results">
+      <Sec n="1" id="traps" title="Ten questions built to look answerable">
+        {stage.data ? <Traps data={stage.data} open={show} /> : <p className="lede">Loading…</p>}
+      </Sec>
+
+      <Sec n="2" id="answer-half" title={`The answer half: ${N} questions, two designs`}>
+        <p className="lede">The first eval, recorded December 12, 2026. {N} broker-style questions with an answer key written with Claude, scored by code and a model judge. Design A pastes the top 8 BM25 chunks into the prompt; design B gives Claude <code>search</code>, <code>read_section</code> and <code>follow_reference</code> tools over the linked sections.</p>
+        <div className="headline" role="table" aria-label="Results per run on the 41 questions">
           {(['sonnet-A', 'sonnet-B', 'opus-B'] as const).map((k) => {
             const h = H[k], cfg = CONFIGS.find((c) => c.key === k)!
             return (
@@ -68,67 +75,8 @@ export default function App() {
             )
           })}
         </div>
-        <p className="headline-note">Ranges are the spread across runs. “Right” on the {headline.by_type.decline} carrier questions means it declined, said what was missing and asserted nothing the documents don’t hold. “Wrong in substance”: the judge found the bottom line wrong or a condition from the key left out. * {s12} of design B’s {sum(sB[WIS].runs)} are S12, where the “no” is right and the answer leaves out the key’s note on eligibility rules for higher limits. Scored by <code>pipeline/check.py</code> into <code>data/results.json</code>.</p>
-
-        <div className="ledger">
-          <div>
-            <h4>Real</h4>
-            <ul>
-              <li>The FSRA forms and guidance, as published, linked below</li>
-              <li>{nAnswers + nAdded} model answers from {nRuns} runs on Claude Sonnet 5.5 and Opus 5.5, Claude Code CLI, December 12, 2026</li>
-              <li>Every check result, computed by code from those runs</li>
-            </ul>
-          </div>
-          <div>
-            <h4>Written for this demo</h4>
-            <ul>
-              <li>The {N} questions and answer key, written with Claude before any run; {NM} near misses added after</li>
-              <li>The 8 carrier questions: made up on purpose, no carrier named</li>
-              <li>The section index and its “changed by” links</li>
-            </ul>
-          </div>
-          <div>
-            <h4>Does not claim</h4>
-            <ul>
-              <li>Anything about how General Magic’s system works or scores</li>
-              <li>A comparison with their published numbers</li>
-              <li>Coverage advice, or an underwriter’s sign-off</li>
-            </ul>
-          </div>
-        </div>
-        <nav className="cta" aria-label="Where to start">
-          <a href="#scoreboard">Scoreboard</a>
-          <a href="#open" onClick={(e) => { e.preventDefault(); open('M02', 'sonnet-A-r1') }}>A linked rule A misses</a>
-          <a href="#open" onClick={(e) => { e.preventDefault(); open('D01', 'sonnet-B-r1') }}>The dated question</a>
-          <a href="#open" onClick={(e) => { e.preventDefault(); open('N01', 'sonnet-A-r1') }}>A near-miss decline</a>
-        </nav>
-        </aside>
-      </section>
-
-      <Sec n="1" id="documents" title="The documents">
-        <Documents />
-      </Sec>
-
-      <Sec n="2" id="setup" title="Two designs, one model">
-        <div className="designs">
-          <div>
-            <span className="letter">Design A</span>
-            <h3>Top-k chunks in the prompt</h3>
-            <p>Every section cut into 900-character chunks. For each question, the 8 best chunks by word overlap (BM25) are pasted into the prompt, each labelled with its section id. One model call, no tools. A simple stand-in for the naive RAG baseline their post describes.</p>
-          </div>
-          <div>
-            <span className="letter">Design B</span>
-            <h3>An agent with three tools</h3>
-            <p>The model calls <code>search</code> (whole sections, with an optional coverage filter), <code>read_section</code> and <code>follow_reference</code> (every section linked to this one) until it decides it has what it needs. On {findings.injected.fired} of the 123 Sonnet answers the first search came back empty or the first lookup failed on purpose ({findings.injected.planned} were planned by a hash of question and run; in one the model never made that call), so recovery is tested too.</p>
-          </div>
-        </div>
-        <div className="owns">
-          <div><b>The model</b>reads, decides what to fetch, writes the answer, picks each quote, and chooses to answer or decline. Same instruction for both designs: cite every claim, decline when the documents don’t hold it.</div>
-          <div><b>Code</b>checks that each quote appears word for word in the section it cites, that the required sources are cited, that the answer names the condition the key turns on (for dated questions, the right rule for the date), and whether it declined. A model judge only rules on substance.</div>
-        </div>
-      </Sec>
-
-      <Sec n="3" id="scoreboard" title="The scoreboard">
+        <p className="headline-note">Against the Claude-written key: design B got {range(sB.right.runs)} of {N} right per run, design A {range(sA.right.runs)}, mostly because A declined {range(sA.declined.runs)} questions per run whose answer was in the documents. Both declined all {headline.by_type.decline} made-up carrier questions in every run, which is why the ten traps above exist. Ranges are the spread across runs. * {s12} of design B’s {sum(sB[WIS].runs)} are S12, where the “no” is right and the answer leaves out the key’s note on eligibility rules. Every key now also has its clause pinned on the page: pick any question below, or load one into the viewer: <a href="#top" onClick={(e) => { e.preventDefault(); show({ kind: 'case', id: 'M01' }) }}>M01</a>, <a href="#top" onClick={(e) => { e.preventDefault(); show({ kind: 'case', id: 'S09' }) }}>S09</a>, <a href="#top" onClick={(e) => { e.preventDefault(); show({ kind: 'case', id: 'M08' }) }}>M08</a>.</p>
+        <h3>By question type</h3>
         <p className="lede">Sonnet 5.5, three runs per design. Each cell gives the count in run 1 · run 2 · run 3.</p>
         <Scoreboard />
         <div className="legend">
@@ -139,18 +87,13 @@ export default function App() {
         </div>
       </Sec>
 
-      <Sec n="4" id="open" title="Open a question">
+      <Sec n="3" id="open" title="Open a question">
         <p className="lede">Pick a question and a run. Click a citation to see the source with the quoted words marked.</p>
         <Explorer caseId={caseId} setCaseId={setCaseId} label={label} setLabel={setLabel} />
       </Sec>
 
-      <Sec n="5" id="findings" title="What failed and what changed">
-        <Finding title={findings.decline_half.title} text={findings.decline_half.text}>
-          <p className="cta" style={{ marginTop: 0 }}>
-            <a href="#open" onClick={(e) => { e.preventDefault(); open('N02', 'sonnet-B-r1') }}>N02, a failed table quote</a>
-            <a href="#open" onClick={(e) => { e.preventDefault(); open('S09', 'sonnet-A-r1') }}>S09, A declines what is there</a>
-          </p>
-        </Finding>
+      <Sec n="4" id="findings" title="What failed and what changed">
+        <Finding title={findings.decline_half.title} text={findings.decline_half.text} />
         <Finding title={findings.where_a_fails.title} text={findings.where_a_fails.text}>
           <p className="cta" style={{ marginTop: 0 }}>
             {findings.where_a_fails.examples.map((e) => (
@@ -189,7 +132,7 @@ export default function App() {
         </div>
       </Sec>
 
-      <Sec n="6" id="cost" title="Cost and model choice">
+      <Sec n="5" id="cost" title="Cost and model choice">
         <p className="lede">Per answer, from the CLI’s own usage report. Cost is at list price for the tokens it reports.</p>
         <table className="costs">
           <thead><tr><th>Configuration</th><th>Right / answers</th><th>Cost per right answer</th><th>Median time</th><th>Input tokens</th><th>Output tokens</th><th>Tool calls</th><th>Input from cache</th></tr></thead>
@@ -217,20 +160,27 @@ export default function App() {
         </div>
       </Sec>
 
-      <Sec n="7" id="rule-change" title="When a rule changes">
+      <Sec n="6" id="rule-change" title="When a rule changes">
         <RuleChange />
+      </Sec>
+
+      <Sec n="7" id="documents" title="The documents">
+        <Documents />
       </Sec>
 
       <Sec n="8" id="method" title="Method and limits">
         <div className="method">
           <dl>
+            <dt>The traced key</dt><dd>{pinned} of the {N + NM} questions in <code>data/cases.json</code> are pinned to the clause or clauses that hold the answer, quoted word for word (<code>data/key.json</code>, {pinCount} clauses), and each of the 10 traps to the clause that sends you elsewhere (<code>data/hard.json</code>). The question pins were chosen after the runs, by reading each question’s required sections. <code>pipeline/key.py</code> exits with an error if a quote’s words are not in its section, and places each one on its PDF page by lining up the section text with the PDF’s own words. FSRA’s Q&amp;A is a web page, so its clauses are shown as text. The scores in §2 still use the original Claude-written key and the model judge; the pins let anyone check that key against the form. The {N + NM - pinned} carrier questions without a pin have no clause to point to: the forms never mention a carrier’s own rules.</dd>
+            <dt>The traps</dt><dd>Drafted with Claude on December 13, 2026, after the 41-question runs and before their own, and run on the same seven configurations as the near misses: Sonnet 5.5 on designs A and B three times each, Opus 5.5 on design B once. Same system prompt, schema and tools as every other run (<code>pipeline/run_hard.sh</code>). Scored by code only (<code>pipeline/key.py</code>): a right decline declines, quotes the trap’s own clause (at least half of the shorter quote overlaps it), names where the fact lives, and gives no quote that is missing from its section.</dd>
+            <dt>Ask your own</dt><dd>BM25 over sentences, with section titles and a few synonyms (car and automobile, stolen and theft), then decline rules checked in order: a blank on the form, a carrier’s own rules, a price, how the car is used for work, a place the forms do not name, fault, an accident benefit amount or definition, the client’s own amount, a figure from a worked example, nothing close enough, and a closest sentence that shares too few of the question’s words. A trip to the United States is cited to the clause that covers it. When the best sentence is an item in a list, the sentence that opens the list is shown with it. Each rule draws the clause that sends you elsewhere when the forms have one. It matches words; it does not reason. Its behaviour is tested question by question in <code>tests/engine.test.mts</code>.</dd>
             <dt>Questions</dt><dd>{N}: {(Object.keys(TYPE_TEXT) as CaseType[]).filter((t) => t !== 'nearmiss').map((t) => `${headline.by_type[t]} ${TYPE_TEXT[t][0].toLowerCase()}`).join(', ')}. Written with Claude from the documents on December 12, 2026 and committed before the first run (<code>data/cases.json</code>). Each has an answer key, the sources it must cite and, where it matters, the condition it must name. {NM} near-miss questions (N01 to N04) were added after the first runs and committed before their own runs; they are reported on their own and not in the headline counts.</dd>
             <dt>Runs</dt><dd>Sonnet 5.5 (<code>claude-sonnet-5-5</code>): design A three times, design B three times, design B with the change three times. Opus 5.5 (<code>claude-opus-5-5</code>): design B once. Claude Code CLI 2.1.346 in print mode with a replaced system prompt, no built-in tools, structured JSON output. {nRuns} runs, {nAnswers} answers on the {N} questions, plus {nAdded} on the near misses (not run on the change).</dd>
             <dt>Quote check</dt><dd>Same words in the same order as the cited section, ignoring case, punctuation and quote style, any length. A quote copied from a cut search snippet or chunk may start or end inside a word, and only there. A quote that is not in the section it cites fails the answer whatever the judge says, declines included.</dd>
             <dt>Judge</dt><dd>{judgeModel}, shown every answer to a question at once, shuffled, without the design or model, with the answer key; declines too where declining is the expected output. It rules on substance only. Each verdict is stored under a hash of the answer text, the key and the judge setup, so a changed answer is judged again. Before it first ran, {judgeAgreement.labelled} random answers were given reference labels, written with Claude and not by an underwriter: a model checking a model, not a human check. The judge agreed on {judgeAgreement.agree}. {judgeAgreement.disagreements.map((d) => `The one split (${d.case_id}, ${runName(d.label)}): the reference label says ${d.reference}, the judge ${d.judge}, for a missing condition.`).join(' ')}</dd>
             <dt>Not in the set</dt><dd>The SABS regulation itself (O. Reg. 34/10). Ontario e-Laws serves it through a script the build could not fetch cleanly in a day, so questions that need its numbers were left out of the {N}; two of the near misses ask for them on purpose. OAP 1 section 4.1 says the SABS prevails over the policy wording.</dd>
             <dt>Limits</dt><dd>An answer key written with Claude, not checked by an underwriter or a licensed broker. A small set: one question moving is 2.4 points. Three runs per design (one for Opus), so small differences are noise. Retrieval is BM25 for both designs, no embeddings. Costs are list-price estimates from the CLI. In the recorded design B runs, <code>follow_reference</code> cut linked sections at 3,000 characters ({findings.truncated.long_linked_sections.length} linked sections are longer; OPCF 47R section 3 lost more than half). {findings.truncated.got_a_cut_section} of {findings.truncated.answers} design B answers got at least one cut section, and {findings.truncated.also_read_it_in_full} of those also read it in full with <code>read_section</code>. The tool now returns whole sections; only the near-miss runs used the fix, and the recorded runs were not re-run.</dd>
-            <dt>Changed after the first results</dt><dd>After review round 1 (December 12, 2026), with the answers already seen: the quote check stopped failing short quotes and quotes cut at a snippet’s edge; declines are now judged and quote-checked; every answer was judged again in one pass under the hash key ({findings.rejudge_flips} verdicts on unchanged answers flipped, all on runs of the change, all right to wrong); “confidently wrong” became “wrong in substance”; the rule-change check counts what each answer read, not only what it cited; the {NM} near misses were added. No question, key or model answer was edited. Old and new numbers: <a href={`${REPO}/blob/main/REVIEW.md`}>REVIEW.md</a>.</dd>
+            <dt>Changed after the first results</dt><dd>After review round 1 (December 12, 2026), with the answers already seen: the quote check stopped failing short quotes and quotes cut at a snippet’s edge; declines are now judged and quote-checked; every answer was judged again in one pass under the hash key ({findings.rejudge_flips} verdicts on unchanged answers flipped, all on runs of the change, all right to wrong); “confidently wrong” became “wrong in substance”; the rule-change check counts what each answer read, not only what it cited; the {NM} near misses were added. No question, key or model answer was edited. Old and new numbers: <a href={`${REPO}/blob/main/CHANGES.md`}>CHANGES.md</a>.</dd>
             <dt>Code</dt><dd>Everything is in <a href={REPO}>{REPO.replace('https://', '')}</a>: <code>pipeline/</code> builds the index, runs the evals, checks quotes, judges, scores and gates, with regression tests in <code>pipeline/test_pipeline.py</code>; <code>data/</code> holds every trace. <a href={`${REPO}/actions`}>GitHub Actions</a> runs the tests, checks that the scored data matches what the pipeline writes, and builds the site on every push. Sources and retrieval dates: <a href={`${REPO}/blob/main/data/SOURCES.md`}>data/SOURCES.md</a>.</dd>
           </dl>
         </div>

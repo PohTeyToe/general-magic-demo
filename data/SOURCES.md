@@ -1,7 +1,8 @@
 # Sources
 
 Everything was retrieved on 2026-12-12. FSRA's site sits behind a bot check, so pages and PDFs were fetched
-with curl and a normal browser user agent. The PDFs are not kept in this repository; the section text the site
+with curl and a normal browser user agent. The PDFs are not kept in this repository, but each page is, as an image (`public/pages/`, rendered by
+`pipeline/pages.py`, 2026-12-13); the section text the site
 shows was extracted from them with `pdftotext` (`pipeline/build_index.py`) and each document links to its source.
 
 ## Collected (public)
@@ -34,6 +35,11 @@ Not collected: the SABS regulation (O. Reg. 34/10) on Ontario e-Laws, which serv
 - `findings.json`: words written after the runs; numbers filled in from the files above (`pipeline/findings.py`).
 
 ## Written for the demo
+
+- `hard.json`: 10 trap questions, drafted with Claude on 2026-12-13, before their runs. Each names the clause that sends
+  the reader elsewhere and where the fact really lives. Run on 7 configurations into `traces_hard/`.
+- `key.json`: the clause pins for 38 of the 45 earlier questions (the 7 carrier questions without one have no clause), chosen after the runs by reading each question's
+  required sections. `pipeline/key.py` checks each is in its section word for word.
 
 - `cases.json`: 41 questions, answer keys, required sources and conditions, written with Claude from the documents
   before any run (first commit). Not real broker questions; not checked by an underwriter or a licensed broker.

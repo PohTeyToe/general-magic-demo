@@ -1,4 +1,4 @@
-"""Regression tests for the review findings of round 1 (see REVIEW.md).
+"""Regression tests for the review findings of round 1 (see CHANGES.md).
 
   python -I pipeline/test_pipeline.py
 """
@@ -124,7 +124,8 @@ class ReadmeCommands(unittest.TestCase):
     def test_commands_run(self):
         text = (ROOT / "README.md").read_text(encoding="utf-8")
         cmds = [l.split("#")[0].strip() for l in text.splitlines() if re.match(r"python (-I )?pipeline/\w+\.py", l)]
-        cmds = [c for c in cmds if not re.search(r"run_eval|judge\.py|test_pipeline", c)]
+        # pages.py and key.py need Poppler's bbox output (pages.py also rewrites the page images), so they are not run here
+        cmds = [c for c in cmds if not re.search(r"run_eval|judge\.py|test_pipeline|pages\.py|key\.py", c)]
         if not (ROOT / "raw" / "oap1_plain.txt").exists():  # raw/ and index_raw.json are git-ignored (CI, fresh clone)
             cmds = [c for c in cmds if not re.search(r"build_index|links\.py|diff_editions", c)]
         self.assertTrue(cmds)

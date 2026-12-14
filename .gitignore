@@ -11,3 +11,6 @@ data/index_raw.json
 .run_*.log
 .playwright-cli/
 .dev.log
+PRODUCT.md
+REVIEW.md
+ISSUE_DRAFT.md

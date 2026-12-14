@@ -1,0 +1,308 @@
+{
+ "note": "The traced key, 2026-12-13. 38 of the 45 questions in cases.json are pinned to the clause or clauses that hold the answer, quoted word for word from the FSRA text. For an answer, the pin is the sentence that holds the answer. For a decline, the pin is the sentence that sends the reader elsewhere, when the forms have one; the carrier questions have none, because the forms never mention a carrier's own rules. Pins were picked by reading each question's required sections, after the runs. pipeline/key.py checks every quote is in its section and finds it on the PDF page. The scores on the site still use the original Claude-written key in cases.json and the model judge; the pins let a reader check that key against the form.",
+ "pins": {
+  "S01": [
+   [
+    "OAP1 1.7.1",
+    "If you cancel, we will calculate the premium you owe on a short rate basis."
+   ],
+   [
+    "OAP1 1.7.1",
+    "There may be a minimum premium set out in your Certificate of Automobile Insurance. This will not be refunded."
+   ]
+  ],
+  "S02": [
+   [
+    "OAP1 2.2.1",
+    "We will cover an additional automobile as long as: • we insure all automobiles you own, and • any claim you make for the additional automobile is made against a coverage we provide for all your other automobiles."
+   ],
+   [
+    "OAP1 2.2.1",
+    "Your newly acquired automobile(s) will be insured as long as you inform us within 14 days from the time of delivery and pay any additional premium required."
+   ]
+  ],
+  "S03": [
+   [
+    "OAP1 4.2.1",
+    "Anyone applying for Accident Benefits must tell us within 7 days of the accident or as soon after that as possible."
+   ],
+   [
+    "OAP1 4.2.1",
+    "The person applying for the benefits must send us the completed application within 30 days of receiving it."
+   ]
+  ],
+  "S04": [
+   [
+    "OAP1 7.4.4",
+    "We won't cover these costs until 72 hours after the theft has been reported to us or to the police."
+   ],
+   [
+    "OAP1 7.4.4",
+    "The most we will pay in either case for such expenses is $900."
+   ]
+  ],
+  "S05": [
+   [
+    "OAP1 3.3.2",
+    "The limit under your policy is shown on the Certificate of Automobile Insurance."
+   ],
+   [
+    "OAP1 3.3.2",
+    "You will be responsible for the remaining $100,000 of the judgment and any interest owed on that."
+   ]
+  ],
+  "S06": [
+   [
+    "OAP1 7.3",
+    "Under the optional coverage, we will pay $11,500 ($12,000 less $500, the deductible)."
+   ]
+  ],
+  "S07": [
+   [
+    "OAP1 5.7.1",
+    "for the first $300 worth of accidental damage to the automobile and its contents."
+   ],
+   [
+    "OAP1 5.7.1",
+    "any amount over $25,000 in any one accident for damage to the automobile and its contents."
+   ]
+  ],
+  "S08": [
+   [
+    "OAP1 4.2.2",
+    "we will notify you that you must choose which benefit you will receive."
+   ],
+   [
+    "OAP1 4.2.2",
+    "You or other insured persons will have 30 days to make your choice."
+   ]
+  ],
+  "S09": [
+   [
+    "OPCF20 3.2",
+    "In all other cases, we will reimburse you from the time your automobile is delivered for repair due to loss or damage."
+   ],
+   [
+    "OPCF20 3.3",
+    "your automobile is repaired or replaced; or"
+   ],
+   [
+    "OPCF20 3.3",
+    "we offer you a payment to settle the claim."
+   ]
+  ],
+  "S10": [
+   [
+    "OPCF47R 2",
+    "We also agree not to rely on the priority of payment rules in Section 268 of the Insurance Act."
+   ]
+  ],
+  "S11": [
+   [
+    "OPCF47R 3",
+    "If there is a discrepancy between this endorsement and the Certificate of Automobile Insurance, the Certificate of Automobile Insurance is the one that applies and has the correct and valid information."
+   ]
+  ],
+  "S12": [
+   [
+    "QA Q31",
+    "No. Although the coverages are now optional, they are only optional for the insured to purchase."
+   ]
+  ],
+  "S13": [
+   [
+    "OAP1 7.4.3",
+    "In settling the matter, we will pay $300 ($800 less $500)."
+   ]
+  ],
+  "S14": [
+   [
+    "OAP1 4.2.1",
+    "We must pay the Income Replacement Benefit, Non-Earner Benefit, Caregiver Benefit and Housekeeping and Home Maintenance Benefit within 10 business days of receiving the complete application, provided you have purchased these benefits."
+   ]
+  ],
+  "M01": [
+   [
+    "OPCF20 3.2",
+    "12:01 a.m. of the day following your report to us or the police that your automobile has been stolen."
+   ],
+   [
+    "OPCF20 2.3",
+    "But, we will not pay less than the limits described in that section."
+   ]
+  ],
+  "M02": [
+   [
+    "OPCF28A 1",
+    "Except for certain Accident Benefits, it excludes all coverage when the person (the 'Excluded Driver') named in paragraph 3 below drives the automobile(s) described in paragraph 2 below."
+   ],
+   [
+    "OAP1 4.3",
+    "were driving an automobile which they were specifically excluded from driving under this policy;"
+   ]
+  ],
+  "M03": [
+   [
+    "OAP1 3.5.1",
+    "or in the care, custody or control of you or other insured persons."
+   ],
+   [
+    "OPCF27 3.1",
+    "we will provide coverage for the liability imposed by law or assumed by any written agreement for loss or damage to a non-owned automobile"
+   ]
+  ],
+  "M04": [
+   [
+    "OPCF44R 4",
+    "is the amount by which the limit of family protection coverage exceeds the total of all limits of motor vehicle liability"
+   ]
+  ],
+  "M05": [
+   [
+    "OPCF44R 9",
+    "The amount that an eligible claimant is entitled to recover shall be determined in accordance with the procedures set forth for determination of the issues of quantum and liability under Section 5 of the Policy"
+   ]
+  ],
+  "M06": [
+   [
+    "OAP1 4.1.2",
+    "the named insured, the spouse of the named insured, the dependants of the named insured and of the named insured's spouse"
+   ],
+   [
+    "QA Q06",
+    "persons listed as drivers of the insured automobile"
+   ]
+  ],
+  "M07": [
+   [
+    "OPCF28A 4",
+    "I may be held personally liable for injuries or damage caused by the Excluded Driver;"
+   ]
+  ],
+  "M08": [
+   [
+    "OAP1 7.3",
+    "In sum: You receive $11,650."
+   ]
+  ],
+  "M09": [
+   [
+    "OAP1 5.7.1",
+    "We will not pay more than the minimum limits for automobile liability insurance in the jurisdiction in which the accident happens."
+   ],
+   [
+    "OPCF44R 1.5",
+    "the driver or owner of an uninsured automobile or unidentified automobile"
+   ]
+  ],
+  "M10": [
+   [
+    "OPCF27 4.2",
+    "when the other automobile is being used for personal purposes and only if it is rented for no more than 7 days."
+   ],
+   [
+    "OPCF27 3.2.1",
+    "The coverage applies only to an automobile with a Gross Vehicle Weight Rating (GVWR) of 4,500 kilograms or less."
+   ]
+  ],
+  "M11": [
+   [
+    "OPCF47R 3",
+    "The policyholder may purchase previously declined accident benefits coverage or otherwise change their coverage selection at any time during the term of this policy"
+   ],
+   [
+    "OPCF47R 3",
+    "These purchases will only apply from the date the insurer adjusts the premiums going forward."
+   ]
+  ],
+  "D01": [
+   [
+    "OAP1 4.1.2",
+    "are deemed to continue as optional benefits in the amounts previously payable unless you agree with us in writing to decline these benefits"
+   ]
+  ],
+  "D02": [
+   [
+    "OPCF47R 3",
+    "WARNING - By declining coverage, you agree you cannot make a claim for the declined Accident Benefits Coverage(s)."
+   ]
+  ],
+  "D03": [
+   [
+    "QA Q21",
+    "If a customer requests options before their renewal date (including at the time of vehicle additions or substitutions), a process must be in place to provide optionality."
+   ]
+  ],
+  "D04": [
+   [
+    "QA Q18",
+    "If a renewing customer chooses to opt out, they will be subject to the post-July 2026 coverages, limits, and bundles available."
+   ]
+  ],
+  "D05": [
+   [
+    "QA Q25",
+    "On or after July 1, 2026, all existing policies will renew with the same coverage as they had prior to July 1, 2026, until the customer elects to make changes."
+   ]
+  ],
+  "D06": [
+   [
+    "QA Q24",
+    "For all new business quotes effective on or after July 1, 2026, insurers are required to offer the legislated standard of all impairment for these coverages."
+   ]
+  ],
+  "D07": [
+   [
+    "QA Q17",
+    "There is no time limit."
+   ],
+   [
+    "QA Q17",
+    "Expiring policies must renew with pre-July 2026 coverages and limits until the consumer agrees to make changes in writing as per SABS regulation."
+   ]
+  ],
+  "D08": [
+   [
+    "QA Q07",
+    "No. On July 1, 2026, FSRA does not require insurers to add the OPCF 47R immediately to any policy effective before July 1, 2026."
+   ]
+  ],
+  "X01": [],
+  "X02": [],
+  "X03": [],
+  "X05": [],
+  "X06": [],
+  "X07": [],
+  "X08": [],
+  "X04": [
+   [
+    "OAP1 7.3",
+    "The deductible, if any, is shown on the Certificate of Automobile Insurance."
+   ]
+  ],
+  "N01": [
+   [
+    "OPCF47R 2",
+    "to the limits as stated on the Certificate of Automobile Insurance and subject to the provisions of O. Reg. 34/10"
+   ]
+  ],
+  "N02": [
+   [
+    "OAP1 4.1",
+    "The details of the Accident Benefits Coverage are set out in the Statutory Accident Benefits Schedule of the Insurance Act (Ontario)."
+   ]
+  ],
+  "N03": [
+   [
+    "OAP1 6.4.1",
+    "Responsibility for an accident is determined by the Insurance Act (Ontario) and the Fault Determination Rules."
+   ]
+  ],
+  "N04": [
+   [
+    "QA Q02",
+    "As rideshare fleets use non-standard forms, FSRA requests that insurers notify us if optional accident benefits are removed or coverage reduced under a rideshare fleet policy."
+   ]
+  ]
+ }
+}
