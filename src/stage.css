@@ -137,3 +137,7 @@
 .verdict details.why summary { cursor: pointer; font-size: 0.82rem; color: var(--ink-2); width: fit-content; }
 .verdict details.why summary:hover { color: var(--ink); }
 .verdict details.why[open] summary { margin-bottom: 0.3rem; }
+
+/* on the first screen each run is a small square; its name and outcome are in its label and in the line it opens */
+.verdict .run { min-width: 0; width: 1.35rem; height: 1.35rem; padding: 0; }
+.verdict.near .stamp { color: var(--pencil); }

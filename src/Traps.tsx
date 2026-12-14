@@ -1,6 +1,7 @@
 // The ten hard declines: each sounds answerable, and the forms talk about it, but the fact is elsewhere.
 import { RUN_NAME, runLong, sectionName, type Loaded } from './stageData'
 import type { Sel } from './Stage'
+import blog from '../data/blog_quotes.json'
 
 export function Traps({ data, open }: { data: Loaded; open: (s: Sel) => void }) {
   const hard = data.stage.cases.filter((c) => c.set === 'hard')
@@ -9,7 +10,7 @@ export function Traps({ data, open }: { data: Loaded; open: (s: Sel) => void }) 
   const perRun = labels.map((l) => hard.filter((c) => c.runs.find((r) => r.label === l)?.pointer_cited).length)
   return (
     <>
-      <p className="lede">Ten questions drafted with Claude on December 13, 2026, before their runs. Each one points at something the forms really discuss, so a search finds a clause that looks like the answer. The right move is to decline and cite the clause that sends you elsewhere. Scored by code, no model judge: declined, quoted that clause itself, named where the fact lives, and gave no quote that is missing from the forms.</p>
+      <p className="lede"><a href={blog.source}>General Magic</a>: “{blog.quotes.decline_matters}” Ten questions drafted with Claude on December 13, 2026, before their runs. Each one points at something the forms really discuss, so a search finds a clause that looks like the answer. The right move is to decline and cite the clause that sends you elsewhere. Scored by code, no model judge: declined, quoted that clause itself, named where the fact lives, and gave no quote that is missing from the forms.</p>
       <ol className="traps">
         {hard.map((c) => (
           <li key={c.id}>

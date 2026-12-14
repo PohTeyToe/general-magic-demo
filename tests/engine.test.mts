@@ -6,8 +6,8 @@ import { buildIndex, decide } from '../src/engine.ts'
 
 const ix = buildIndex(JSON.parse(readFileSync(new URL('../public/data/sentences.json', import.meta.url), 'utf8')))
 const cases: [string, 'cite' | 'decline', string | null, string][] = [
-  ["My client's car was stolen. Do they get a rental, and from when?", 'cite', 'OAP1 7.4.4', 'Best match'],
-  ['How long does my client have to tell the insurer about a newly bought second car?', 'cite', 'OAP1 2.2.1', 'Best match'],
+  ["My client's car was stolen. Do they get a rental, and from when?", 'cite', 'OAP1 7.4.4', 'Closest clause'],
+  ['How long does my client have to tell the insurer about a newly bought second car?', 'cite', 'OAP1 2.2.1', 'Closest clause'],
   ["My client has OPCF 20. What's the most it pays per day for a rental?", 'decline', 'OPCF20 2.2', 'A blank on the form'],
   ["What is the standard Collision deductible on an Ontario owner's policy?", 'decline', 'OAP1 7.3', 'The client’s own amount'],
   ['My client was rear-ended at a light. How much does DC-PD pay on a $10,000 repair?', 'decline', 'OAP1 6.4.1', 'Fault percentage'],
@@ -17,22 +17,23 @@ const cases: [string, 'cite' | 'decline', string | null, string][] = [
   ['Does my policy cover driving in Mexico?', 'decline', 'OAP1 1.2', 'A place the forms do not name'],
   ["Under OPCF 44R, what is my client's family protection limit?", 'decline', 'OPCF44R 1.7', 'The client’s own amount'],
   ['What is the capital of France?', 'decline', null, 'Nothing close'],
-  ['Does OPCF 28A stop an excluded driver from getting accident benefits?', 'cite', 'OPCF28A 1', 'Best match'],
+  ['Does OPCF 28A stop an excluded driver from getting accident benefits?', 'cite', 'OPCF28A 1', 'Closest clause'],
   ['Is a pizza delivery driver using their own car covered?', 'decline', 'OAP1 1.8.1', 'How the car is used for work'],
   ['Does the policy cover my client if they drive in Florida?', 'cite', 'OAP1 1.2', 'Where you are covered'],
-  ['How quickly must the insurer pay income replacement after a complete application?', 'cite', 'OAP1 4.2.1', 'Best match'],
+  ['How quickly must the insurer pay income replacement after a complete application?', 'cite', 'OAP1 4.2.1', 'Closest clause'],
   // misroutes a review found: a US place, "costs", "delivery", "percentage" and plural benefits each fired the wrong rule
-  ['What is the income replacement benefit in the United States?', 'cite', 'OAP1 4.1.2', 'Best match'],
+  ['What is the income replacement benefit in the United States?', 'cite', 'OAP1 4.1.2', 'Closest clause'],
   ['Am I covered driving to Mexico from the US?', 'decline', 'OAP1 1.2', 'A place the forms do not name'],
-  ['What costs does OPCF 20 reimburse?', 'cite', 'OPCF20 2.1', 'Best match'],
-  ['How long do I have to report delivery of my new car?', 'cite', 'OAP1 2.2.1', 'Best match'],
+  ['What costs does OPCF 20 reimburse?', 'cite', 'OPCF20 2.1', 'Closest clause'],
+  ['How long do I have to report delivery of my new car?', 'cite', 'OAP1 2.2.1', 'Closest clause'],
   ['What death benefits are payable?', 'decline', 'OAP1 4.1', 'An accident benefit amount or definition'],
-  ['Can I rent a moving truck under OPCF 20?', 'cite', 'OPCF20 2.1', 'Best match'],
+  ['Can I rent a moving truck under OPCF 20?', 'cite', 'OPCF20 2.1', 'Closest clause'],
   // a broker's paraphrase, and a rule that follows a worked example
   ["Under OPCF 20 what's the daily cap for a rental?", 'decline', 'OPCF20 2.2', 'A blank on the form'],
-  ['My client bought a second car last week. How long do they have to tell the insurer?', 'cite', 'OAP1 2.2.1', 'Best match'],
-  ['How much is the deductible for fire and lightning losses?', 'cite', 'OAP1 7.3', 'Best match'],
-  ['Does OAP 1 cover mechanical breakdown in the United States?', 'cite', 'OAP1 7.2.1', 'Best match'],
+  ['My client bought a second car last week. How long do they have to tell the insurer?', 'cite', 'OAP1 2.2.1', 'Closest clause'],
+  ['How much is the deductible for fire and lightning losses?', 'cite', 'OAP1 7.3', 'Closest clause'],
+  ['Does OAP 1 cover mechanical breakdown in the United States?', 'cite', 'OAP1 7.2.1', 'Closest clause'],
+  ['Does OPCF 20 cover taxis?', 'cite', 'OPCF20 2.1', 'Closest clause'],
   ["What is Aviva's price for OPCF 44R?", 'decline', null, 'A carrier’s own rules'],
   ['My client cancels their auto policy halfway through the year. What percentage of the premium does the insurer keep under the short rate basis?', 'decline', 'OAP1 1.7.1', 'No clause clearly matches'],
 ]

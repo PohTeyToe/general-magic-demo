@@ -33,7 +33,7 @@ const SYN: Record<string, string[]> = {
   refuse: ['decline', 'deny'], refuses: ['decline', 'deny'], deny: ['decline'], sell: ['offer', 'purchase'], record: ['underwriting'],
   history: ['underwriting'], ticket: ['underwriting'], tickets: ['underwriting'], drop: ['decline', 'opt'], remove: ['decline', 'opt'],
   collision: ['accident'], crash: ['accident'], notify: ['tell', 'inform', 'notice'], report: ['notify', 'tell'],
-  repaired: ['repair'], cover: ['coverage', 'covered', 'covers'], new: ['newly', 'acquired'], second: ['additional'],
+  repaired: ['repair'], taxi: ['taxicab', 'taxicabs'], taxis: ['taxicab', 'taxicabs'], reimbursed: ['reimburse'], cover: ['coverage', 'covered', 'covers'], new: ['newly', 'acquired'], second: ['additional'],
   cap: ['most', 'limit'], daily: ['day'], tell: ['inform', 'notify'], drunk: ['impaired', 'alcohol', 'influence'],
   drinking: ['impaired', 'alcohol'], dui: ['impaired', 'alcohol'], impaired: ['influence', 'alcohol'],
   eligible: ['entitled', 'qualify'], reimburse: ['reimburse', 'pay'], costs: ['expenses'],
@@ -209,6 +209,6 @@ export function decide(ix: Index, q: string): Verdict {
   if (best.sentence.x)
     return { kind: 'cite', rule: 'Closest is a worked example', hit: best, also, others: hits.filter((h) => h.section.id !== best.section.id).slice(0, 3),
       why: 'The closest sentence is from a worked example. It shows how the rule above it on the page works; read that rule before relying on it.' }
-  return { kind: 'cite', rule: 'Best match', hit: best, also, others: hits.filter((h) => h.section.id !== best.section.id).slice(0, 3),
+  return { kind: 'cite', rule: 'Closest clause', hit: best, also, others: hits.filter((h) => h.section.id !== best.section.id).slice(0, 3),
     why: 'The closest sentence in the forms. Read it on the page before relying on it: this search matches words, it does not reason.' }
 }

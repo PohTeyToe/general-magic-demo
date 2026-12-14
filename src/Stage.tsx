@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { decide, type Hit, type Verdict } from './engine'
 import { Sheet, type Focus, type Mark } from './Sheet'
-import { pageOf, RUN_NAME, runLong, sectionName, type Loaded, type Pin, type StageCase } from './stageData'
+import { pageOf, runLong, sectionName, type Loaded, type Pin, type StageCase } from './stageData'
 import blog from '../data/blog_quotes.json'
 
 export const TOUR = ['H01', 'M01', 'H04', 'H10']
@@ -75,7 +75,7 @@ export function Stage({ data, sel, setSel }: { data: Loaded; sel: Sel; setSel: (
       <div className="stage-left">
         <h1 id="headline">A right “no” still needs its clause. {t.n - t.pointer_cited} of {t.n} lacked&nbsp;it.</h1>
         <p className="src">
-          {t.n} Claude answers to 10 trap questions, scored by code. <a href={blog.source}>General Magic</a>: “{blog.quotes.decline_matters}”
+          {t.n} Claude answers to 10 traps, scored by code. Why: <a href={blog.source}>General Magic’s benchmark</a>.
         </p>
 
         <div className="controls">
@@ -93,7 +93,7 @@ export function Stage({ data, sel, setSel }: { data: Loaded; sel: Sel; setSel: (
         </div>
 
         <form className={`ask-line phase-${phase}`} onSubmit={(e) => { e.preventDefault(); submit(draft ?? q) }}>
-          <label htmlFor="own-q" className="who">{sel.kind === 'own' ? 'You asked' : 'Type your own question'}</label>
+          <label htmlFor="own-q" className="who">{sel.kind === 'own' ? 'You asked' : 'Ask your own'}</label>
           <textarea id="own-q" rows={2} maxLength={240} spellCheck={false} value={draft ?? q.slice(0, typed)}
             onFocus={(e) => { if (draft === null) { setPlaying(false); setDraft(q); const t = e.currentTarget; requestAnimationFrame(() => t.select()) } }}
             onChange={(e) => setDraft(e.target.value)}
@@ -111,7 +111,7 @@ export function Stage({ data, sel, setSel }: { data: Loaded; sel: Sel; setSel: (
         <Sheet data={data} focus={focus} drawn={phase >= 2} label={`The form page for: ${q}`} />
         {focus?.keyElsewhere && sel.kind === 'case' && <p className="fine under elsewhere">This run cited a different page. The key’s clause is on {sectionName(data.byId[sel.id].pins[0]?.section ?? '')}. <button type="button" className="linkish" onClick={() => user({ kind: 'case', id: sel.id })}>Show the key’s clause</button></p>}
         <p className="fine under">{sel.kind === 'case'
-          ? <>Key {data.byId[sel.id].set === 'hard' ? 'drafted with Claude before the runs' : 'picked with Claude after the runs'}, found on the page by code. No underwriter checked it.{sel.run ? ' Blue: that run’s citation.' : ''}</>
+          ? <>Key {data.byId[sel.id].set === 'hard' ? 'drafted with Claude before the runs' : 'picked with Claude after the runs'}, not checked by an underwriter.{sel.run ? ' Blue: that run’s citation.' : ''}</>
           : <>Picked in your browser by word search and decline rules. No model; it does not reason.</>}</p>
       </div>
     </section>
@@ -177,8 +177,9 @@ function Verdict({ data, sel, phase, setSel }: { data: Loaded; sel: Sel; phase: 
   if (sel.kind === 'own') {
     const v = sel.v, h = sel.alt >= 0 ? v.others[sel.alt] : v.hit
     return (
-      <div className={`verdict ${v.kind}`}>
-        <div className="stamp">{v.kind === 'cite' ? 'Cite' : 'Decline'}</div>
+      <div className={`verdict ${v.kind === 'decline' ? 'decline' : v.rule === 'Where you are covered' ? 'cite' : 'near'}`}>
+        {/* a word-search match is not a citation: only a rule that knows the clause stamps Cite */}
+        <div className="stamp">{v.kind === 'decline' ? 'Decline' : v.rule === 'Where you are covered' ? 'Cite' : 'Closest clause'}</div>
         <p className="rule"><b>{v.rule}.</b> {v.why}</p>
         {h && <blockquote><span className="sid">{sectionName(h.section.id)}{sel.alt >= 0 ? ', another close clause' : ''}</span>{h.sentence.t}{sel.alt < 0 && v.also?.map((a, i) => <span key={i}> {a.sentence.t}</span>)}</blockquote>}
         {!!v.others.length && (
@@ -198,7 +199,7 @@ function Verdict({ data, sel, phase, setSel }: { data: Loaded; sel: Sel; phase: 
       <div className="stamp">{decline ? 'Decline' : 'Cite'}</div>
       {decline
         ? <p className="rule"><b>Not in these forms.</b> {c.pins[0] ? `${sectionName(c.pins[0].section)} sends you elsewhere.` : 'A carrier’s own manual.'}</p>
-        : <p className="rule"><b>The answer: {sectionName(c.pins[0]?.section ?? '')}.</b></p>}
+        : <p className="rule"><b>The answer: {[...new Set(c.pins.map((p) => sectionName(p.section)))].join(', ')}.</b></p>}
       <details className="why">
         <summary>{c.pins.length ? 'Read the clause' : 'Why'}</summary>
         {decline && <p className="fine">{c.lives_in ? `It lives in ${c.lives_in}.` : c.set === 'carrier' ? 'It is in a carrier’s own manual. The forms never mention one.' : ''}</p>}
@@ -209,12 +210,11 @@ function Verdict({ data, sel, phase, setSel }: { data: Loaded; sel: Sel; phase: 
       </details>
 
       <div className="runs" role="group" aria-label="What Claude did in each recorded run">
-        <span className="runs-lab">Claude’s runs</span>
+        <span className="runs-lab">Claude’s {c.runs.length} runs</span>
         {c.runs.map((r) => (
           <button key={r.label} type="button" className={`run ${OUTCOME_CLASS[r.outcome ?? ''] ?? 'bad'}`} title={`${runLong(r.label)}: ${outcomeWords(c, r.outcome)}`}
-            aria-pressed={sel.run === r.label} onClick={() => setSel({ kind: 'case', id: c.id, run: sel.run === r.label ? undefined : r.label })}>
-            {RUN_NAME[r.label]}
-          </button>
+            aria-pressed={sel.run === r.label} aria-label={`${runLong(r.label)}: ${outcomeWords(c, r.outcome)}`}
+            onClick={() => setSel({ kind: 'case', id: c.id, run: sel.run === r.label ? undefined : r.label })} />
         ))}
       </div>
       {run && (

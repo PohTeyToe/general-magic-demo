@@ -33,13 +33,23 @@ RULE_AGAIN = re.compile(r"\s*(We (won't|will not|do not|don't)\b|\d+\.\s|[\ufffd
 EXAMPLE_SUMS = re.compile(r"\d%, or \$|\(\$[\d,]+ ?[-\u2212] ?\$")  # "95%, or $190,000": still working the example
 
 
+DANGLING = re.compile(r"(\b(your|the|of|a|an|to|and|or|in|on|for|by|with|is|are|be|that|which|from|as|at|this|any|our)|,)\s*$")
+
+
 def sentences(text):
     """Split section text into display sentences. Returns [(sentence, token_start, token_end, in_example)].
     A worked example runs from a paragraph that starts with "Example" until a paragraph that states a rule
     again (a "We will not pay" line, a numbered or bulleted item, a defined term, "In this instance",
     "If you are insured"), unless that paragraph is still doing the example's sums."""
-    parts, in_ex = [], False
+    # a PDF line that stops mid-sentence ("... amount shown on your") runs on into the next line
+    paras = []
     for para in text.split("\n"):
+        if paras and DANGLING.search(paras[-1]) and not re.match(r"\s*(Example\b|[\u2022\uf0a7\ufffd]|\d+\.\s)", para):
+            paras[-1] += " " + para.strip()
+        else:
+            paras.append(para)
+    parts, in_ex = [], False
+    for para in paras:
         if re.match(r"\s*Example\b", para):
             in_ex = True
         elif in_ex and RULE_AGAIN.match(para) and not EXAMPLE_SUMS.search(para):
